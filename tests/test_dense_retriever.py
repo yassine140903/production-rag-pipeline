@@ -7,7 +7,7 @@ def test_dense_retriever_returns_ordered_results():
     mock_embedder = MagicMock()
     mock_embedder.embed.return_value = [0.1] * 384
 
-    mock_client.search.return_value = [
+    mock_client.query_points.return_value = [
         MagicMock(
             id="chunk_1", score=0.95,
             payload={"parent_id": "parent_1", "article": 17, "chapter": "Chapter III",
@@ -34,7 +34,7 @@ def test_dense_retriever_empty_results():
     mock_client = MagicMock()
     mock_embedder = MagicMock()
     mock_embedder.embed.return_value = [0.1] * 384
-    mock_client.search.return_value = []
+    mock_client.query_points.return_value = []
 
     retriever = DenseRetriever(client=mock_client, embedder=mock_embedder)
     results = retriever.retrieve("something irrelevant")

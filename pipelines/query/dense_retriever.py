@@ -13,20 +13,20 @@ class DenseRetriever:
 
     def retrieve(self, query: str) -> list[RetrievalResult]:
         vector = self.embedder.embed(query)
-        hits = self.client.search(
+        response = self.client.query_points(
             collection_name=self.collection,
-            query_vector=vector,
+            query=vector,
             limit=self.top_k,
         )
         return [
             RetrievalResult(
-                chunk_id=hit.id,
-                parent_id=hit.payload.get("parent_id"),
-                article_number=hit.payload["article"],
-                chapter=hit.payload["chapter"],
-                citation=hit.payload["citation"],
-                text=hit.payload["text"],
-                score=hit.score,
+                chunk_id=point.id,
+                parent_id=point.payload.get("parent_id"),
+                article_number=point.payload["article"],
+                chapter=point.payload["chapter"],
+                citation=point.payload["citation"],
+                text=point.payload["text"],
+                score=point.score,
             )
-            for hit in hits
+            for point in response.points
         ]

@@ -12,7 +12,7 @@ class BM25Retriever:
     def retrieve(self, query: str) -> list[RetrievalResult]:
         resp = self.client.search(
             index=self.index,
-            query={"match": {"text": query}},
+            query={"multi_match": {"query": query, "fields": ["text", "citation"]}},
             size=self.top_k,
         )
         return [

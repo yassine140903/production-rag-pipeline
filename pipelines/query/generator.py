@@ -1,9 +1,13 @@
 import os
 from dotenv import load_dotenv
-import google.generativeai as genai
+from openai import OpenAI
 
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+client = OpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+)
 
 
 SYSTEM_PROMPT = """You are a GDPR knowledge assistant. Answer questions using ONLY the provided context.
@@ -27,16 +31,19 @@ Provide a grounded answer following your rules."""
 
 
 class GDPRGenerator:
-    def __init__(self, model_name: str = "gemini-2.0-flash"):
-        self.model = genai.GenerativeModel(
-            model_name=model_name,
-            system_instruction=SYSTEM_PROMPT,
-        )
+    def __init__(self, model_name: str ="openrouter/free"):
+        self.model_name = model_name
 
     def generate(self, question: str, context: str) -> str:
         if not context.strip():
             return "I cannot answer this based on the available context."
 
         prompt = USER_TEMPLATE.format(context=context, question=question)
-        response = self.model.generate_content(prompt)
-        return response.text
+        response = client.chat.completions.create(
+            model=self.model_name,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt},
+            ],
+        )
+        return response.choices[0].message.content
