@@ -9,10 +9,20 @@ class BM25Retriever:
         self.index = index
         self.top_k = top_k
 
-    def retrieve(self, query: str) -> list[RetrievalResult]:
+    def retrieve(self, query: str, article_filter: int = None) -> list[RetrievalResult]:
+        es_query = {"match": {"text": query}}
+
+        if article_filter is not None:
+            es_query = {
+                "bool": {
+                    "must": {"match": {"text": query}},
+                    "filter": {"term": {"article": article_filter}},
+                }
+            }
+
         resp = self.client.search(
             index=self.index,
-            query={"multi_match": {"query": query, "fields": ["text", "citation"]}},
+            query=es_query,
             size=self.top_k,
         )
         return [
