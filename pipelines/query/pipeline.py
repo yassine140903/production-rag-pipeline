@@ -39,8 +39,10 @@ class QueryPipeline:
 
         answer = self.generator.generate(question, context)
 
+ # Replace the return statement in pipeline.py
         return {
             "answer": answer,
+            "context": context,
             "sources": [
                 {"citation": r.citation, "article": r.article_number}
                 for r in reranked
