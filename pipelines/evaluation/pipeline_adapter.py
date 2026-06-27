@@ -15,13 +15,20 @@ def make_pipeline_fn(pipeline: QueryPipeline):
     """
     def pipeline_fn(query: str) -> PipelineOutput:
         result = pipeline.run(query)
-
-        retrieved_ids = [s["citation"] for s in result["sources"]]
+    
+        if not result["context"].strip():
+            print(f"  ⚠ EMPTY CONTEXT for: {query[:60]}")
+        seen = set()
+        retrieved_ids = []
+        for s in result["sources"]:
+            art_id = s["citation"].split(", Paragraph")[0]
+            if art_id not in seen:
+                seen.add(art_id)
+                retrieved_ids.append(art_id)
 
         return PipelineOutput(
             retrieved_ids=retrieved_ids,
             generated_answer=result["answer"],
             context=result["context"],
         )
-
     return pipeline_fn

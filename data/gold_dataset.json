@@ -1,0 +1,299 @@
+{
+  "version": "1.0.0",
+  "samples": [
+    {
+      "query": "What is the main purpose of this GDPR regulation?",
+      "relevant_sources": [
+        "GDPR Article 1"
+      ],
+      "reference_answer": "This Regulation establishes rules for protecting natural persons' personal data processing and ensures the free movement of personal data within the EU. It safeguards fundamental rights and freedoms, particularly the right to data protection. (Article 1(1)-(2))",
+      "tier": "gold"
+    },
+    {
+      "query": "When is it legally acceptable for a company to process my personal data without my consent under GDPR?",
+      "relevant_sources": [
+        "GDPR Article 6"
+      ],
+      "reference_answer": "Under GDPR Article 6(1), processing is lawful without consent if it\u2019s necessary for fulfilling a contract with you, compliance with a legal obligation, protecting vital interests, performing a public task, or pursuing legitimate interests\u2014unless your rights override those interests. Public authorities must rely solely on (a), (b), (c), or (e) of paragraph 1 and cannot use the legitimate interests basis (f). (Article 6(1)(a)-(f), Article 6(1)(f))",
+      "tier": "gold"
+    },
+    {
+      "query": "How old does a child need to be to give their own consent for data processing when using online services?",
+      "relevant_sources": [
+        "GDPR Article 8"
+      ],
+      "reference_answer": "A child must be at least 16 years old to give their own consent for data processing when using online services, as per Article 8(1) of the GDPR. Member States can lower this age to no less than 13 years by law.",
+      "tier": "gold"
+    },
+    {
+      "query": "Can I ask the company what data they have about me and why they're using it?",
+      "relevant_sources": [
+        "GDPR Article 15"
+      ],
+      "reference_answer": "Yes, under Article 15(1), you have the right to request confirmation about whether your personal data is being processed and to access that data, including its purpose and categories. The controller must also provide information about the recipients of your data and your rights regarding rectification or erasure (Article 15(1)(a)-(e)).",
+      "tier": "gold"
+    },
+    {
+      "query": "I want to delete my personal data from a website I no longer use. Can they refuse to delete it?",
+      "relevant_sources": [
+        "GDPR Article 17"
+      ],
+      "reference_answer": "The website (controller) must erase your personal data without undue delay if it\u2019s no longer necessary for their original purpose (Article 17(1)(a)). However, they may refuse if the data is still needed for legal obligations, public interest, or defending legal claims under Article 17(3).",
+      "tier": "gold"
+    },
+    {
+      "query": "Can I stop a company from using my personal data if they're using it for direct marketing?",
+      "relevant_sources": [
+        "GDPR Article 21"
+      ],
+      "reference_answer": "Yes, you can object at any time to the processing of your personal data for direct marketing purposes, including profiling related to such marketing. Once you object, the company must stop processing your data for these purposes immediately (Article 21(2-3)).",
+      "tier": "gold"
+    },
+    {
+      "query": "How does GDPR ensure that only necessary personal data is processed by default?",
+      "relevant_sources": [
+        "GDPR Article 25"
+      ],
+      "reference_answer": "GDPR requires controllers to set up systems where only the minimal necessary personal data is processed for specific purposes by default, covering collection amounts, processing extent, storage duration, and accessibility. This ensures data isn't accessible to an indefinite number of people without user intervention (Article 25(2)).",
+      "tier": "gold"
+    },
+    {
+      "query": "What responsibilities does a data processor have when handling personal data on behalf of a controller under GDPR?",
+      "relevant_sources": [
+        "GDPR Article 28"
+      ],
+      "reference_answer": "A data processor must follow strict contractual obligations outlined in Article 28(3), such as processing data only on documented instructions from the controller, ensuring confidentiality of personnel, implementing security measures per Article 32, and assisting the controller with data subject rights requests. Additionally, they must notify the controller immediately if an instruction violates the Regulation, as required by Article 28(3)(h).",
+      "tier": "gold"
+    },
+    {
+      "query": "What should I do if my company experiences a data breach under GDPR?",
+      "relevant_sources": [
+        "GDPR Article 33"
+      ],
+      "reference_answer": "You must notify the relevant supervisory authority within 72 hours of becoming aware of the breach, unless it\u2019s unlikely to pose a risk to individuals. If you miss the 72-hour deadline, you\u2019ll need to explain the delay. The notification should include details like the breach\u2019s nature, affected data subjects, likely consequences, and your response plan (Article 33(1-3)).",
+      "tier": "gold"
+    },
+    {
+      "query": "When do I need to do a data protection impact assessment for my project?",
+      "relevant_sources": [
+        "GDPR Article 35"
+      ],
+      "reference_answer": "You must conduct a data protection impact assessment prior to processing if the type of processing\u2014especially using new technologies\u2014is likely to result in a high risk to people\u2019s rights and freedoms (Article 35(1)). This includes systematic and large-scale profiling, large-scale processing of sensitive data, or large-scale monitoring of public areas (Article 35(3)).",
+      "tier": "gold"
+    },
+    {
+      "query": "When do I need to appoint a data protection officer for my organization?",
+      "relevant_sources": [
+        "GDPR Article 37"
+      ],
+      "reference_answer": "You must appoint a data protection officer if your organization is a public authority (excluding courts in judicial capacity), if your core activities involve large-scale systematic monitoring of individuals, or if you process large-scale special categories of data (like health or biometric data) or criminal conviction data. These requirements are outlined in Article 37(1) of the GDPR.",
+      "tier": "gold"
+    },
+    {
+      "query": "How does the EU decide if a country outside Europe provides enough data protection?",
+      "relevant_sources": [
+        "GDPR Article 45"
+      ],
+      "reference_answer": "The Commission assesses factors like the rule of law, human rights, data protection laws, enforcement by independent authorities, and international commitments of the country (Article 45(2)). If deemed adequate, the Commission issues an implementing act, reviewed at least every four years, to confirm ongoing compliance (Article 45(3)).",
+      "tier": "gold"
+    },
+    {
+      "query": "Can I transfer my personal data to a company in the US if they don't have EU data protection approval?",
+      "relevant_sources": [
+        "GDPR Article 49"
+      ],
+      "reference_answer": "Yes, but only if you've given explicit consent after being informed of the risks, or the transfer meets specific exceptions like being necessary for a contract (Article 49(1)(a)-(c)). Without an adequacy decision or safeguards, the transfer must rely on one of these conditions.",
+      "tier": "gold"
+    },
+    {
+      "query": "Can government officials interfere with the decisions of a data protection authority?",
+      "relevant_sources": [
+        "GDPR Article 52"
+      ],
+      "reference_answer": "No, according to Article 52(2), members of supervisory authorities must remain free from any external influence, direct or indirect, and must not seek or take instructions from anybody, including government officials. This ensures their complete independence in performing tasks under the GDPR.",
+      "tier": "gold"
+    },
+    {
+      "query": "What powers does a data protection authority have if they suspect a company is mishandling personal data?",
+      "relevant_sources": [
+        "GDPR Article 58"
+      ],
+      "reference_answer": "A supervisory authority can investigate the company through data protection audits, order the controller or processor to provide information, and access their premises and data processing equipment under Union or Member State procedural law (Article 58(1)(b), (a), (f)). They may also issue warnings or reprimands if processing operations likely infringe the GDPR (Article 58(2)(a), (b)).",
+      "tier": "gold"
+    },
+    {
+      "query": "What happens if a supervisory authority disagrees with the draft decision from the lead supervisory authority?",
+      "relevant_sources": [
+        "GDPR Article 60"
+      ],
+      "reference_answer": "If a supervisory authority raises a relevant and reasoned objection within four weeks, the lead supervisory authority must either address the objection or submit the matter to the consistency mechanism under Article 63. If the objection is followed, a revised draft is submitted for further review before finalization (Article 60(4-5)).",
+      "tier": "gold"
+    },
+    {
+      "query": "Can a supervisory authority take immediate action to protect people's data rights without following the usual procedures?",
+      "relevant_sources": [
+        "GDPR Article 66"
+      ],
+      "reference_answer": "Yes, under exceptional circumstances, a supervisory authority can adopt provisional measures to protect data subjects' rights without waiting for the consistency mechanism or the procedure under Article 60, but these measures cannot last longer than three months. The authority must immediately inform the other supervisory authorities, the Board, and the Commission of the measures and the reasons for adopting them, as outlined in Article 66(1).",
+      "tier": "gold"
+    },
+    {
+      "query": "Who makes up the European Data Protection Board?",
+      "relevant_sources": [
+        "GDPR Article 68"
+      ],
+      "reference_answer": "The European Data Protection Board is composed of the head of one supervisory authority from each Member State and the European Data Protection Supervisor, or their representatives. If a Member State has multiple supervisory authorities, they appoint a joint representative under national law (Article 68(3-4)).",
+      "tier": "gold"
+    },
+    {
+      "query": "How are decisions made by the GDPR Board when they're voting?",
+      "relevant_sources": [
+        "GDPR Article 72"
+      ],
+      "reference_answer": "The Board takes decisions by a simple majority of its members unless the Regulation specifies otherwise (Article 72(1)). This means more than half of the members must agree for a decision to pass.",
+      "tier": "gold"
+    },
+    {
+      "query": "If a company mishandles my personal data and causes me emotional distress, can I sue them for compensation?",
+      "relevant_sources": [
+        "GDPR Article 82"
+      ],
+      "reference_answer": "Yes, under Article 82(1), you have the right to receive compensation for any material or non-material damage caused by an infringement of the GDPR. This includes emotional distress.",
+      "tier": "gold"
+    },
+    {
+      "query": "How high can GDPR fines go for serious violations like unauthorized data transfers?",
+      "relevant_sources": [
+        "GDPR Article 83"
+      ],
+      "reference_answer": "For serious infringements such as unlawful transfers of personal data to third countries (Article 44-49), administrative fines can reach up to \u20ac20 million or 4% of the company\u2019s total worldwide annual turnover, whichever is higher (Article 83(5)(c)). This applies equally to public authorities if national law permits fines under Article 83(7).",
+      "tier": "gold"
+    },
+    {
+      "query": "Do journalists have any special considerations under GDPR when handling personal data?",
+      "relevant_sources": [
+        "GDPR Article 85"
+      ],
+      "reference_answer": "Yes, GDPR allows Member States to create exemptions for processing personal data for journalistic purposes to balance data protection with freedom of expression. This is outlined in Article 85(2), which permits derogations from most core GDPR provisions if necessary to reconcile these rights.",
+      "tier": "gold"
+    },
+    {
+      "query": "What rights do I have under GDPR regarding my personal data when it's processed by my employer for workplace monitoring?",
+      "relevant_sources": [
+        "GDPR Article 88"
+      ],
+      "reference_answer": "Under GDPR Article 88, Member States can set specific rules for workplace monitoring to protect employees' rights, including measures for transparency and safeguarding human dignity. These rules must balance monitoring needs with protecting your legitimate interests and fundamental rights, particularly regarding how your data is collected and used at work (Art. 88(2)).",
+      "tier": "gold"
+    },
+    {
+      "query": "Is the old data protection directive still in effect?",
+      "relevant_sources": [
+        "GDPR Article 94"
+      ],
+      "reference_answer": "No, Directive 95/46/EC was repealed on 25 May 2018 as stated in Article 94(1). After this date, all references to the old directive should be treated as references to the GDPR instead.",
+      "tier": "gold"
+    },
+    {
+      "query": "When did the GDPR officially start applying?",
+      "relevant_sources": [
+        "GDPR Article 99"
+      ],
+      "reference_answer": "The GDPR began to apply on 25 May 2018, as stated in Article 99(2) of the regulation. This date marks the enforcement of the law across the European Union.",
+      "tier": "gold"
+    },
+    {
+      "query": "Under what conditions can a company use a customer's personal data for marketing purposes after collecting it for order processing, and what principles must it follow?",
+      "relevant_sources": [
+        "GDPR Article 5",
+        "GDPR Article 6"
+      ],
+      "reference_answer": "The company can only use the data for marketing if it has a separate legal basis for this purpose under Article 6 (e.g., consent under Article 6(1)(a) or legitimate interests under Article 6(1)(f)), as further processing for marketing is incompatible with order processing unless explicitly permitted. The company must ensure transparency and purpose limitation under Article 5(1)(b), meaning it must inform the customer about the new purpose and obtain separate consent if required. Additionally, the company must comply with accountability principles in Article 5(2) by being able to demonstrate compliance with these requirements.",
+      "tier": "gold"
+    },
+    {
+      "query": "What are the age requirements and consent conditions for processing a child's personal data when offering an online gaming service in the EU?",
+      "relevant_sources": [
+        "GDPR Article 7",
+        "GDPR Article 8"
+      ],
+      "reference_answer": "For children under 16 (or below 13 if a Member State lowers the age), consent must be given or authorized by the holder of parental responsibility (Article 8(1)). The controller must make reasonable efforts to verify this consent (Article 8(2)). Additionally, the consent must meet the criteria of Article 7, including being clearly distinguishable, easily accessible, and as easy to withdraw as to give (Article 7(2)-(3)).",
+      "tier": "gold"
+    },
+    {
+      "query": "If I request my data to be deleted under the 'right to be forgotten' (Article 17), can the company still keep a copy for legal defense purposes, and can I access the data they plan to keep?",
+      "relevant_sources": [
+        "GDPR Article 15",
+        "GDPR Article 17"
+      ],
+      "reference_answer": "Under Article 17(3)(e), the controller may retain personal data if necessary for establishing, exercising, or defending legal claims, even after a deletion request. However, you can still access the remaining data under Article 15, which grants you the right to obtain confirmation of whether your data is being processed and to review any retained data (excluding exemptions like legal defense).",
+      "tier": "gold"
+    },
+    {
+      "query": "A data subject objects to the processing of their personal data under Article 21, but the controller believes they have overriding legitimate grounds. Can the controller continue processing, and what rights does the data subject have under Articles 18 and 19?",
+      "relevant_sources": [
+        "GDPR Article 18",
+        "GDPR Article 19",
+        "GDPR Article 21"
+      ],
+      "reference_answer": "Under Article 18(1)(d), the data subject can request restriction of processing pending verification of the controller's legitimate grounds. If the controller complies with the restriction, Article 19 requires them to notify all recipients of any rectification, erasure, or restriction of processing.",
+      "tier": "gold"
+    },
+    {
+      "query": "If two companies jointly decide to collect and process customer data for marketing purposes, what obligations do they have under GDPR regarding data minimization and demonstrating compliance?",
+      "relevant_sources": [
+        "GDPR Article 24",
+        "GDPR Article 25",
+        "GDPR Article 26"
+      ],
+      "reference_answer": "As joint controllers under Article 26(1), both companies must transparently determine their responsibilities for compliance, including implementing measures for data minimization under Article 25(2). They must also ensure appropriate technical and organizational measures are in place under Article 24(1) to demonstrate compliance, such as through certification mechanisms under Article 25(3) or 42.",
+      "tier": "gold"
+    },
+    {
+      "query": "If a data processor subcontracts processing activities to another third-party service, what responsibilities do both parties have to ensure GDPR compliance?",
+      "relevant_sources": [
+        "GDPR Article 28",
+        "GDPR Article 29"
+      ],
+      "reference_answer": "The initial processor must obtain prior written authorization from the controller before engaging another processor, as required by Article 28(2). Both processors must ensure their subcontractors comply with the same data protection obligations outlined in a binding contract under Article 28(3), and the initial processor remains fully liable to the controller for any failures by the subcontractor, per Article 28(4). Additionally, all persons processing personal data must act solely on documented instructions from the controller, per Article 29.",
+      "tier": "gold"
+    },
+    {
+      "query": "Under what circumstances does a controller need to notify both the supervisory authority and the affected data subjects about a personal data breach?",
+      "relevant_sources": [
+        "GDPR Article 33",
+        "GDPR Article 34"
+      ],
+      "reference_answer": "A controller must notify the supervisory authority within 72 hours of becoming aware of a breach under Article 33(1), unless the breach is unlikely to pose a risk to individuals. If the breach is likely to result in a high risk to rights and freedoms, the controller must also communicate the breach to affected data subjects without undue delay, as required by Article 34(1). This dual notification ensures both regulatory oversight and transparency to individuals.",
+      "tier": "gold"
+    },
+    {
+      "query": "Under what conditions can a company transfer personal data to a third country that does not have an adequacy decision from the European Commission?",
+      "relevant_sources": [
+        "GDPR Article 45",
+        "GDPR Article 46",
+        "GDPR Article 47"
+      ],
+      "reference_answer": "A company can transfer personal data to a third country without an adequacy decision only if it provides appropriate safeguards as outlined in Article 46. These safeguards may include binding corporate rules (Article 47), standard data protection clauses, or contractual clauses approved by a supervisory authority. Additionally, the transfer must ensure enforceable data subject rights and effective legal remedies, as required by Article 46(1).",
+      "tier": "gold"
+    },
+    {
+      "query": "How does GDPR ensure that supervisory authorities can consistently apply data protection rules across the EU?",
+      "relevant_sources": [
+        "GDPR Article 51",
+        "GDPR Article 52"
+      ],
+      "reference_answer": "Supervisory authorities must cooperate with each other and the Commission to ensure consistent application (Article 51(2)), with Member States designating a lead authority for consistency mechanisms (Article 51(3)). Each authority must also remain independent to avoid conflicts of interest (Article 52(1)-(2)), ensuring unbiased enforcement across member states.",
+      "tier": "gold"
+    },
+    {
+      "query": "What steps can a data subject take if they are dissatisfied with the outcome of their complaint lodged with a supervisory authority under Article 77?",
+      "relevant_sources": [
+        "GDPR Article 77",
+        "GDPR Article 78",
+        "GDPR Article 79"
+      ],
+      "reference_answer": "A data subject can seek an effective judicial remedy under Article 78(1) against a legally binding decision of a supervisory authority, or under Article 78(2) if the authority does not handle the complaint or fails to inform within three months. Additionally, under Article 79(1), the data subject has the right to an effective judicial remedy directly against the controller or processor if they believe their GDPR rights have been infringed.",
+      "tier": "gold"
+    }
+  ]
+}

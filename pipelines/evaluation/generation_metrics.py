@@ -5,7 +5,6 @@ import os
 import json
 import re
 
-
 FAITHFULNESS_PROMPT = """You are an impartial judge evaluating whether an AI-generated answer is faithful to the provided context.
 
 Faithfulness means the answer ONLY contains claims that are supported by the context. An answer that adds information not in the context is NOT faithful, even if that information is correct.
@@ -47,31 +46,26 @@ Respond with ONLY a JSON object: {{"score": <int>, "reason": "<brief explanation
 
 
 def _get_judge_client() -> OpenAI:
-    """Create OpenAI client pointing to OpenRouter."""
     return OpenAI(
-        base_url="https://openrouter.ai/api/v1",
-        api_key=os.getenv("OPENROUTER_API_KEY"),
+        base_url="https://api.mistral.ai/v1",
+        api_key=os.getenv("MISTRAL_API_KEY"),
     )
 
 
 def _call_judge(prompt: str, client: OpenAI = None) -> dict:
-    """Send a prompt to the judge model and parse the JSON response.
-
-    Returns:
-        Dict with 'score' (int 1-5) and 'reason' (str).
-    """
     if client is None:
         client = _get_judge_client()
 
-    response = client.chat.completions.create(
-        model=os.getenv("JUDGE_MODEL", "openrouter/auto"),
+    from core.llm_client import call_with_retry
+
+    raw = call_with_retry(
+        client,
+        model=os.getenv("JUDGE_MODEL", "mistral-small-latest"),
         messages=[{"role": "user", "content": prompt}],
         temperature=0.0,
     )
 
-    raw = response.choices[0].message.content.strip()
-
-    # Handle markdown-wrapped JSON
+    raw = raw.strip()
     raw = re.sub(r"^```json\s*", "", raw)
     raw = re.sub(r"\s*```$", "", raw)
 
