@@ -1,3 +1,4 @@
+import time
 from qdrant_client import QdrantClient
 from elasticsearch import Elasticsearch
 from core.embedder import Embedder
@@ -24,22 +25,38 @@ class QueryPipeline:
         self.generator = GDPRGenerator()
 
     def run(self, question: str) -> dict:
-        parsed = preprocess_query(question)
+        timings = {}
 
+        t0 = time.perf_counter()
+        parsed = preprocess_query(question)
+        timings["preprocessing"] = time.perf_counter() - t0
+
+        t0 = time.perf_counter()
         dense_results = self.dense_retriever.retrieve(question)
+        timings["dense_retrieval"] = time.perf_counter() - t0
+
+        t0 = time.perf_counter()
         bm25_results = self.bm25_retriever.retrieve(
             question, article_filter=parsed["article_filter"]
         )
+        timings["bm25_retrieval"] = time.perf_counter() - t0
 
+        t0 = time.perf_counter()
         fused = rrf_fuse(dense_results, bm25_results)
+        timings["fusion"] = time.perf_counter() - t0
 
+        t0 = time.perf_counter()
         reranked = self.reranker.rerank(question, fused)
+        timings["reranking"] = time.perf_counter() - t0
 
+        t0 = time.perf_counter()
         context = self.context_assembler.assemble(reranked)
+        timings["context_assembly"] = time.perf_counter() - t0
 
+        t0 = time.perf_counter()
         answer = self.generator.generate(question, context)
+        timings["generation"] = time.perf_counter() - t0
 
- # Replace the return statement in pipeline.py
         return {
             "answer": answer,
             "context": context,
@@ -47,4 +64,7 @@ class QueryPipeline:
                 {"citation": r.citation, "article": r.article_number}
                 for r in reranked
             ],
+            "timings": timings,
+            "top_fusion_score": fused[0].score if fused else 0.0,
+            "top_reranker_score": reranked[0].score if reranked else 0.0,
         }
