@@ -1,4 +1,5 @@
 from qdrant_client import QdrantClient
+import os
 from qdrant_client.models import (
     VectorParams, Distance, PointStruct, Filter, FieldCondition, MatchValue
 )
@@ -8,8 +9,12 @@ VECTOR_SIZE = 384  # all-MiniLM-L6-v2 output dimension
 
 
 class QdrantStore:
-    def __init__(self, host: str = "localhost", port: int = 6333):
-        self.client = QdrantClient(host=host, port=port)
+
+    def __init__(self, host: str = None, port: int = None):
+        self.client = QdrantClient(
+            host=host or os.getenv("QDRANT_HOST", "localhost"),
+            port=port or int(os.getenv("QDRANT_PORT", "6333")),
+        )
 
     def create_collection(self):
         if not self.client.collection_exists(COLLECTION_NAME):

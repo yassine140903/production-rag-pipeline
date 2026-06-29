@@ -1,11 +1,14 @@
 from elasticsearch import Elasticsearch
+import os
 
 INDEX_NAME = "gdpr_chunks"
 
 
 class ESStore:
-    def __init__(self, host: str = "http://localhost:9201"):
-        self.client = Elasticsearch(host)
+    def __init__(self, url: str = None):
+        self.client = Elasticsearch(
+            url or os.getenv("ES_URL", "http://localhost:9200")
+        )
 
     def create_index(self):
         if not self.client.indices.exists(index=INDEX_NAME):

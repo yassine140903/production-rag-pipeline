@@ -28,6 +28,9 @@ services:
       - "8000:8000"
     env_file:
       - .env
+    environment:
+      - QDRANT_HOST=qdrant
+      - ES_URL=http://elasticsearch:9200
     depends_on:
       - qdrant
       - elasticsearch

@@ -1,12 +1,16 @@
+import os
 import time
-from fastapi import FastAPI, Request
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from prometheus_client import make_asgi_app
-from qdrant_client import QdrantClient
-from elasticsearch import Elasticsearch
 from core.embedder import Embedder
+from core.qdrant_store import QdrantStore
+from core.es_store import ESStore
 from pipelines.query.pipeline import QueryPipeline
+from pipelines.ingestion.pipeline import run_ingestion
+from api.eval_runner import run_eval_and_update_metrics
 from api.metrics import (
     REQUEST_COUNT,
     REQUEST_LATENCY,
@@ -16,9 +20,8 @@ from api.metrics import (
     RERANKER_TOP_SCORE,
     ABSTENTION_COUNT,
 )
-from api.eval_runner import run_eval_and_update_metrics
 
-
+GDPR_HTML_PATH = "data/Official_Journal_L_119_2016.html"
 
 
 # ── Request / Response schemas ───────────────────────────────
@@ -32,19 +35,41 @@ class QueryResponse(BaseModel):
     sources: list[dict]
 
 
+# ── Shared dependencies ─────────────────────────────────────
+
+qdrant_store = QdrantStore()
+es_store = ESStore()
+embedder = Embedder()
+pipeline = QueryPipeline(
+    qdrant_client=qdrant_store.client,
+    es_client=es_store.client,
+    embedder=embedder,
+)
+
+
+# ── Lifespan (startup / shutdown) ────────────────────────────
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        count = qdrant_store.count()
+    except Exception:
+        count = 0
+
+    if count == 0:
+        print("Empty index detected — running ingestion...")
+        run_ingestion(GDPR_HTML_PATH)
+        print("Ingestion complete.")
+    else:
+        print(f"Index already populated ({count} vectors). Skipping ingestion.")
+    yield
+
+
 # ── App setup ────────────────────────────────────────────────
 
-app = FastAPI(title="GDPR RAG API")
-
-# Mount Prometheus /metrics endpoint
+app = FastAPI(title="GDPR RAG API", lifespan=lifespan)
 metrics_app = make_asgi_app()
 app.mount("/metrics", metrics_app)
-
-# Initialize pipeline dependencies
-qdrant = QdrantClient(host="localhost", port=6333)
-es = Elasticsearch("http://localhost:9201")
-embedder = Embedder()
-pipeline = QueryPipeline(qdrant_client=qdrant, es_client=es, embedder=embedder)
 
 
 # ── Health check ─────────────────────────────────────────────
@@ -54,7 +79,7 @@ def health():
     checks = {}
 
     try:
-        qdrant.get_collections()
+        qdrant_store.client.get_collections()
         checks["qdrant"] = "up"
         DEPENDENCY_UP.labels(service="qdrant").set(1)
     except Exception:
@@ -62,7 +87,7 @@ def health():
         DEPENDENCY_UP.labels(service="qdrant").set(0)
 
     try:
-        es.ping()
+        es_store.client.ping()
         checks["elasticsearch"] = "up"
         DEPENDENCY_UP.labels(service="elasticsearch").set(1)
     except Exception:
@@ -75,7 +100,7 @@ def health():
 
 # ── Query endpoint ───────────────────────────────────────────
 
-@app.post("/query")
+@app.post("/query", response_model=QueryResponse)
 def query(req: QueryRequest):
     start = time.perf_counter()
 
@@ -107,9 +132,11 @@ def query(req: QueryRequest):
         return JSONResponse(status_code=500, content={"error": str(e)})
 
 
+# ── Eval trigger ─────────────────────────────────────────────
+
 @app.post("/eval/run")
 def trigger_eval():
-    result = run_eval_and_update_metrics()
+    result = run_eval_and_update_metrics(pipeline)
     return {
         "status": "complete",
         "num_samples": result.num_samples,
