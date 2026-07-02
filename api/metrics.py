@@ -50,3 +50,23 @@ EVAL_MRR = Gauge("eval_mrr", "Latest MRR from eval run")
 EVAL_NDCG = Gauge("eval_ndcg_at_k", "Latest nDCG@k from eval run")
 EVAL_FAITHFULNESS = Gauge("eval_faithfulness", "Latest faithfulness score")
 EVAL_CORRECTNESS = Gauge("eval_correctness", "Latest correctness score")
+
+
+
+JUDGE_TRIGGER_COUNT = Counter(
+    "gdpr_judge_trigger_total",
+    "Number of times the LLM judge was triggered by low reranker score",
+)
+
+JUDGE_FAITHFULNESS = Histogram(
+    "gdpr_judge_faithfulness_score",
+    "Faithfulness score from LLM judge on flagged queries",
+    buckets=[1, 2, 3, 4, 5],
+)
+
+JUDGE_DIAGNOSIS = Counter(
+    "gdpr_judge_diagnosis_total",
+    "Failure diagnosis from feedback loop",
+    ["failure_type"],
+)
+

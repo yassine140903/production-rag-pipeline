@@ -1,6 +1,7 @@
 import os
 import time
 from contextlib import asynccontextmanager
+from api.feedback import maybe_trigger_judge
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -117,6 +118,12 @@ def query(req: QueryRequest):
 
         if "I cannot answer this based on the available context" in result["answer"]:
             ABSTENTION_COUNT.inc()
+
+        maybe_trigger_judge(
+            reranker_score=result.get("top_reranker_score"),
+            context=result.get("context", ""),
+            answer=result["answer"],
+        )
 
         total_latency = time.perf_counter() - start
         REQUEST_LATENCY.labels(endpoint="/query").observe(total_latency)
