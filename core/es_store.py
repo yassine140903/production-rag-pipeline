@@ -5,15 +5,16 @@ INDEX_NAME = "gdpr_chunks"
 
 
 class ESStore:
-    def __init__(self, url: str = None):
+    def __init__(self, url: str = None, index_name: str = INDEX_NAME):
+        self.index_name = index_name
         self.client = Elasticsearch(
-            url or os.getenv("ES_URL", "http://localhost:9200")
+            url or os.getenv("ES_URL", "http://localhost:9201")
         )
 
     def create_index(self):
-        if not self.client.indices.exists(index=INDEX_NAME):
+        if not self.client.indices.exists(index=self.index_name):
             self.client.indices.create(
-                index=INDEX_NAME,
+                index=self.index_name,
                 body={
                     "mappings": {
                         "properties": {
@@ -34,7 +35,7 @@ class ESStore:
     def index_chunks(self, chunks):
         for chunk in chunks:
             self.client.index(
-                index=INDEX_NAME,
+                index=self.index_name,
                 id=chunk.chunk_id,
                 document={
                     "chunk_id": chunk.chunk_id,
@@ -49,11 +50,11 @@ class ESStore:
                 },
             )
         # Force refresh so documents are immediately searchable
-        self.client.indices.refresh(index=INDEX_NAME)
+        self.client.indices.refresh(index=self.index_name)
 
     def search_bm25(self, query: str, top_k: int = 10):
         result = self.client.search(
-            index=INDEX_NAME,
+            index=self.index_name,
             body={
                 "query": {"match": {"text": query}},
                 "size": top_k,
@@ -62,4 +63,4 @@ class ESStore:
         return result["hits"]["hits"]
 
     def count(self) -> int:
-        return self.client.count(index=INDEX_NAME)["count"]
+        return self.client.count(index=self.index_name)["count"]

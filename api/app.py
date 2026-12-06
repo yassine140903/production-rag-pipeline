@@ -1,5 +1,9 @@
 import os
 import time
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from contextlib import asynccontextmanager
 from api.feedback import maybe_trigger_judge
 from fastapi import FastAPI

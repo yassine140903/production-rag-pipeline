@@ -1,5 +1,6 @@
 """Offline eval runner — updates Prometheus Gauges for Pillar 3 drift tracking."""
 
+import os
 from qdrant_client import QdrantClient
 from elasticsearch import Elasticsearch
 from openai import OpenAI
@@ -26,7 +27,7 @@ def run_eval_and_update_metrics(pipeline: QueryPipeline):
     pipeline_fn = make_pipeline_fn(pipeline)
 
     judge_client = OpenAI(
-        api_key="__MISTRAL_KEY__",
+        api_key=os.getenv("MISTRAL_API_KEY"),
         base_url="https://api.mistral.ai/v1",
     )
 

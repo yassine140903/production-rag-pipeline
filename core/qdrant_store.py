@@ -10,16 +10,17 @@ VECTOR_SIZE = 384  # all-MiniLM-L6-v2 output dimension
 
 class QdrantStore:
 
-    def __init__(self, host: str = None, port: int = None):
+    def __init__(self, host: str = None, port: int = None, collection_name: str = COLLECTION_NAME):
+        self.collection_name = collection_name
         self.client = QdrantClient(
             host=host or os.getenv("QDRANT_HOST", "localhost"),
             port=port or int(os.getenv("QDRANT_PORT", "6333")),
         )
 
     def create_collection(self):
-        if not self.client.collection_exists(COLLECTION_NAME):
+        if not self.client.collection_exists(self.collection_name):
             self.client.create_collection(
-                collection_name=COLLECTION_NAME,
+                collection_name=self.collection_name,
                 vectors_config=VectorParams(
                     size=VECTOR_SIZE,
                     distance=Distance.COSINE,
@@ -47,17 +48,17 @@ class QdrantStore:
         batch_size = 100
         for i in range(0, len(points), batch_size):
             self.client.upsert(
-                collection_name=COLLECTION_NAME,
+                collection_name=self.collection_name,
                 points=points[i:i + batch_size],
             )
 
     def get_by_id(self, chunk_id: str):
         results = self.client.retrieve(
-            collection_name=COLLECTION_NAME,
+            collection_name=self.collection_name,
             ids=[chunk_id],
         )
         return results[0] if results else None
 
     def count(self) -> int:
-        info = self.client.get_collection(COLLECTION_NAME)
+        info = self.client.get_collection(self.collection_name)
         return info.points_count

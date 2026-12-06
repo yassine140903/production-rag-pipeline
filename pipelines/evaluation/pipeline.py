@@ -3,6 +3,7 @@
 import json
 import os
 from dataclasses import asdict
+from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from elasticsearch import Elasticsearch
 from openai import OpenAI
@@ -12,6 +13,8 @@ from pipelines.query.pipeline import QueryPipeline
 from pipelines.evaluation.pipeline_adapter import make_pipeline_fn
 from pipelines.evaluation.eval_harness import EvalHarness
 from pipelines.evaluation.dataset_loader import load_eval_dataset
+
+load_dotenv()
 
 
 def main():

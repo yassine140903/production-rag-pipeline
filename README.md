@@ -23,7 +23,7 @@ The system is a **containerized monolith** with four components sharing in-memor
 5. Context assembly: parent grouping, aggregation scoring, max 5 articles
 6. LLM generation with citation contract: per-claim citations, abstention on insufficient context, legal disclaimer
 
-**Evaluation** — Measures system quality across two dimensions. Retrieval metrics (Recall@5, MRR, nDCG@5) are computed deterministically. Generation metrics (Faithfulness, Correctness) use LLM-as-judge scoring on a 1–5 scale. A gold dataset of 35 human-verified samples stratified across all 10 GDPR chapters serves as the trusted benchmark.
+**Evaluation** — Measures system quality across two dimensions. Retrieval metrics (Recall@5, MRR, nDCG@5) are computed deterministically. Generation metrics (Faithfulness, Correctness) use LLM-as-judge scoring on a 1–5 scale. A gold dataset of 35 samples (model-generated questions, human-verified answers and sources) stratified across all 10 GDPR chapters serves as the trusted benchmark.
 
 **Monitoring** — A cross-cutting observability layer (not a sequential pipeline) built on three pillars:
 
@@ -86,11 +86,11 @@ The system is a **containerized monolith** with four components sharing in-memor
 │   └── eval_sample.py       # EvalSample + EvalDataset models
 ├── data/
 │   ├── Official_Journal_L_119_2016.html  # Source GDPR document
-│   ├── gold_dataset.json    # 35 human-verified eval samples
+│   ├── gold_dataset.json    # 35 samples: model-generated questions, human-verified answers and sources
 │   └── eval_dataset.json    # 224 synthetic eval samples
 ├── scripts/
 │   └── calibrate_thresholds.py  # Threshold calibration script
-├── tests/                   # 62 unit tests (all mocked, zero infra dependency)
+├── tests/                   # 93 tests: 85 unit + 8 integration (see Running Tests)
 ├── docker-compose.yml       # 5 services: Qdrant, ES, API, Prometheus, Grafana
 ├── Dockerfile               # Python 3.11-slim, uvicorn
 ├── prometheus.yml           # Scrape config for gdpr-api:8000
@@ -104,14 +104,14 @@ The system is a **containerized monolith** with four components sharing in-memor
 ### Prerequisites
 
 - Docker and Docker Compose
-- A Mistral API key (get one at [console.mistral.ai](https://console.mistral.ai))
+- A Mistral API key (get one at [console.mistral.ai](https://console.mistral.ai)). As of Oct 2026 the Mistral API requires a paid plan: generation and `POST /eval/run` need a `MISTRAL_API_KEY` from a paid Mistral account.
 
 ### Setup
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/gdpr-rag-knowledge-platform.git
-cd gdpr-rag-knowledge-platform
+git clone https://github.com/yassine140903/production-rag-pipeline.git
+cd production-rag-pipeline
 ```
 
 2. Create a `.env` file at the project root:
@@ -203,7 +203,7 @@ Prometheus scrape endpoint. Returns all metrics in Prometheus exposition format.
 
 ## Evaluation Results
 
-Baseline metrics on the gold dataset (35 human-verified samples, stratified across all 10 GDPR chapters):
+Baseline metrics on the gold dataset (35 samples: model-generated questions, human-verified answers and sources, stratified across all 10 GDPR chapters):
 
 | Metric | Score |
 |--------|-------|
@@ -212,6 +212,8 @@ Baseline metrics on the gold dataset (35 human-verified samples, stratified acro
 | nDCG@5 | 0.7416 |
 | Faithfulness | 4.66 / 5 |
 | Correctness | 4.17 / 5 |
+
+Retrieval metrics were re-verified on a fully rebuilt stack in Dec 2026: all 35 gold queries reproduce exactly (`scripts/reproduce_retrieval.py`, no LLM calls). Generation metrics (Faithfulness, Correctness) were measured with Mistral Small as both generator and judge.
 
 30 out of 35 queries scored 4 or above on correctness. Remaining failures are retrieval-bound (Articles 49, 52, 29), not generation-bound — the LLM answers correctly when relevant context is retrieved.
 
@@ -287,8 +289,20 @@ The engineer doesn't manually check every query. Instead, they see a Grafana das
 
 ## Running Tests
 
+93 tests: 85 unit tests (mocked, no services needed) and 8 integration tests (`tests/test_qdrant_store.py`, `tests/test_es_store.py`) that need Qdrant and Elasticsearch running. The integration tests use their own `gdpr_chunks_test` collection/index, created and deleted by a fixture; they never touch the live `gdpr_chunks`. No test calls a live LLM.
+
+Dev setup:
 ```bash
-pytest tests/ -v
+pip install -r requirements-dev.txt
 ```
 
-All 62 tests are fully mocked with zero infrastructure dependencies — no Docker containers needed.
+Unit tests only:
+```bash
+pytest --ignore=tests/test_qdrant_store.py --ignore=tests/test_es_store.py
+```
+
+Full suite (Elasticsearch is reachable from the host on port 9201, container port 9200):
+```bash
+docker compose up -d qdrant elasticsearch
+pytest
+```
