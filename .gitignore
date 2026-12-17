@@ -4,3 +4,5 @@ __pycache__
 .env
 CLAUDE.md
 .local/
+
+data/cache/

@@ -1,0 +1,419 @@
+"""One OpenAI-compatible LLM client with a persistent SQLite cache (v2).
+
+`call_llm(role, messages, tools=None, **overrides) -> LLMResult`
+
+* Provider/model/base URL/key come from `core.config` roles.
+* Cache key = sha256 of canonical JSON of provider, base_url, model, messages,
+  tools and every request param. Errors, timeouts and 429s are never cached.
+* After every real call, `x-ratelimit-*` / `retry-after` headers are parsed
+  into `LLMResult.rate_limits` (raw strings, nothing invented).
+* Retries: 429/5xx/connection errors/timeouts, exponential backoff, max 3 tries,
+  honours retry-after, then TransportError (a server problem, not a model failure).
+  A daily-limit 429 is not retried: DailyLimitReached is raised.
+* A provider 400 "parsing failed" on a tool call is a MODEL failure: returned as an
+  LLMResult with `model_error` set (no tool calls), never cached.
+
+v1's generator and judge are NOT wired to this client yet (first step of M3).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import os
+import re
+import sqlite3
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import openai
+from openai import OpenAI
+
+from core.config import RoleConfig, get_role, validate_effort
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_CACHE_PATH = Path("data/cache/llm_cache.sqlite")
+CACHE_PATH_ENV = "LLM_CACHE_PATH"
+MAX_TRIES = 3
+NEAR_CTX_FRACTION = 0.95  # prompt_tokens >= this share of the configured context -> near_ctx_limit
+BACKOFF_BASE_S = 2.0
+BACKOFF_CAP_S = 60.0
+DEFAULT_TIMEOUT_S = 120.0
+
+_sleep = time.sleep  # patched in tests
+request_count = 0  # real HTTP attempts made by this process (retries included)
+
+
+class DailyLimitReached(RuntimeError):
+    """A per-day request/token quota is exhausted; retrying is pointless."""
+
+    def __init__(self, message: str, reset: str | None = None):
+        super().__init__(message)
+        self.reset = reset
+
+
+class TransportError(RuntimeError):
+    """Transport/server failure after retries: connection refused/reset, timeout, 5xx
+    (incl. model-load errors), or a non-daily 429 that outlasted the retries.
+    Not a model failure; never cached."""
+
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
+
+
+class _ToolParseFailure(Exception):
+    """Provider returned 400 because the model's tool call could not be parsed (model failure)."""
+
+    def __init__(self, message: str, body: Any):
+        super().__init__(message)
+        self.body = body
+
+
+_TOOL_PARSE_RE = re.compile(r"parsing failed|tool_use_failed|failed_generation|failed to parse tool|could not be parsed", re.I)
+
+
+@dataclass
+class Usage:
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    reasoning_tokens: int | None = None  # None when the provider does not return it
+    total_tokens: int | None = None
+
+    def to_dict(self) -> dict[str, int | None]:
+        return {"prompt_tokens": self.prompt_tokens, "completion_tokens": self.completion_tokens,
+                "reasoning_tokens": self.reasoning_tokens, "total_tokens": self.total_tokens}
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "Usage":
+        return cls(d.get("prompt_tokens"), d.get("completion_tokens"),
+                   d.get("reasoning_tokens"), d.get("total_tokens"))
+
+
+@dataclass
+class ToolCall:
+    id: str | None
+    name: str
+    arguments_raw: str                 # exactly what the model sent
+    arguments: dict[str, Any] | None   # parsed JSON object, None if it did not parse to an object
+    parse_error: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"id": self.id, "name": self.name, "arguments_raw": self.arguments_raw,
+                "arguments": self.arguments, "parse_error": self.parse_error}
+
+
+@dataclass
+class LLMResult:
+    text: str | None
+    tool_calls: list[ToolCall]
+    raw: dict[str, Any]
+    usage: Usage
+    latency_s: float
+    cache_hit: bool
+    provider: str
+    model: str
+    rate_limits: dict[str, str] = field(default_factory=dict)
+    model_error: str | None = None   # set when the model's tool call was rejected as unparseable (never cached)
+    near_ctx_limit: bool = False     # prompt_tokens >= 95% of the role's configured context (silent-truncation risk)
+
+    @property
+    def reasoning_chars(self) -> int | None:
+        """Length of the reasoning text some servers (Ollama) return next to the answer; None if absent.
+        Used to estimate reasoning tokens when the server folds them into completion_tokens."""
+        try:
+            r = self.raw["choices"][0]["message"].get("reasoning")
+        except (KeyError, IndexError, TypeError, AttributeError):
+            return None
+        return len(r) if isinstance(r, str) else None
+
+    @property
+    def finish_reason(self) -> str | None:
+        try:
+            return self.raw["choices"][0].get("finish_reason")
+        except (KeyError, IndexError, TypeError, AttributeError):
+            return None
+
+
+# --------------------------------------------------------------------------- parsing
+
+def parse_usage(usage_obj: Any) -> Usage:
+    """Read usage from an SDK object or dict; missing fields stay None."""
+    if usage_obj is None:
+        return Usage()
+    d = usage_obj if isinstance(usage_obj, dict) else usage_obj.model_dump()
+    details = d.get("completion_tokens_details") or {}
+    reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
+    return Usage(d.get("prompt_tokens"), d.get("completion_tokens"), reasoning, d.get("total_tokens"))
+
+
+def parse_tool_calls(message: Any) -> list[ToolCall]:
+    calls: list[ToolCall] = []
+    for tc in (getattr(message, "tool_calls", None) or []):
+        fn = tc.function
+        raw = fn.arguments or ""
+        parsed: dict[str, Any] | None = None
+        err: str | None = None
+        try:
+            value = json.loads(raw) if raw.strip() else {}
+            if isinstance(value, dict):
+                parsed = value
+            else:
+                err = "arguments JSON is not an object"
+        except json.JSONDecodeError as e:
+            err = f"invalid JSON: {e.msg}"
+        calls.append(ToolCall(getattr(tc, "id", None), fn.name, raw, parsed, err))
+    return calls
+
+
+_RATE_PREFIXES = ("x-ratelimit-",)
+
+
+def parse_rate_limit_headers(headers: Any) -> dict[str, str]:
+    """Keep `x-ratelimit-*` and `retry-after` headers verbatim (lowercased names)."""
+    out: dict[str, str] = {}
+    if headers is None:
+        return out
+    for k, v in dict(headers).items():
+        lk = str(k).lower()
+        if lk.startswith(_RATE_PREFIXES) or lk == "retry-after":
+            out[lk] = str(v)
+    return out
+
+
+_DURATION_RE = re.compile(r"(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m(?!s))?(?:(\d+(?:\.\d+)?)s)?(?:(\d+(?:\.\d+)?)ms)?$")
+
+
+def parse_duration_s(text: str | None) -> float | None:
+    """'7.66s' / '2m59.56s' / '1h2m' / '30' (plain seconds) -> seconds; None if unparseable."""
+    if not text:
+        return None
+    text = text.strip()
+    try:
+        return float(text)
+    except ValueError:
+        pass
+    m = _DURATION_RE.fullmatch(text)
+    if not m or not any(m.groups()):
+        return None
+    h, mi, s, ms = (float(g) if g else 0.0 for g in m.groups())
+    return h * 3600 + mi * 60 + s + ms / 1000
+
+
+# --------------------------------------------------------------------------- cache
+
+def cache_path() -> Path:
+    return Path(os.environ.get(CACHE_PATH_ENV) or DEFAULT_CACHE_PATH)
+
+
+def _connect() -> sqlite3.Connection:
+    path = cache_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path)
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS llm_cache ("
+        "key TEXT PRIMARY KEY, created_at REAL NOT NULL, provider TEXT, model TEXT, "
+        "text TEXT, tool_calls TEXT, raw TEXT, usage TEXT, latency_s REAL)"
+    )
+    return conn
+
+
+def make_cache_key(provider: str, base_url: str, model: str, messages: list[dict],
+                   tools: list[dict] | None, params: dict[str, Any]) -> str:
+    payload = {"provider": provider, "base_url": base_url, "model": model,
+               "messages": messages, "tools": tools,
+               "params": {k: v for k, v in params.items() if v is not None}}
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _cache_get(key: str) -> LLMResult | None:
+    with _connect() as conn:
+        row = conn.execute("SELECT provider, model, text, tool_calls, raw, usage, latency_s "
+                           "FROM llm_cache WHERE key=?", (key,)).fetchone()
+    conn.close()
+    if row is None:
+        return None
+    provider, model, text, tool_calls, raw, usage, latency = row
+    return LLMResult(
+        text=text,
+        tool_calls=[ToolCall(**tc) for tc in json.loads(tool_calls)],
+        raw=json.loads(raw),
+        usage=Usage.from_dict(json.loads(usage)),
+        latency_s=latency,
+        cache_hit=True,
+        provider=provider,
+        model=model,
+        rate_limits={},  # headers describe a live call; none was made
+    )
+
+
+def _cache_put(key: str, r: LLMResult) -> None:
+    with _connect() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO llm_cache VALUES (?,?,?,?,?,?,?,?,?)",
+            (key, time.time(), r.provider, r.model, r.text,
+             json.dumps([tc.to_dict() for tc in r.tool_calls]),
+             json.dumps(r.raw), json.dumps(r.usage.to_dict()), r.latency_s))
+    conn.close()
+
+
+# --------------------------------------------------------------------------- client
+
+_clients: dict[tuple[str, str], OpenAI] = {}
+
+
+def _make_client(base_url: str, api_key: str, timeout: float) -> OpenAI:
+    # max_retries=0: retries are done here, so they are logged and counted.
+    return OpenAI(base_url=base_url, api_key=api_key, max_retries=0, timeout=timeout)
+
+
+def _get_client(base_url: str, api_key: str, timeout: float) -> OpenAI:
+    k = (base_url, f"{timeout}")
+    if k not in _clients:
+        _clients[k] = _make_client(base_url, api_key, timeout)
+    return _clients[k]
+
+
+_DAILY_RE = re.compile(r"per day|perday|\(rpd\)|\(tpd\)|requests per day|tokens per day", re.I)
+_TRY_AGAIN_RE = re.compile(r"try again in ([0-9hms.]*[0-9hms])", re.I)
+
+
+def _error_message(exc: openai.APIStatusError) -> str:
+    body = getattr(exc, "body", None)
+    if isinstance(body, dict):
+        err = body.get("error", body)
+        if isinstance(err, dict) and err.get("message"):
+            return str(err["message"])
+    return str(exc)
+
+
+def _headers_of(exc: openai.APIStatusError) -> dict[str, str]:
+    resp = getattr(exc, "response", None)
+    return parse_rate_limit_headers(getattr(resp, "headers", None))
+
+
+def is_daily_limit(exc: openai.APIStatusError) -> bool:
+    return bool(_DAILY_RE.search(_error_message(exc)))
+
+
+def _retry_delay(exc: openai.APIStatusError, attempt: int) -> float:
+    hdr = _headers_of(exc).get("retry-after")
+    secs = parse_duration_s(hdr)
+    if secs is not None:
+        return min(secs, BACKOFF_CAP_S * 5)
+    return min(BACKOFF_BASE_S * (2 ** attempt), BACKOFF_CAP_S)
+
+
+def _request(client: OpenAI, kwargs: dict[str, Any], role_name: str,
+             max_tries: int = MAX_TRIES) -> tuple[Any, dict[str, str]]:
+    """Send one request with retries. Returns (parsed completion, rate-limit headers).
+
+    Raises DailyLimitReached, _ToolParseFailure (model failure), TransportError
+    (connection/timeout/5xx/429 after retries) or the SDK's APIStatusError (other 4xx)."""
+    global request_count
+    model = kwargs.get("model")
+    for attempt in range(max_tries):
+        request_count += 1
+        last = attempt >= max_tries - 1
+        try:
+            raw = client.chat.completions.with_raw_response.create(**kwargs)
+            return raw.parse(), parse_rate_limit_headers(raw.headers)
+        except openai.APIStatusError as exc:
+            status = exc.status_code
+            if status == 429 and is_daily_limit(exc):
+                reset = _headers_of(exc).get("retry-after")
+                m = _TRY_AGAIN_RE.search(_error_message(exc))
+                reset = reset or (m.group(1) if m else None)
+                raise DailyLimitReached(
+                    f"Daily limit reached for {model} (role {role_name}); "
+                    f"reset in {reset or 'unknown'}.", reset=reset) from exc
+            if status == 400 and kwargs.get("tools") and _TOOL_PARSE_RE.search(_error_message(exc)):
+                raise _ToolParseFailure(_error_message(exc), getattr(exc, "body", None)) from exc
+            if status == 429 or status >= 500:
+                if last:
+                    raise TransportError(f"HTTP {status} from {model} (role {role_name}) after "
+                                         f"{max_tries} tries: {_error_message(exc)[:200]}", status) from exc
+                delay = _retry_delay(exc, attempt)
+                logger.warning("LLM call %s (role %s) got HTTP %s; retry %d/%d in %.1fs",
+                               model, role_name, status, attempt + 1, max_tries - 1, delay)
+                _sleep(delay)
+                continue
+            raise
+        except openai.APIConnectionError as exc:  # includes APITimeoutError
+            if last:
+                raise TransportError(f"{type(exc).__name__} calling {model} (role {role_name}) after "
+                                     f"{max_tries} tries: {exc}") from exc
+            delay = min(BACKOFF_BASE_S * (2 ** attempt), BACKOFF_CAP_S)
+            logger.warning("LLM call %s (role %s) %s; retry %d/%d in %.1fs",
+                           model, role_name, type(exc).__name__, attempt + 1, max_tries - 1, delay)
+            _sleep(delay)
+    raise AssertionError("unreachable")
+
+
+def _apply_ctx_guard(result: LLMResult, cfg: RoleConfig) -> LLMResult:
+    """Flag (and warn about) prompts that fill the configured context: Ollama truncates silently.
+    Skipped when the role has no configured context (hosted roles) or the server did not report
+    prompt_tokens. Recomputed on cache hits so the flag always reflects the current setting."""
+    num_ctx = cfg.resolved_num_ctx()
+    used = result.usage.prompt_tokens
+    result.near_ctx_limit = bool(num_ctx and used is not None and used >= NEAR_CTX_FRACTION * num_ctx)
+    if result.near_ctx_limit:
+        logger.warning("role %s: prompt_tokens=%s is >= %d%% of the configured context (%s tokens); "
+                       "the server may truncate this prompt", cfg.name, used, round(NEAR_CTX_FRACTION * 100), num_ctx)
+    return result
+
+
+def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | None = None,
+             *, bypass_cache: bool = False, **overrides: Any) -> LLMResult:
+    """Call an LLM role. `overrides` may include `model` (replaces the role's model),
+    `timeout` and `max_tries` (neither is part of the cache key) and any request param (temperature,
+    reasoning_effort, max_tokens, tool_choice, ...). A None override removes the param."""
+    cfg = get_role(role) if isinstance(role, str) else role
+    model = overrides.pop("model", None) or cfg.resolved_model()
+    timeout = overrides.pop("timeout", DEFAULT_TIMEOUT_S)
+    max_tries = overrides.pop("max_tries", MAX_TRIES)  # not a request param, not in the cache key
+    base_url = cfg.resolved_base_url()
+    params = {**cfg.params, **overrides}
+    params = {k: v for k, v in params.items() if v is not None}
+    validate_effort(cfg.provider, params.get("reasoning_effort"), cfg.name)
+
+    key = make_cache_key(cfg.provider, base_url, model, messages, tools, params)
+    if not bypass_cache:
+        hit = _cache_get(key)
+        if hit is not None:
+            return _apply_ctx_guard(hit, cfg)
+
+    client = _get_client(base_url, cfg.resolved_api_key(), timeout)
+    kwargs: dict[str, Any] = {"model": model, "messages": messages, **params}
+    if tools:
+        kwargs["tools"] = tools
+
+    t0 = time.perf_counter()
+    try:
+        completion, rate_limits = _request(client, kwargs, cfg.name, max_tries)
+    except _ToolParseFailure as e:
+        # Model failure, not transport: returned as an invalid result and never cached.
+        return LLMResult(text=None, tool_calls=[], raw={"error": e.body}, usage=Usage(),
+                         latency_s=time.perf_counter() - t0, cache_hit=False, provider=cfg.provider,
+                         model=model, rate_limits={}, model_error=f"provider rejected tool call: {e}"[:300])
+    latency = time.perf_counter() - t0
+
+    msg = completion.choices[0].message
+    result = LLMResult(
+        text=msg.content,
+        tool_calls=parse_tool_calls(msg),
+        raw=completion.model_dump(),
+        usage=parse_usage(completion.usage),
+        latency_s=latency,
+        cache_hit=False,
+        provider=cfg.provider,
+        model=model,
+        rate_limits=rate_limits,
+    )
+    if not bypass_cache:
+        _cache_put(key, result)
+    return _apply_ctx_guard(result, cfg)
