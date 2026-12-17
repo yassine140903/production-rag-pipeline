@@ -1,0 +1,1767 @@
+{
+  "models": {
+    "decider_hosted": {
+      "label": "decider_hosted",
+      "model_name": "openai/gpt-oss-20b",
+      "provider": "groq",
+      "rows": [
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q017a",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.856,
+          "prompt_tokens": 332,
+          "completion_tokens": 250,
+          "reasoning_tokens": 215,
+          "total_tokens": 582
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q029a",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.554,
+          "prompt_tokens": 335,
+          "completion_tokens": 296,
+          "reasoning_tokens": 256,
+          "total_tokens": 631
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q048b",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.428,
+          "prompt_tokens": 331,
+          "completion_tokens": 481,
+          "reasoning_tokens": 447,
+          "total_tokens": 812
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q054",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.862,
+          "prompt_tokens": 341,
+          "completion_tokens": 306,
+          "reasoning_tokens": 269,
+          "total_tokens": 647
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q061",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.6,
+          "prompt_tokens": 328,
+          "completion_tokens": 213,
+          "reasoning_tokens": 177,
+          "total_tokens": 541
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q015",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.079,
+          "prompt_tokens": 337,
+          "completion_tokens": 292,
+          "reasoning_tokens": 257,
+          "total_tokens": 629
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q016a",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.389,
+          "prompt_tokens": 335,
+          "completion_tokens": 486,
+          "reasoning_tokens": 425,
+          "total_tokens": 821
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q026",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.713,
+          "prompt_tokens": 340,
+          "completion_tokens": 232,
+          "reasoning_tokens": 171,
+          "total_tokens": 572
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q027",
+          "valid": false,
+          "invalid_reason": "plain text, no tool call",
+          "tool": null,
+          "latency_s": 1.678,
+          "prompt_tokens": 335,
+          "completion_tokens": 671,
+          "reasoning_tokens": 650,
+          "total_tokens": 1006
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q034b",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.847,
+          "prompt_tokens": 349,
+          "completion_tokens": 635,
+          "reasoning_tokens": 597,
+          "total_tokens": 984
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q002",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 2.068,
+          "prompt_tokens": 333,
+          "completion_tokens": 639,
+          "reasoning_tokens": 608,
+          "total_tokens": 972
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q008",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.37,
+          "prompt_tokens": 339,
+          "completion_tokens": 743,
+          "reasoning_tokens": 699,
+          "total_tokens": 1082
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q017b",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.862,
+          "prompt_tokens": 331,
+          "completion_tokens": 307,
+          "reasoning_tokens": 258,
+          "total_tokens": 638
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q032",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.771,
+          "prompt_tokens": 342,
+          "completion_tokens": 182,
+          "reasoning_tokens": 149,
+          "total_tokens": 524
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q046b",
+          "valid": false,
+          "invalid_reason": "error: BadRequestError: Error code: 400 - Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.",
+          "tool": null,
+          "latency_s": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "reasoning_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "SPK-C1",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.274,
+          "prompt_tokens": 327,
+          "completion_tokens": 565,
+          "reasoning_tokens": 530,
+          "total_tokens": 892
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "SPK-C2",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.179,
+          "prompt_tokens": 334,
+          "completion_tokens": 350,
+          "reasoning_tokens": 314,
+          "total_tokens": 684
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q076",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 0.928,
+          "prompt_tokens": 331,
+          "completion_tokens": 147,
+          "reasoning_tokens": 112,
+          "total_tokens": 478
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "Q077",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "decline",
+          "latency_s": 0.898,
+          "prompt_tokens": 325,
+          "completion_tokens": 277,
+          "reasoning_tokens": 208,
+          "total_tokens": 602
+        },
+        {
+          "model": "decider_hosted",
+          "model_name": "openai/gpt-oss-20b",
+          "question_id": "SPK-C5",
+          "valid": true,
+          "invalid_reason": null,
+          "tool": "search",
+          "latency_s": 1.053,
+          "prompt_tokens": 332,
+          "completion_tokens": 125,
+          "reasoning_tokens": 88,
+          "total_tokens": 457
+        }
+      ],
+      "first_headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "99",
+        "x-ratelimit-remaining-tokens": "7402",
+        "x-ratelimit-reset-requests": "14m24s",
+        "x-ratelimit-reset-tokens": "4.484s"
+      },
+      "last_headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "80",
+        "x-ratelimit-remaining-tokens": "7455",
+        "x-ratelimit-reset-requests": "4h48m0s",
+        "x-ratelimit-reset-tokens": "4.087s"
+      },
+      "pacing": {
+        "interval_s": 7.0,
+        "source": "no per-minute request limit in headers -> fallback"
+      },
+      "http_requests": 20,
+      "aborted": null,
+      "hosted": true
+    },
+    "local:nemotron-e4b-q4 | effort=none": {
+      "label": "local:nemotron-e4b-q4",
+      "model_name": "nemotron-e4b-q4",
+      "provider": "local",
+      "effort": "none",
+      "rows": [
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q017a",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.128,
+          "prompt_tokens": 309,
+          "completion_tokens": 16,
+          "reasoning_tokens": null,
+          "total_tokens": 325
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q029a",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.382,
+          "prompt_tokens": 311,
+          "completion_tokens": 21,
+          "reasoning_tokens": null,
+          "total_tokens": 332
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q048b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.294,
+          "prompt_tokens": 310,
+          "completion_tokens": 18,
+          "reasoning_tokens": null,
+          "total_tokens": 328
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q054",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.443,
+          "prompt_tokens": 318,
+          "completion_tokens": 23,
+          "reasoning_tokens": null,
+          "total_tokens": 341
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q061",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.225,
+          "prompt_tokens": 306,
+          "completion_tokens": 19,
+          "reasoning_tokens": null,
+          "total_tokens": 325
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q015",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.298,
+          "prompt_tokens": 315,
+          "completion_tokens": 19,
+          "reasoning_tokens": null,
+          "total_tokens": 334
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q016a",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.452,
+          "prompt_tokens": 312,
+          "completion_tokens": 23,
+          "reasoning_tokens": null,
+          "total_tokens": 335
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q026",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.243,
+          "prompt_tokens": 316,
+          "completion_tokens": 20,
+          "reasoning_tokens": null,
+          "total_tokens": 336
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q027",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.113,
+          "prompt_tokens": 312,
+          "completion_tokens": 17,
+          "reasoning_tokens": null,
+          "total_tokens": 329
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q034b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.137,
+          "prompt_tokens": 326,
+          "completion_tokens": 18,
+          "reasoning_tokens": null,
+          "total_tokens": 344
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q002",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.104,
+          "prompt_tokens": 310,
+          "completion_tokens": 16,
+          "reasoning_tokens": null,
+          "total_tokens": 326
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q008",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.165,
+          "prompt_tokens": 316,
+          "completion_tokens": 18,
+          "reasoning_tokens": null,
+          "total_tokens": 334
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q017b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.284,
+          "prompt_tokens": 309,
+          "completion_tokens": 21,
+          "reasoning_tokens": null,
+          "total_tokens": 330
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q032",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "decline",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 3.723,
+          "prompt_tokens": 320,
+          "completion_tokens": 78,
+          "reasoning_tokens": null,
+          "total_tokens": 398
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q046b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.138,
+          "prompt_tokens": 319,
+          "completion_tokens": 17,
+          "reasoning_tokens": null,
+          "total_tokens": 336
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "SPK-C1",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.127,
+          "prompt_tokens": 304,
+          "completion_tokens": 17,
+          "reasoning_tokens": null,
+          "total_tokens": 321
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "SPK-C2",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.322,
+          "prompt_tokens": 311,
+          "completion_tokens": 21,
+          "reasoning_tokens": null,
+          "total_tokens": 332
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q076",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.189,
+          "prompt_tokens": 308,
+          "completion_tokens": 19,
+          "reasoning_tokens": null,
+          "total_tokens": 327
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "Q077",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.129,
+          "prompt_tokens": 302,
+          "completion_tokens": 17,
+          "reasoning_tokens": null,
+          "total_tokens": 319
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "none",
+          "question_id": "SPK-C5",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": null,
+          "reasoning_tokens_est": null,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 1.188,
+          "prompt_tokens": 308,
+          "completion_tokens": 19,
+          "reasoning_tokens": null,
+          "total_tokens": 327
+        }
+      ],
+      "first_headers": {},
+      "last_headers": {},
+      "pacing": null,
+      "http_requests": 21,
+      "aborted": null,
+      "hosted": false,
+      "env": {
+        "docker": "UP (5 containers running: gdpr-prometheus, gdpr-qdrant, gdpr-grafana, gdpr-api, gdpr-elasticsearch)"
+      },
+      "warmup": {
+        "ok": true,
+        "seconds": 4.33,
+        "latency_s": 3.97
+      },
+      "serving_host": {
+        "url_host": "localhost",
+        "machine": "LAPTOP-NO2A1474",
+        "base_url": "http://localhost:11434/v1"
+      },
+      "ollama_ps_start": [
+        {
+          "name": "nemotron-e4b-q4:latest",
+          "size_bytes": 7147020614,
+          "size_vram_bytes": 2256378265,
+          "processor": "68%/32% CPU/GPU",
+          "context": 16384
+        }
+      ],
+      "ollama_ps_end": [
+        {
+          "name": "nemotron-e4b-q4:latest",
+          "size_bytes": 7147020614,
+          "size_vram_bytes": 2256378265,
+          "processor": "68%/32% CPU/GPU",
+          "context": 16384
+        }
+      ]
+    },
+    "local:nemotron-e4b-q4 | effort=high": {
+      "label": "local:nemotron-e4b-q4",
+      "model_name": "nemotron-e4b-q4",
+      "provider": "local",
+      "effort": "high",
+      "rows": [
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q017a",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 401,
+          "reasoning_tokens_est": 92,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 4.722,
+          "prompt_tokens": 311,
+          "completion_tokens": 105,
+          "reasoning_tokens": null,
+          "total_tokens": 416
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q029a",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 774,
+          "reasoning_tokens_est": 180,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 8.751,
+          "prompt_tokens": 313,
+          "completion_tokens": 198,
+          "reasoning_tokens": null,
+          "total_tokens": 511
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q048b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 921,
+          "reasoning_tokens_est": 212,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 10.335,
+          "prompt_tokens": 312,
+          "completion_tokens": 231,
+          "reasoning_tokens": null,
+          "total_tokens": 543
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q054",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 780,
+          "reasoning_tokens_est": 173,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 8.729,
+          "prompt_tokens": 320,
+          "completion_tokens": 196,
+          "reasoning_tokens": null,
+          "total_tokens": 516
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q061",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 853,
+          "reasoning_tokens_est": 211,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 10.147,
+          "prompt_tokens": 308,
+          "completion_tokens": 229,
+          "reasoning_tokens": null,
+          "total_tokens": 537
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q015",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 730,
+          "reasoning_tokens_est": 162,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 7.872,
+          "prompt_tokens": 317,
+          "completion_tokens": 174,
+          "reasoning_tokens": null,
+          "total_tokens": 491
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q016a",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 899,
+          "reasoning_tokens_est": 199,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 9.511,
+          "prompt_tokens": 314,
+          "completion_tokens": 216,
+          "reasoning_tokens": null,
+          "total_tokens": 530
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q026",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 913,
+          "reasoning_tokens_est": 211,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 10.386,
+          "prompt_tokens": 318,
+          "completion_tokens": 234,
+          "reasoning_tokens": null,
+          "total_tokens": 552
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q027",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 1341,
+          "reasoning_tokens_est": 319,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 14.878,
+          "prompt_tokens": 314,
+          "completion_tokens": 334,
+          "reasoning_tokens": null,
+          "total_tokens": 648
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q034b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 788,
+          "reasoning_tokens_est": 186,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 9.224,
+          "prompt_tokens": 328,
+          "completion_tokens": 206,
+          "reasoning_tokens": null,
+          "total_tokens": 534
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q002",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 423,
+          "reasoning_tokens_est": 93,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 4.716,
+          "prompt_tokens": 312,
+          "completion_tokens": 103,
+          "reasoning_tokens": null,
+          "total_tokens": 415
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q008",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 860,
+          "reasoning_tokens_est": 209,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 9.882,
+          "prompt_tokens": 318,
+          "completion_tokens": 225,
+          "reasoning_tokens": null,
+          "total_tokens": 543
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q017b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 675,
+          "reasoning_tokens_est": 148,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 7.804,
+          "prompt_tokens": 311,
+          "completion_tokens": 174,
+          "reasoning_tokens": null,
+          "total_tokens": 485
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q032",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 1621,
+          "reasoning_tokens_est": 391,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 17.852,
+          "prompt_tokens": 322,
+          "completion_tokens": 400,
+          "reasoning_tokens": null,
+          "total_tokens": 722
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q046b",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "decline",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 1451,
+          "reasoning_tokens_est": 330,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 17.362,
+          "prompt_tokens": 321,
+          "completion_tokens": 390,
+          "reasoning_tokens": null,
+          "total_tokens": 711
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "SPK-C1",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 346,
+          "reasoning_tokens_est": 77,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 4.209,
+          "prompt_tokens": 306,
+          "completion_tokens": 90,
+          "reasoning_tokens": null,
+          "total_tokens": 396
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "SPK-C2",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 725,
+          "reasoning_tokens_est": 152,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 7.382,
+          "prompt_tokens": 313,
+          "completion_tokens": 165,
+          "reasoning_tokens": null,
+          "total_tokens": 478
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q076",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 968,
+          "reasoning_tokens_est": 215,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 10.031,
+          "prompt_tokens": 310,
+          "completion_tokens": 226,
+          "reasoning_tokens": null,
+          "total_tokens": 536
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "Q077",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 766,
+          "reasoning_tokens_est": 168,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 8.25,
+          "prompt_tokens": 304,
+          "completion_tokens": 183,
+          "reasoning_tokens": null,
+          "total_tokens": 487
+        },
+        {
+          "model": "local:nemotron-e4b-q4",
+          "model_name": "nemotron-e4b-q4",
+          "effort": "high",
+          "question_id": "SPK-C5",
+          "valid": true,
+          "invalid_reason": null,
+          "transport_failure": null,
+          "tool": "search",
+          "serving_host": {
+            "url_host": "localhost",
+            "machine": "LAPTOP-NO2A1474",
+            "base_url": "http://localhost:11434/v1"
+          },
+          "ollama_ps": [
+            {
+              "name": "nemotron-e4b-q4:latest",
+              "size_bytes": 7147020614,
+              "size_vram_bytes": 2256378265,
+              "processor": "68%/32% CPU/GPU",
+              "context": 16384
+            }
+          ],
+          "reasoning_chars": 507,
+          "reasoning_tokens_est": 107,
+          "finish_reason": "tool_calls",
+          "capped_without_tool": false,
+          "near_ctx_limit": false,
+          "latency_s": 5.285,
+          "prompt_tokens": 310,
+          "completion_tokens": 119,
+          "reasoning_tokens": null,
+          "total_tokens": 429
+        }
+      ],
+      "first_headers": {},
+      "last_headers": {},
+      "pacing": null,
+      "http_requests": 21,
+      "aborted": null,
+      "hosted": false,
+      "env": {
+        "docker": "UP (5 containers running: gdpr-prometheus, gdpr-qdrant, gdpr-grafana, gdpr-api, gdpr-elasticsearch)"
+      },
+      "warmup": {
+        "ok": true,
+        "seconds": 4.06,
+        "latency_s": 4.06
+      },
+      "serving_host": {
+        "url_host": "localhost",
+        "machine": "LAPTOP-NO2A1474",
+        "base_url": "http://localhost:11434/v1"
+      },
+      "ollama_ps_start": [
+        {
+          "name": "nemotron-e4b-q4:latest",
+          "size_bytes": 7147020614,
+          "size_vram_bytes": 2256378265,
+          "processor": "68%/32% CPU/GPU",
+          "context": 16384
+        }
+      ],
+      "ollama_ps_end": [
+        {
+          "name": "nemotron-e4b-q4:latest",
+          "size_bytes": 7147020614,
+          "size_vram_bytes": 2256378265,
+          "processor": "68%/32% CPU/GPU",
+          "context": 16384
+        }
+      ]
+    }
+  },
+  "aborted": {
+    "local:hf:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf | effort=none": {
+      "label": "local:hf:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+      "model_name": "hf:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+      "provider": "local",
+      "effort": "none",
+      "rows": [],
+      "first_headers": {},
+      "last_headers": {},
+      "pacing": null,
+      "http_requests": 0,
+      "aborted": "warm-up failed: ConflictError: Error code: 409 - not enough GPU memory (VRAM) right now: the model requires 4423129472 bytes and 3533071975 bytes are available",
+      "hosted": false,
+      "env": {
+        "docker": "UP (2 containers running: gdpr-qdrant, gdpr-elasticsearch)",
+        "magnitude": "service state=Ready, backend=cuda"
+      },
+      "warmup": {
+        "ok": false,
+        "error": "ConflictError: Error code: 409 - not enough GPU memory (VRAM) right now: the model requires 4423129472 bytes and 3533071975 bytes are available"
+      }
+    }
+  }
+}

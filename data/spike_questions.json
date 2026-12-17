@@ -1,0 +1,82 @@
+[
+  {
+    "id": "Q017a",
+    "question": "Is a random but persistent app installation ID, sent to the backend on each launch, personal data under GDPR?"
+  },
+  {
+    "id": "Q029a",
+    "question": "When a controller refuses my erasure request by citing the legal-claims exception, does it have to tell me its reasons?"
+  },
+  {
+    "id": "Q048b",
+    "question": "If a public body won't properly answer my access request, can I take it to the data protection regulator?"
+  },
+  {
+    "id": "Q054",
+    "question": "Is it a GDPR breach for a shop to collect customers' emails 'for receipts or returns' and then sign them up to marketing emails without telling them?"
+  },
+  {
+    "id": "Q061",
+    "question": "Isn't an organisation that suffers a data breach required to contact everyone it believes was affected?"
+  },
+  {
+    "id": "Q015",
+    "question": "If I use my employer's computer and network, does the GDPR still protect my data, or can the employer monitor everything I do?"
+  },
+  {
+    "id": "Q016a",
+    "question": "Does an employer decrypting and inspecting employees' encrypted web traffic fall under the GDPR, and under what conditions is it allowed?"
+  },
+  {
+    "id": "Q026",
+    "question": "After reports that a device maker secretly recorded users, can I use access, erasure, restriction and consent withdrawal against it, and would they work?"
+  },
+  {
+    "id": "Q027",
+    "question": "How can I get old news articles about a minor incident from years ago removed from search results under the right to be forgotten?"
+  },
+  {
+    "id": "Q034b",
+    "question": "If a controller rated a breach as 'limited' internally and notified nobody, can that count against it in an investigation, or is it fine if the risk later proves to be below the threshold?"
+  },
+  {
+    "id": "Q002",
+    "question": "Is a cookie banner that marks every cookie category 'always active', with no way to reject, allowed under GDPR?"
+  },
+  {
+    "id": "Q008",
+    "question": "Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists?"
+  },
+  {
+    "id": "Q017b",
+    "question": "Does sending a persistent app ID for usage counting need user consent, or is a privacy-policy notice enough?"
+  },
+  {
+    "id": "Q032",
+    "question": "About 300 recruiters have my CV. How can I send erasure requests to all of them in bulk, and is there a paid service that does it?"
+  },
+  {
+    "id": "Q046b",
+    "question": "If a company can't tell how many California residents a breach affected, must it still report it, given the 500-person reporting threshold?"
+  },
+  {
+    "id": "SPK-C1",
+    "question": "My employer keeps a work mailbox under my name active. Can I make them stop?"
+  },
+  {
+    "id": "SPK-C2",
+    "question": "A shop collected customers' emails 'for receipts or returns' and now sends them marketing emails. Is that a breach?"
+  },
+  {
+    "id": "Q076",
+    "question": "My former employer accidentally sent me an email that was meant for a colleague. Is that a GDPR breach?"
+  },
+  {
+    "id": "Q077",
+    "question": "My employer told people about my pregnancy. Is it allowed to do that?"
+  },
+  {
+    "id": "SPK-C5",
+    "question": "My employer added me to an all-staff WhatsApp group without asking me. Is that a GDPR breach?"
+  }
+]

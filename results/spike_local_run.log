@@ -1,0 +1,84 @@
+
+=== local:nemotron-e4b-q4  (local, nemotron-e4b-q4, effort=none) ===
+  docker: UP (5 containers running: gdpr-prometheus, gdpr-qdrant, gdpr-grafana, gdpr-api, gdpr-elasticsearch)
+  serving_host: LAPTOP-NO2A1474 (http://localhost:11434/v1)
+  warm-up (excluded): {'ok': True, 'seconds': 4.33, 'latency_s': 3.97}
+  ollama ps after warm-up: [{'name': 'nemotron-e4b-q4:latest', 'size_bytes': 7147020614, 'size_vram_bytes': 2256378265, 'processor': '68%/32% CPU/GPU', 'context': 16384}]
+  Q017a: valid  1.1s  tok=325 reasoning=None
+  Q029a: valid  1.4s  tok=332 reasoning=None
+  Q048b: valid  1.3s  tok=328 reasoning=None
+  Q054: valid  1.4s  tok=341 reasoning=None
+  Q061: valid  1.2s  tok=325 reasoning=None
+  Q015: valid  1.3s  tok=334 reasoning=None
+  Q016a: valid  1.5s  tok=335 reasoning=None
+  Q026: valid  1.2s  tok=336 reasoning=None
+  Q027: valid  1.1s  tok=329 reasoning=None
+  Q034b: valid  1.1s  tok=344 reasoning=None
+  Q002: valid  1.1s  tok=326 reasoning=None
+  Q008: valid  1.2s  tok=334 reasoning=None
+  Q017b: valid  1.3s  tok=330 reasoning=None
+  Q032: valid  3.7s  tok=398 reasoning=None
+  Q046b: valid  1.1s  tok=336 reasoning=None
+  SPK-C1: valid  1.1s  tok=321 reasoning=None
+  SPK-C2: valid  1.3s  tok=332 reasoning=None
+  Q076: valid  1.2s  tok=327 reasoning=None
+  Q077: valid  1.1s  tok=319 reasoning=None
+  SPK-C5: valid  1.2s  tok=327 reasoning=None
+
+=== local:nemotron-e4b-q4  (local, nemotron-e4b-q4, effort=high) ===
+  docker: UP (5 containers running: gdpr-prometheus, gdpr-qdrant, gdpr-grafana, gdpr-api, gdpr-elasticsearch)
+  serving_host: LAPTOP-NO2A1474 (http://localhost:11434/v1)
+  warm-up (excluded): {'ok': True, 'seconds': 4.06, 'latency_s': 4.06}
+  ollama ps after warm-up: [{'name': 'nemotron-e4b-q4:latest', 'size_bytes': 7147020614, 'size_vram_bytes': 2256378265, 'processor': '68%/32% CPU/GPU', 'context': 16384}]
+  Q017a: valid  4.7s  tok=416 reasoning=None
+  Q029a: valid  8.8s  tok=511 reasoning=None
+  Q048b: valid  10.3s  tok=543 reasoning=None
+  Q054: valid  8.7s  tok=516 reasoning=None
+  Q061: valid  10.1s  tok=537 reasoning=None
+  Q015: valid  7.9s  tok=491 reasoning=None
+  Q016a: valid  9.5s  tok=530 reasoning=None
+  Q026: valid  10.4s  tok=552 reasoning=None
+  Q027: valid  14.9s  tok=648 reasoning=None
+  Q034b: valid  9.2s  tok=534 reasoning=None
+  Q002: valid  4.7s  tok=415 reasoning=None
+  Q008: valid  9.9s  tok=543 reasoning=None
+  Q017b: valid  7.8s  tok=485 reasoning=None
+  Q032: valid  17.9s  tok=722 reasoning=None
+  Q046b: valid  17.4s  tok=711 reasoning=None
+  SPK-C1: valid  4.2s  tok=396 reasoning=None
+  SPK-C2: valid  7.4s  tok=478 reasoning=None
+  Q076: valid  10.0s  tok=536 reasoning=None
+  Q077: valid  8.3s  tok=487 reasoning=None
+  SPK-C5: valid  5.3s  tok=429 reasoning=None
+
+--- local:nemotron-e4b-q4 (nemotron-e4b-q4) effort=none ---
+docker: UP (5 containers running: gdpr-prometheus, gdpr-qdrant, gdpr-grafana, gdpr-api, gdpr-elasticsearch)
+serving_host: LAPTOP-NO2A1474 (http://localhost:11434/v1)
+ollama_ps_start: [{'name': 'nemotron-e4b-q4:latest', 'size_bytes': 7147020614, 'size_vram_bytes': 2256378265, 'processor': '68%/32% CPU/GPU', 'context': 16384}]
+ollama_ps_end: [{'name': 'nemotron-e4b-q4:latest', 'size_bytes': 7147020614, 'size_vram_bytes': 2256378265, 'processor': '68%/32% CPU/GPU', 'context': 16384}]
+PROCESSOR split seen across the 20 calls: 68%/32% CPU/GPU
+warm-up (excluded): {'ok': True, 'seconds': 4.33, 'latency_s': 3.97}
+valid: 20/20   invalid: 0   transport failures: 0   (HTTP requests: 21)
+seconds/step  p50=1.21  p95=1.57  (n=20)
+tokens/call: prompt mean=312 | completion mean=22 max=78 | reasoning mean=n/a max=n/a (not returned by API) | total mean=334
+calls with prompt >= 95% of the configured context (truncation risk): 0
+calls that hit the completion cap without a tool call: 0
+D10 gate (>= 18/20 valid): PASSED  (reported only; latency is not a criterion)
+
+--- local:nemotron-e4b-q4 (nemotron-e4b-q4) effort=high ---
+docker: UP (5 containers running: gdpr-prometheus, gdpr-qdrant, gdpr-grafana, gdpr-api, gdpr-elasticsearch)
+serving_host: LAPTOP-NO2A1474 (http://localhost:11434/v1)
+ollama_ps_start: [{'name': 'nemotron-e4b-q4:latest', 'size_bytes': 7147020614, 'size_vram_bytes': 2256378265, 'processor': '68%/32% CPU/GPU', 'context': 16384}]
+ollama_ps_end: [{'name': 'nemotron-e4b-q4:latest', 'size_bytes': 7147020614, 'size_vram_bytes': 2256378265, 'processor': '68%/32% CPU/GPU', 'context': 16384}]
+PROCESSOR split seen across the 20 calls: 68%/32% CPU/GPU
+warm-up (excluded): {'ok': True, 'seconds': 4.06, 'latency_s': 4.06}
+valid: 20/20   invalid: 0   transport failures: 0   (HTTP requests: 21)
+seconds/step  p50=8.99  p95=17.39  (n=20)
+tokens/call: prompt mean=314 | completion mean=210 max=400 | reasoning mean=n/a max=n/a (not returned by API) | total mean=524
+reasoning tokens ESTIMATED from reasoning chars / answer chars: mean=192 max=391 (n=20)
+calls with prompt >= 95% of the configured context (truncation risk): 0
+calls that hit the completion cap without a tool call: 0
+D10 gate (>= 18/20 valid): PASSED  (reported only; latency is not a criterion)
+
+wrote results\spike_decider.json
+exit 0
