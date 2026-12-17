@@ -3,8 +3,11 @@
 `call_llm(role, messages, tools=None, **overrides) -> LLMResult`
 
 * Provider/model/base URL/key come from `core.config` roles.
-* Cache key = sha256 of canonical JSON of provider, base_url, model, messages,
-  tools and every request param. Errors, timeouts and 429s are never cached.
+* Cache key = sha256 of canonical JSON of CACHE_SCHEMA_VERSION, provider, base_url, model,
+  messages, tools and every request param; for local (Ollama) roles also the model digest and the
+  server's real num_ctx. Bumping CACHE_SCHEMA_VERSION invalidates every old entry (file kept).
+  Never cached: errors, timeouts, 429s, `model_error` results, and answers cut off by max_tokens
+  (finish_reason "length" with no tool call).
 * After every real call, `x-ratelimit-*` / `retry-after` headers are parsed
   into `LLMResult.rate_limits` (raw strings, nothing invented).
 * Retries: 429/5xx/connection errors/timeouts, exponential backoff, max 3 tries,
@@ -31,12 +34,15 @@ from typing import Any
 import openai
 from openai import OpenAI
 
-from core.config import RoleConfig, get_role, validate_effort
+from core import serving
+from core.config import ConfigError, RoleConfig, get_role, validate_effort
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_CACHE_PATH = Path("data/cache/llm_cache.sqlite")
 CACHE_PATH_ENV = "LLM_CACHE_PATH"
+CACHE_SCHEMA_VERSION = 2   # bump to invalidate every existing cache entry (the file is kept)
+SQLITE_BUSY_TIMEOUT_MS = 30_000
 MAX_TRIES = 3
 NEAR_CTX_FRACTION = 0.95  # prompt_tokens >= this share of the configured context -> near_ctx_limit
 BACKOFF_BASE_S = 2.0
@@ -153,7 +159,12 @@ def parse_usage(usage_obj: Any) -> Usage:
 def parse_tool_calls(message: Any) -> list[ToolCall]:
     calls: list[ToolCall] = []
     for tc in (getattr(message, "tool_calls", None) or []):
-        fn = tc.function
+        fn = getattr(tc, "function", None)
+        if fn is None:  # e.g. a custom tool call: not a function call, reported, never raised
+            kind = getattr(tc, "type", None) or "unknown"
+            calls.append(ToolCall(getattr(tc, "id", None), str(kind), "", None,
+                                  f"unsupported tool call type {kind!r} (only function calls are handled)"))
+            continue
         raw = fn.arguments or ""
         parsed: dict[str, Any] | None = None
         err: str | None = None
@@ -212,7 +223,9 @@ def cache_path() -> Path:
 def _connect() -> sqlite3.Connection:
     path = cache_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
+    conn = sqlite3.connect(path, timeout=SQLITE_BUSY_TIMEOUT_MS / 1000)
+    conn.execute(f"PRAGMA busy_timeout={SQLITE_BUSY_TIMEOUT_MS}")
+    conn.execute("PRAGMA journal_mode=WAL")  # readers and one writer do not block each other
     conn.execute(
         "CREATE TABLE IF NOT EXISTS llm_cache ("
         "key TEXT PRIMARY KEY, created_at REAL NOT NULL, provider TEXT, model TEXT, "
@@ -222,10 +235,14 @@ def _connect() -> sqlite3.Connection:
 
 
 def make_cache_key(provider: str, base_url: str, model: str, messages: list[dict],
-                   tools: list[dict] | None, params: dict[str, Any]) -> str:
-    payload = {"provider": provider, "base_url": base_url, "model": model,
+                   tools: list[dict] | None, params: dict[str, Any],
+                   local_server: dict[str, Any] | None = None) -> str:
+    """`local_server` = {"digest", "num_ctx"} of the local model server (None for hosted roles)."""
+    payload = {"v": CACHE_SCHEMA_VERSION, "provider": provider, "base_url": base_url, "model": model,
                "messages": messages, "tools": tools,
                "params": {k: v for k, v in params.items() if v is not None}}
+    if local_server is not None:
+        payload["server"] = {"model_digest": local_server.get("digest"), "num_ctx": local_server.get("num_ctx")}
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -278,6 +295,8 @@ def _get_client(base_url: str, api_key: str, timeout: float) -> OpenAI:
     return _clients[k]
 
 
+# TODO(M3): Gemini's daily-limit 429 wording is unchecked (this regex is written from Groq's wording).
+# Fix before the M3 judge run.
 _DAILY_RE = re.compile(r"per day|perday|\(rpd\)|\(tpd\)|requests per day|tokens per day", re.I)
 _TRY_AGAIN_RE = re.compile(r"try again in ([0-9hms.]*[0-9hms])", re.I)
 
@@ -331,6 +350,7 @@ def _request(client: OpenAI, kwargs: dict[str, Any], role_name: str,
                 raise DailyLimitReached(
                     f"Daily limit reached for {model} (role {role_name}); "
                     f"reset in {reset or 'unknown'}.", reset=reset) from exc
+            # TODO(M3): Gemini tool-parse 400s are not recognised here (Groq wording only). Fix before the M3 judge run.
             if status == 400 and kwargs.get("tools") and _TOOL_PARSE_RE.search(_error_message(exc)):
                 raise _ToolParseFailure(_error_message(exc), getattr(exc, "body", None)) from exc
             if status == 429 or status >= 500:
@@ -367,6 +387,32 @@ def _apply_ctx_guard(result: LLMResult, cfg: RoleConfig) -> LLMResult:
     return result
 
 
+_ctx_verified: set[tuple[str, str, str]] = set()  # (role, base_url, model) whose num_ctx matched the server
+
+
+def _local_server_info(cfg: RoleConfig, base_url: str, model: str) -> dict[str, Any] | None:
+    """Digest + real num_ctx of the local Ollama model (None for hosted roles). Read once per process
+    by core.serving. For a local role with DECIDER_/JUDGE_LOCAL_NUM_CTX set, the first call also
+    checks that the server really runs with that context: a mismatch raises ConfigError, no call made."""
+    if cfg.provider != "local":
+        return None
+    info = serving.ollama_model_info(base_url, model)
+    configured = cfg.resolved_num_ctx()
+    checked = (cfg.name, base_url, model)
+    if configured is not None and checked not in _ctx_verified:
+        actual = info.get("num_ctx")
+        if actual is None:
+            logger.warning("role %s: cannot read num_ctx of %s from the server (%s); sync check skipped",
+                           cfg.name, model, info.get("error", "not reported"))
+        elif actual != configured:
+            raise ConfigError(
+                f"{cfg.num_ctx_env}={configured} but the server runs {model!r} with num_ctx={actual}. "
+                f"Make them match (PARAMETER num_ctx in the Modelfile, then `ollama create`, or fix the env var).")
+        else:
+            _ctx_verified.add(checked)
+    return info
+
+
 def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | None = None,
              *, bypass_cache: bool = False, **overrides: Any) -> LLMResult:
     """Call an LLM role. `overrides` may include `model` (replaces the role's model),
@@ -381,7 +427,8 @@ def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | N
     params = {k: v for k, v in params.items() if v is not None}
     validate_effort(cfg.provider, params.get("reasoning_effort"), cfg.name)
 
-    key = make_cache_key(cfg.provider, base_url, model, messages, tools, params)
+    local_server = _local_server_info(cfg, base_url, model)
+    key = make_cache_key(cfg.provider, base_url, model, messages, tools, params, local_server)
     if not bypass_cache:
         hit = _cache_get(key)
         if hit is not None:
@@ -402,6 +449,10 @@ def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | N
                          model=model, rate_limits={}, model_error=f"provider rejected tool call: {e}"[:300])
     latency = time.perf_counter() - t0
 
+    if not completion.choices:  # e.g. a content filter: a failed answer, not an exception
+        return LLMResult(text=None, tool_calls=[], raw=completion.model_dump(), usage=parse_usage(completion.usage),
+                         latency_s=latency, cache_hit=False, provider=cfg.provider, model=model,
+                         rate_limits=rate_limits, model_error="empty_choices")
     msg = completion.choices[0].message
     result = LLMResult(
         text=msg.content,
@@ -414,6 +465,7 @@ def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | N
         model=model,
         rate_limits=rate_limits,
     )
-    if not bypass_cache:
+    cut_off = result.finish_reason == "length" and not result.tool_calls
+    if not bypass_cache and not cut_off:  # a max_tokens cut-off with no tool call is never cached
         _cache_put(key, result)
     return _apply_ctx_guard(result, cfg)

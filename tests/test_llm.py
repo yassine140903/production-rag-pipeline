@@ -68,6 +68,15 @@ def env(tmp_path, monkeypatch):
     return sleeps
 
 
+@pytest.fixture(autouse=True)
+def server(monkeypatch):
+    """Fake local server info: tests never reach a real Ollama. Mutate the returned dict to change it."""
+    info = {"digest": "digest-1", "num_ctx": None}
+    monkeypatch.setattr(llm.serving, "ollama_model_info", lambda base_url, model, timeout=5.0: info)
+    monkeypatch.setattr(llm, "_ctx_verified", set())
+    return info
+
+
 def install(monkeypatch, outcomes):
     client = FakeClient(outcomes)
     monkeypatch.setattr(llm, "_clients", {})
@@ -410,6 +419,7 @@ def _guard_call(monkeypatch, role, prompt_tokens, num_ctx="1000", **kw):
         monkeypatch.delenv("DECIDER_LOCAL_NUM_CTX", raising=False)
     else:
         monkeypatch.setenv("DECIDER_LOCAL_NUM_CTX", num_ctx)
+        llm.serving.ollama_model_info("", "")["num_ctx"] = int(num_ctx)  # the server really runs with it
     usage = _with_prompt(prompt_tokens) if prompt_tokens is not None else _Usage(completion_tokens=1)
     install(monkeypatch, [_raw(_completion(usage=usage))])
     return llm.call_llm(role, MSGS, **kw)
@@ -457,9 +467,160 @@ def test_ctx_guard_skipped_for_hosted_roles(monkeypatch):
     assert config.get_role("decider_hosted").resolved_num_ctx() is None
 
 
-def test_ctx_guard_recomputed_on_cache_hit(monkeypatch):
+def test_ctx_guard_applies_on_cache_hit(monkeypatch):
     first = _guard_call(monkeypatch, "decider_local", 960)
     assert first.near_ctx_limit is True and not first.cache_hit
-    monkeypatch.setenv("DECIDER_LOCAL_NUM_CTX", "100000")  # context raised -> no longer near the limit
     hit = llm.call_llm("decider_local", MSGS)
-    assert hit.cache_hit and hit.near_ctx_limit is False
+    assert hit.cache_hit and hit.near_ctx_limit is True
+
+
+# ------------------------------------------------------------------ review fixes (17 Dec)
+
+def _with_finish(finish_reason, text="", tool_calls=None):
+    comp = _completion(text, tool_calls=tool_calls)
+    comp.model_dump = lambda: {"id": "x", "choices": [{"message": {"content": text}, "finish_reason": finish_reason}],
+                               "usage": None}
+    return comp
+
+
+# 1. cache key: schema version, model digest, real num_ctx
+
+def test_cache_key_includes_schema_version_digest_and_num_ctx(monkeypatch):
+    base = dict(provider="local", base_url="http://localhost:11434/v1", model="m", messages=MSGS, tools=None,
+                params={"reasoning_effort": "none"})
+    srv = {"digest": "d1", "num_ctx": 16384}
+    k = llm.make_cache_key(**base, local_server=srv)
+    assert llm.make_cache_key(**base, local_server={"digest": "d2", "num_ctx": 16384}) != k
+    assert llm.make_cache_key(**base, local_server={"digest": "d1", "num_ctx": 4096}) != k
+    assert llm.make_cache_key(**base, local_server=None) != k
+    monkeypatch.setattr(llm, "CACHE_SCHEMA_VERSION", llm.CACHE_SCHEMA_VERSION + 1)
+    assert llm.make_cache_key(**base, local_server=srv) != k
+
+
+def test_hosted_calls_do_not_read_the_local_server(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("hosted role must not probe Ollama")
+    monkeypatch.setattr(llm.serving, "ollama_model_info", boom)
+    install(monkeypatch, [_raw(_completion("ok"))])
+    assert llm.call_llm("writer", MSGS).text == "ok"
+
+
+def test_new_digest_misses_the_cache(monkeypatch, server):
+    client = install(monkeypatch, [_raw(_completion("a")), _raw(_completion("b"))])
+    llm.call_llm("decider_local", MSGS)
+    assert llm.call_llm("decider_local", MSGS).cache_hit  # same digest: hit
+    server["digest"] = "digest-2"  # model recreated under the same name
+    r = llm.call_llm("decider_local", MSGS)
+    assert not r.cache_hit and len(client.calls) == 2
+
+
+def test_bumping_schema_version_invalidates_but_keeps_entries(monkeypatch):
+    client = install(monkeypatch, [_raw(_completion("a")), _raw(_completion("b"))])
+    llm.call_llm("decider_local", MSGS)
+    monkeypatch.setattr(llm, "CACHE_SCHEMA_VERSION", llm.CACHE_SCHEMA_VERSION + 1)
+    assert not llm.call_llm("decider_local", MSGS).cache_hit and len(client.calls) == 2
+    with llm._connect() as conn:  # the old entry is still in the file
+        assert conn.execute("SELECT COUNT(*) FROM llm_cache").fetchone()[0] == 2
+
+
+# 2. num_ctx sync
+
+def test_num_ctx_mismatch_raises_before_any_call(monkeypatch, server):
+    monkeypatch.setenv("DECIDER_LOCAL_NUM_CTX", "16384")
+    server["num_ctx"] = 4096
+    client = install(monkeypatch, [_raw(_completion("x"))])
+    with pytest.raises(config.ConfigError, match="DECIDER_LOCAL_NUM_CTX=16384.*num_ctx=4096"):
+        llm.call_llm("decider_local", MSGS)
+    assert client.calls == []
+
+
+def test_num_ctx_match_passes_and_unset_skips_the_check(monkeypatch, server):
+    server["num_ctx"] = 4096
+    monkeypatch.delenv("DECIDER_LOCAL_NUM_CTX", raising=False)  # nothing configured: nothing to compare
+    install(monkeypatch, [_raw(_completion("x")), _raw(_completion("y"))])
+    assert llm.call_llm("decider_local", MSGS).text == "x"
+    monkeypatch.setenv("DECIDER_LOCAL_NUM_CTX", "4096")
+    assert llm.call_llm("decider_local", [{"role": "user", "content": "other"}]).text == "y"
+
+
+def test_num_ctx_unreadable_warns_and_proceeds(monkeypatch, caplog):
+    monkeypatch.setenv("DECIDER_LOCAL_NUM_CTX", "16384")  # fixture server reports num_ctx None
+    install(monkeypatch, [_raw(_completion("x"))])
+    with caplog.at_level("WARNING", logger="core.llm"):
+        assert llm.call_llm("decider_local", MSGS).text == "x"
+    assert any("sync check skipped" in r.getMessage() for r in caplog.records)
+
+
+def test_num_ctx_checked_per_role(monkeypatch, server):
+    monkeypatch.setenv("DECIDER_LOCAL_NUM_CTX", "16384")
+    monkeypatch.setenv("JUDGE_LOCAL_NUM_CTX", "8192")
+    server["num_ctx"] = 16384
+    install(monkeypatch, [_raw(_completion("x"))])
+    llm.call_llm("decider_local", MSGS)
+    with pytest.raises(config.ConfigError, match="JUDGE_LOCAL_NUM_CTX=8192"):
+        llm.call_llm("judge_local", MSGS)
+
+
+# 3. what is not cached
+
+def test_length_without_tool_call_is_not_cached(monkeypatch):
+    client = install(monkeypatch, [_raw(_with_finish("length")), _raw(_with_finish("length"))])
+    r1 = llm.call_llm("decider_local", MSGS)
+    r2 = llm.call_llm("decider_local", MSGS)
+    assert r1.finish_reason == "length" and not r2.cache_hit and len(client.calls) == 2
+
+
+def test_length_with_a_tool_call_is_cached(monkeypatch):
+    comp = _with_finish("length", tool_calls=[_tc("search", '{"query": "x"}')])
+    client = install(monkeypatch, [_raw(comp)])
+    llm.call_llm("decider_local", MSGS)
+    assert llm.call_llm("decider_local", MSGS).cache_hit and len(client.calls) == 1
+
+
+def test_normal_stop_is_cached(monkeypatch):
+    client = install(monkeypatch, [_raw(_with_finish("stop", "hi"))])
+    llm.call_llm("decider_local", MSGS)
+    assert llm.call_llm("decider_local", MSGS).cache_hit and len(client.calls) == 1
+
+
+def test_model_error_is_not_cached(monkeypatch):
+    err = _status_error(400, "Parsing failed. The model generated output that could not be parsed")
+    client = install(monkeypatch, [err, _raw(_completion("ok"))])
+    r = llm.call_llm("decider_hosted", MSGS, tools=[{"type": "function", "function": {"name": "search"}}])
+    assert r.model_error and not r.tool_calls
+    r2 = llm.call_llm("decider_hosted", MSGS, tools=[{"type": "function", "function": {"name": "search"}}])
+    assert r2.model_error is None and r2.text == "ok" and len(client.calls) == 2
+
+
+# 4. empty choices, non-function tool calls
+
+def test_empty_choices_is_a_model_error_not_an_exception(monkeypatch):
+    comp = SimpleNamespace(choices=[], usage=None, model_dump=lambda: {"id": "x", "choices": []})
+    client = install(monkeypatch, [_raw(comp), _raw(comp)])
+    r = llm.call_llm("decider_local", MSGS)
+    assert r.model_error == "empty_choices" and r.text is None and r.tool_calls == []
+    assert not llm.call_llm("decider_local", MSGS).cache_hit and len(client.calls) == 2  # never cached
+
+
+def test_non_function_tool_call_gets_parse_error():
+    msg = SimpleNamespace(tool_calls=[SimpleNamespace(id="c1", type="custom")])
+    (tc,) = llm.parse_tool_calls(msg)
+    assert tc.id == "c1" and tc.name == "custom" and tc.arguments is None
+    assert "unsupported tool call type" in tc.parse_error
+
+
+def test_function_tool_call_still_parsed():
+    msg = SimpleNamespace(tool_calls=[_tc("search", '{"query": "x"}')])
+    (tc,) = llm.parse_tool_calls(msg)
+    assert tc.name == "search" and tc.arguments == {"query": "x"} and tc.parse_error is None
+
+
+# 5. SQLite WAL + busy timeout
+
+def test_sqlite_connection_uses_wal_and_30s_busy_timeout():
+    conn = llm._connect()
+    try:
+        assert conn.execute("PRAGMA journal_mode").fetchone()[0].lower() == "wal"
+        assert conn.execute("PRAGMA busy_timeout").fetchone()[0] == 30000
+    finally:
+        conn.close()
