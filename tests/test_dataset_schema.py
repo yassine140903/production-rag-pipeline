@@ -63,6 +63,36 @@ def test_decline_requires_type_and_difficulty():
                        decline_difficulty="easy"))
 
 
+def test_decline_fields_optional_in_dev_but_required_in_test():
+    Question(**row(expected_action="decline", relevant_articles=[], key_facts=[], split="dev"))
+    with pytest.raises(ValidationError, match="decline requires"):
+        Question(**row(expected_action="decline", relevant_articles=[], key_facts=[], split="test"))
+
+
+def test_dev_answer_rows_may_lack_articles_but_not_wrong_ones():
+    Question(**row(relevant_articles=[], key_facts=[], split="dev"))
+    Question(**row(expected_action="answer_multi", relevant_articles=[], key_facts=[], split="dev"))
+    with pytest.raises(ValidationError, match="answer_multi"):
+        Question(**row(expected_action="answer_multi", relevant_articles=["15"], split="dev"))
+
+
+def test_false_premise_is_optional():
+    r = row()
+    del r["false_premise"]
+    assert Question(**r).false_premise is None
+
+
+def test_turn2_action_defaults_and_is_clarify_only():
+    c = Question(**row(expected_action="clarify", relevant_articles=["6", "7"], missing_info="x"))
+    assert c.turn2_action == "answer"
+    d = Question(**row(expected_action="clarify", relevant_articles=[], missing_info="x", turn2_action="decline"))
+    assert d.turn2_action == "decline"
+    with pytest.raises(ValidationError, match="turn2_action must be None"):
+        Question(**row(turn2_action="answer"))
+    with pytest.raises(ValidationError, match="turn 2 is a decline"):
+        Question(**row(expected_action="clarify", relevant_articles=["6"], missing_info="x", turn2_action="decline"))
+
+
 def test_non_decline_rejects_decline_fields():
     with pytest.raises(ValidationError, match="must be None unless"):
         Question(**row(decline_type="prediction"))

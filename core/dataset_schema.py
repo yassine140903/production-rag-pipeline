@@ -59,10 +59,13 @@ class Question(BaseModel):
     pair_id: str | None = None
     derived_from: str | None = None
     uk_flag: bool
-    false_premise: bool
+    false_premise: bool | None = None  # None = not labelled
     multi_intent: bool
     decline_type: Literal["out_of_corpus", "prediction", "non_legal", "specific_advice"] | None = None
     decline_difficulty: Literal["easy", "medium", "hard"] | None = None
+    # Clarify rows only: what the expected turn-2 action is (D2/D35). relevant_articles and key_facts of a
+    # clarify row describe turn 2. Defaults to "answer" on clarify rows; None on every other row.
+    turn2_action: Literal["answer", "decline"] | None = None
 
     @field_validator("id", "question")
     @classmethod
@@ -96,14 +99,25 @@ class Question(BaseModel):
         elif self.missing_info is not None:
             raise ValueError("missing_info must be None unless expected_action is clarify")
 
+        if action == "clarify":
+            if self.turn2_action is None:
+                self.turn2_action = "answer"
+            if self.turn2_action == "decline" and self.relevant_articles:
+                raise ValueError("a clarify row whose turn 2 is a decline needs empty relevant_articles")
+        elif self.turn2_action is not None:
+            raise ValueError("turn2_action must be None unless expected_action is clarify")
+
+        # Dev rows carry light labels only until dev labelling (before M6): empty relevant_articles is
+        # allowed there; once articles are given, the same single/multi rule applies.
         numbers = {article_number(r) for r in self.relevant_articles}
-        if action == "answer_single" and len(numbers) != 1:
-            raise ValueError(f"answer_single needs exactly 1 distinct article number, got {sorted(numbers)}")
-        if action == "answer_multi" and len(numbers) < 2:
-            raise ValueError(f"answer_multi needs at least 2 distinct article numbers, got {sorted(numbers)}")
+        if self.split == "test" or self.relevant_articles:
+            if action == "answer_single" and len(numbers) != 1:
+                raise ValueError(f"answer_single needs exactly 1 distinct article number, got {sorted(numbers)}")
+            if action == "answer_multi" and len(numbers) < 2:
+                raise ValueError(f"answer_multi needs at least 2 distinct article numbers, got {sorted(numbers)}")
 
         if action == "decline":
-            if self.decline_type is None or self.decline_difficulty is None:
+            if self.split == "test" and (self.decline_type is None or self.decline_difficulty is None):
                 raise ValueError("decline requires decline_type and decline_difficulty")
         elif self.decline_type is not None or self.decline_difficulty is not None:
             raise ValueError("decline_type and decline_difficulty must be None unless expected_action is decline")
