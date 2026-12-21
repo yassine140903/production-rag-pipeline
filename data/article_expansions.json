@@ -1,0 +1,1691 @@
+{
+ "header": {
+  "description": "Document expansions (doc2query style) for retrieval only; the writer never sees them (D43 step 6).",
+  "generator": {
+   "model": "claude-sonnet-5-5",
+   "how": "Claude Code subagents (model alias 'sonnet'), 6 batches of articles, 21 Dec 2026; each saw only its articles' text, never dev/test questions",
+   "prompt_rules": "based only on the article text; everyday wording only where it restates the article's own terms; every question answerable from the article"
+  },
+  "checked_by": "separate check pass (see eval_runs/m4/TUNING.md for flags and fixes)",
+  "corpus": "GDPR articles 1-99 from OJ L 119, 4.5.2016 (D21)",
+  "check_pass": {
+   "checker": "claude-sonnet-5-5 subagents (3 groups, fresh checklist A-E, article text only)",
+   "flags": 18,
+   "flag_log": [
+    {
+     "article": 2,
+     "where": "question 1",
+     "flagged": "Does the GDPR apply to paper records?",
+     "problem": "The article never mentions paper; paragraph 1 speaks of non-automated processing of data in or intended for a filing system, so 'paper records' adds an unstated equivalence and the answer depends on the filing-system condition.",
+     "fix": "Does the GDPR apply to processing of personal data that is not done by automated means?"
+    },
+    {
+     "article": 6,
+     "where": "question 3",
+     "flagged": "What does legitimate interests mean as a legal basis?",
+     "problem": "Paragraph 1(f) only states the condition (necessary for interests pursued by the controller or a third party, unless overridden by the data subject's interests/rights) and does not define the term, so the question is answered only partly.",
+     "fix": "When can a controller rely on legitimate interests to process my data, and when are they overridden?"
+    },
+    {
+     "article": 10,
+     "where": "question 3",
+     "flagged": "What safeguards are required for processing data on criminal offences?",
+     "problem": "The article only says processing must be authorised by Union or Member State law 'providing for appropriate safeguards' and does not specify any safeguards.",
+     "fix": "Under what conditions may personal data on criminal convictions and offences be processed?"
+    },
+    {
+     "article": 11,
+     "where": "question 3",
+     "flagged": "Can I still use my rights of access or erasure if the company cannot identify me?",
+     "problem": "Paragraph 2 refers only to 'Articles 15 to 20'; naming access and erasure relies on other articles to know which rights those are.",
+     "fix": "Can I still exercise my rights under Articles 15 to 20 if the controller cannot identify me?"
+    },
+    {
+     "article": 12,
+     "where": "question 2",
+     "flagged": "Can a company charge me a fee for a data access request?",
+     "problem": "Paragraph 5 covers requests under Articles 15 to 22 generally; a 'data access request' is Article 15, whose own fee rule for further copies is outside this article.",
+     "fix": "Can a controller charge me a fee for acting on my request to exercise my rights, or refuse it?"
+    },
+    {
+     "article": 30,
+     "where": "description",
+     "flagged": "Article 30 requires each controller, and each processor, to keep a record of processing activities. A controller's record includes contact details, purposes, categories of data subjects and data, recipients, transfers to third countries, envisaged time limits for erasure and a general description of security measures. A processor's record covers the categories of processing carried out for each controller. The records must be in writing, including electronic form, and be made available to the supervisory authority on request. Enterprises with fewer than 250 persons are exempt unless the processing is likely to risk people's rights and freedoms, is not occasional, or includes special categories or criminal conviction data.",
+     "problem": "The description has five sentences, exceeding the 2-4 limit; also paragraph 5 says 'employing fewer than 250 persons'.",
+     "fix": "Article 30 requires each controller, and each processor, to keep a record of processing activities. A controller's record includes contact details, purposes, categories of data subjects and data, recipients, transfers to third countries, envisaged time limits for erasure and a general description of security measures, while a processor's record covers the categories of processing carried out for each controller. The records must be in writing, including electronic form, and be made available to the supervisory authority on request. Enterprises or organisations employing fewer than 250 persons are exempt unless the processing is likely to risk people's rights and freedoms, is not occasional, or includes special categories or criminal conviction data."
+    },
+    {
+     "article": 36,
+     "where": "description",
+     "flagged": "The authority gives written advice within up to eight weeks, which can be extended by six weeks.",
+     "problem": "Paragraph 2 sets the eight-week period for written advice only where the authority is of the opinion that the intended processing would infringe the Regulation, so the unconditional statement overstates the text.",
+     "fix": "Where the authority considers that the intended processing would infringe the Regulation, it must give written advice within up to eight weeks of receiving the request, a period that can be extended by six weeks."
+    },
+    {
+     "article": 36,
+     "where": "question 2",
+     "flagged": "How long does the supervisory authority have to respond to a prior consultation?",
+     "problem": "Paragraph 2 gives the eight-week deadline only for written advice where the authority is of the opinion that the intended processing would infringe the Regulation, not for every response.",
+     "fix": "How long does the supervisory authority have to give written advice if it thinks the intended processing would infringe the GDPR?"
+    },
+    {
+     "article": 45,
+     "where": "source_paragraphs",
+     "flagged": "[1, 2, 3, 5, 8]",
+     "problem": "The description says the Commission monitors developments and consults the country concerned, which come from paragraphs 4 and 6, but these are not listed.",
+     "fix": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "article": 55,
+     "where": "description",
+     "flagged": "Where public authorities or private bodies process data on the basis of a legal obligation or a task in the public interest, the supervisory authority of the Member State concerned is competent",
+     "problem": "Paragraph 2 refers only to 'point (c) or (e) of Article 6(1)'; the labels 'legal obligation' and 'task in the public interest' come from outside the article text.",
+     "fix": "Where public authorities or private bodies process data on the basis of point (c) or (e) of Article 6(1), the supervisory authority of the Member State concerned is competent, and supervisory authorities are not competent over the processing operations of courts acting in their judicial capacity."
+    },
+    {
+     "article": 55,
+     "where": "question 3",
+     "flagged": "Which supervisory authority is competent when a public authority processes personal data?",
+     "problem": "Paragraph 2 applies only when processing is based on point (c) or (e) of Article 6(1), so the question presupposes all public authority processing is covered.",
+     "fix": "Which supervisory authority is competent when a public authority or private body processes data on the basis of point (c) or (e) of Article 6(1)?"
+    },
+    {
+     "article": 64,
+     "where": "question 3",
+     "flagged": "Can a supervisory authority ignore the opinion of the Board?",
+     "problem": "Paragraph 7 only says it must take utmost account and tell the Chair within two weeks whether it maintains or amends its draft; the consequence of not following it depends on Article 65(1), which is outside this article.",
+     "fix": "What must a supervisory authority do after it receives the Board's opinion?"
+    },
+    {
+     "article": 64,
+     "where": "question 5",
+     "flagged": "Does the Board have to approve binding corporate rules before a data protection authority does?",
+     "problem": "Paragraph 1(f) says the Board issues an opinion (not an approval) where an authority aims to approve binding corporate rules, so the question presupposes Board approval.",
+     "fix": "Does the Board have to issue an opinion when a supervisory authority aims to approve binding corporate rules?"
+    },
+    {
+     "article": 75,
+     "where": "description",
+     "flagged": "a Memorandum of Understanding may be established and published where appropriate",
+     "problem": "Paragraph 4 says the Board and the EDPS 'shall establish and publish' a Memorandum of Understanding where appropriate, so 'may' weakens the obligation.",
+     "fix": "the Board and the European Data Protection Supervisor shall, where appropriate, establish and publish a Memorandum of Understanding"
+    },
+    {
+     "article": 75,
+     "where": "question 5",
+     "flagged": "Is there a Memorandum of Understanding between the Board and the European Data Protection Supervisor?",
+     "problem": "Paragraph 4 only requires one to be established and published where appropriate; the article does not say whether one exists.",
+     "fix": "What must the Board and the European Data Protection Supervisor do where appropriate to set out the terms of their cooperation?"
+    },
+    {
+     "article": 88,
+     "where": "question 3",
+     "flagged": "What protections must employment data rules include for monitoring systems at work?",
+     "problem": "Paragraph 2 only requires suitable and specific measures to safeguard human dignity, legitimate interests and fundamental rights with particular regard to monitoring systems; it does not specify any protections for them.",
+     "fix": "What must Member States' employment data rules safeguard, with particular regard to monitoring systems at the work place?"
+    },
+    {
+     "article": 90,
+     "where": "question 1",
+     "flagged": "Do supervisory authorities have full powers over organisations bound by professional secrecy?",
+     "problem": "Paragraph 1 only says Member States may adopt specific rules on the powers in Article 58(1)(e) and (f) for such controllers; it does not say whether powers are full.",
+     "fix": "Do Member States have to notify the Commission of their rules on secrecy obligations?"
+    },
+    {
+     "article": 98,
+     "where": "question 1",
+     "flagged": "Will other EU data protection laws be changed to match the GDPR?",
+     "problem": "The article only says the Commission shall, if appropriate, submit legislative proposals to amend other Union acts; it does not say they will be changed.",
+     "fix": "Does the Commission have to propose amendments to other Union data protection legal acts?"
+    }
+   ]
+  }
+ },
+ "articles": [
+  {
+   "article": 1,
+   "description": "Article 1 sets out what the Regulation is for. It lays down rules on protecting people with regard to the processing of their personal data, and rules on the free movement of personal data. It protects fundamental rights and freedoms, in particular the right to the protection of personal data. Personal data may move freely within the Union and cannot be restricted for reasons connected with protecting people's data.",
+   "questions": [
+    "What is the purpose of the GDPR?",
+    "Which right does the Regulation protect in particular?",
+    "Can personal data move freely within the EU?",
+    "Can a country restrict the free movement of personal data because of data protection?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 2,
+   "description": "Article 2 defines what kind of processing the Regulation covers: processing of personal data wholly or partly by automated means, and non-automated processing of data that is part of or meant to be part of a filing system. It lists processing that falls outside the Regulation, such as purely personal or household activity and processing by competent authorities for criminal law purposes. It also says that Union institutions are covered by Regulation (EC) No 45/2001 and that the Regulation does not affect the liability rules in Directive 2000/31/EC.",
+   "questions": [
+    "Does the GDPR apply to processing of personal data that is not done by automated means?",
+    "Does the GDPR apply to personal data I handle for purely personal or household reasons?",
+    "Does the GDPR apply to processing by police and other authorities investigating crime?",
+    "Which rules apply to processing of personal data by EU institutions?",
+    "What kinds of processing does the GDPR apply to?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 3,
+   "description": "Article 3 sets out where the Regulation applies. It applies to processing in the context of the activities of a controller's or processor's establishment in the Union, wherever the processing takes place. It also applies to controllers or processors not established in the Union when they offer goods or services to people in the Union or monitor their behaviour in the Union. It further applies to a controller not established in the Union but in a place where Member State law applies under public international law.",
+   "questions": [
+    "Does the GDPR apply to a company based outside the EU?",
+    "Does the GDPR apply if the data is processed outside the EU but the company is established in the EU?",
+    "Does the GDPR apply when a company offers free services to people in the EU?",
+    "Does the GDPR apply to a company that monitors the behaviour of people in the EU?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 4,
+   "description": "Article 4 provides the definitions used in the Regulation. It defines terms such as personal data, processing, controller, processor, consent, personal data breach, profiling, pseudonymisation, supervisory authority and cross-border processing. It also defines categories of data such as genetic data, biometric data and data concerning health.",
+   "questions": [
+    "What counts as personal data under the GDPR?",
+    "What is the definition of a controller?",
+    "What does processing of personal data mean?",
+    "What is the GDPR definition of consent?",
+    "What is a personal data breach?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 5,
+   "description": "Article 5 lists the principles for processing personal data: lawfulness, fairness and transparency; purpose limitation; data minimisation; accuracy; storage limitation; and integrity and confidentiality. It says the controller is responsible for complying with these principles and must be able to demonstrate compliance, which is called accountability.",
+   "questions": [
+    "What are the principles for processing personal data?",
+    "How long can a company keep my personal data?",
+    "What does data minimisation mean?",
+    "Does personal data have to be accurate?",
+    "Who is responsible for showing compliance with the data protection principles?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 6,
+   "description": "Article 6 says processing is lawful only if at least one listed legal basis applies: consent, contract, legal obligation, vital interests, public interest or official authority, or legitimate interests. It states that legitimate interests do not apply to processing by public authorities in the performance of their tasks. It also covers how Member States may set specific rules and what a controller must consider when processing data for a purpose other than the one it was collected for.",
+   "questions": [
+    "When is processing of my personal data lawful?",
+    "Can a company process my data without my consent?",
+    "When can a controller rely on legitimate interests to process my data, and when are they overridden?",
+    "Can a public authority rely on legitimate interests to process data?",
+    "Can a company use my data for a different purpose than the one it was collected for?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 7,
+   "description": "Article 7 sets the conditions for consent. The controller must be able to demonstrate that the data subject consented, and a request for consent in a written declaration must be clearly distinguishable, in clear and plain language. The data subject can withdraw consent at any time, and withdrawing must be as easy as giving it. When assessing whether consent is freely given, account is taken of whether a contract or service is made conditional on consent that is not necessary for it.",
+   "questions": [
+    "Can I withdraw my consent at any time?",
+    "Does withdrawing consent make earlier processing unlawful?",
+    "Does a company have to prove that I gave consent?",
+    "How must a request for consent be presented?",
+    "Can a service require me to consent to data processing that is not necessary for the service?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 8,
+   "description": "Article 8 deals with a child's consent when information society services are offered directly to a child. Where consent is the basis, processing is lawful if the child is at least 16; below that age it needs consent or authorisation from the holder of parental responsibility. Member States may set a lower age, but not below 13. The controller must make reasonable efforts to verify parental consent, taking available technology into account.",
+   "questions": [
+    "At what age can a child give consent to an online service?",
+    "Do parents have to consent for a child under 16?",
+    "Can a country lower the age of consent for children?",
+    "How must a company check that a parent has consented for a child?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 9,
+   "description": "Article 9 prohibits processing special categories of personal data, such as racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data for unique identification, health data, and data about sex life or sexual orientation. It lists exceptions where the prohibition does not apply, including explicit consent, vital interests, data manifestly made public by the data subject, legal claims, substantial public interest and health care purposes. Member States may add further conditions for genetic, biometric or health data.",
+   "questions": [
+    "Is it allowed to process data about my health?",
+    "What counts as special categories of personal data?",
+    "Can a company process my sensitive data if I give explicit consent?",
+    "Can data I made public myself be processed despite the ban on special category data?",
+    "Can countries add extra conditions for processing health or biometric data?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 10,
+   "description": "Article 10 covers personal data relating to criminal convictions and offences or related security measures. Such processing based on Article 6(1) may be carried out only under the control of official authority or when authorised by Union or Member State law with appropriate safeguards. A comprehensive register of criminal convictions may be kept only under the control of official authority.",
+   "questions": [
+    "Who may process data about criminal convictions?",
+    "Can a private company keep a register of criminal convictions?",
+    "Under what conditions may personal data on criminal convictions and offences be processed?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 11,
+   "description": "Article 11 covers processing that does not require identifying the data subject. If the controller's purposes do not or no longer require identification, the controller need not keep or obtain extra information just to identify the person for the purpose of complying with the Regulation. If the controller can show it cannot identify the data subject, it informs them if possible, and Articles 15 to 20 do not apply unless the person provides additional information enabling identification.",
+   "questions": [
+    "Does a company have to collect more data about me just to identify me for GDPR purposes?",
+    "What happens if a company cannot identify me from the data it holds?",
+    "Can I still exercise my rights under Articles 15 to 20 if the controller cannot identify me?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 12,
+   "description": "Article 12 sets out how controllers must communicate with data subjects and handle requests to exercise their rights. Information must be concise, transparent, intelligible and in clear plain language, and provided free of charge. The controller must respond within one month, extendable by two further months where necessary, and must give reasons and mention the right to complain if it does not act. For manifestly unfounded or excessive requests it may charge a reasonable fee or refuse, and it may ask for additional information if it has reasonable doubts about identity.",
+   "questions": [
+    "How long does a company have to respond to my request to exercise my rights?",
+    "Can a controller charge me a fee for acting on my request to exercise my rights, or refuse it?",
+    "What if the company refuses my request?",
+    "Can a company ask me to prove my identity when I make a request?",
+    "Can the response deadline be extended?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 13,
+   "description": "Article 13 lists the information a controller must give a data subject when personal data are collected from them, at the time the data are obtained. This includes the controller's identity and contact details, the purposes and legal basis, recipients, and any transfer to a third country. It also covers the storage period, the data subject's rights, the right to lodge a complaint, and the existence of automated decision-making including profiling. If the controller plans to use the data for another purpose, it must inform the data subject beforehand, and the duties do not apply where the person already has the information.",
+   "questions": [
+    "What information must a company give me when it collects my personal data?",
+    "Does a company have to tell me how long it will store my data?",
+    "Must I be told about my right to complain to the supervisory authority when my data is collected?",
+    "Do I have to be informed if my data will be transferred to a country outside the EU?",
+    "Must I be told if my data is used for automated decision-making or profiling?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 14,
+   "description": "Article 14 says what a controller must tell a person when it did not get their personal data from that person directly. The information includes who the controller is, why and on what legal basis the data is processed, the categories of data, recipients, how long the data will be stored, the person's rights, and where the data came from. It sets deadlines for giving this information, which is at the latest one month after obtaining the data. It also lists cases where the duty does not apply, for example when the person already has the information.",
+   "questions": [
+    "What does a company have to tell me if it got my data from somewhere other than me?",
+    "How long does the controller have to give me this information after obtaining my data?",
+    "Does the controller have to tell me where my personal data came from?",
+    "When is a controller excused from informing me that it holds my data?",
+    "Do I have to be told if the controller wants to use my data for a new purpose?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 15,
+   "description": "Article 15 gives a person the right to find out from the controller whether it is processing their personal data. If it is, the person can get access to the data and information such as the purposes, categories of data, recipients, storage period, their other rights, the source of the data and any automated decision-making. The controller must provide a copy of the data, and may charge a reasonable fee for further copies. The right to a copy must not adversely affect the rights and freedoms of others.",
+   "questions": [
+    "How can I find out whether a company is processing my personal data?",
+    "Can I get a copy of the personal data a controller holds about me?",
+    "What information besides the data itself can I get when I make an access request?",
+    "Can the controller charge me for giving me a copy of my data?",
+    "In what form will I get my data if I ask by electronic means?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 16,
+   "description": "Article 16 gives a person the right to have inaccurate personal data about them corrected by the controller without undue delay. It also lets the person have incomplete personal data completed, taking into account the purposes of the processing. This can be done by providing a supplementary statement.",
+   "questions": [
+    "Can I make a company correct wrong personal data it holds about me?",
+    "Can I have incomplete data about me completed?",
+    "How quickly does the controller have to fix inaccurate data about me?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 17,
+   "description": "Article 17 sets out the right to erasure, also called the right to be forgotten. A person can obtain deletion of their personal data without undue delay where certain grounds apply, such as the data no longer being necessary, withdrawn consent, a successful objection, or unlawful processing. A controller that made the data public must take reasonable steps to tell other controllers processing it about the erasure request. The article also lists exceptions, such as freedom of expression, a legal obligation, public health, archiving or research, and legal claims.",
+   "questions": [
+    "Can I ask a company to delete my personal data?",
+    "In which situations does the controller have to erase my data?",
+    "If I withdraw my consent, does my data have to be deleted?",
+    "What must a controller do if it made my data public and has to erase it?",
+    "When can a controller refuse to delete my data?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 18,
+   "description": "Article 18 gives a person the right to have the processing of their personal data restricted in certain cases. These are when they contest the accuracy of the data, when the processing is unlawful and they oppose erasure, when they need the data for legal claims although the controller no longer needs it, or when an objection is pending. While processing is restricted, the data can generally only be stored, unless the person consents or other listed grounds apply. The person must be informed before a restriction is lifted.",
+   "questions": [
+    "When can I ask a controller to restrict the processing of my data?",
+    "What can a controller do with my data while processing is restricted?",
+    "Will I be told before a restriction on processing of my data is lifted?",
+    "Can I ask for restriction instead of erasure if the processing is unlawful?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 19,
+   "description": "Article 19 requires the controller to communicate any rectification, erasure or restriction of processing to each recipient to whom the personal data was disclosed. The exception is where this proves impossible or involves disproportionate effort. The controller must also tell the person who those recipients are if the person asks.",
+   "questions": [
+    "If my data is corrected or deleted, does the controller have to tell the others who received it?",
+    "Can I find out which recipients received my data when it was erased or corrected?",
+    "When does a controller not have to notify recipients about a rectification, erasure or restriction?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 20,
+   "description": "Article 20 gives a person the right to receive the personal data they provided to a controller in a structured, commonly used and machine-readable format. They can also transmit those data to another controller without hindrance, and have it transmitted directly between controllers where technically feasible. The right applies where processing is based on consent or on a contract and is carried out by automated means. It does not apply to processing necessary for a task in the public interest or in the exercise of official authority, and it must not adversely affect the rights and freedoms of others.",
+   "questions": [
+    "Can I get the data I gave a company in a format I can reuse?",
+    "Can I have my personal data sent directly from one controller to another?",
+    "When does the right to data portability apply?",
+    "Does data portability apply to processing done in the public interest?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 21,
+   "description": "Article 21 gives a person the right to object to the processing of their personal data. They can object, on grounds relating to their particular situation, to processing based on public interest, official authority or legitimate interests, and the controller must stop unless it shows compelling legitimate grounds or needs the data for legal claims. A person can always object to direct marketing, and the data must then no longer be processed for it. The right must be brought explicitly and clearly to the person's attention at the latest at the first communication.",
+   "questions": [
+    "Can I object to a company processing my personal data?",
+    "What happens if I object to my data being used for direct marketing?",
+    "Can a controller keep processing my data after I object?",
+    "When must I be told about my right to object?",
+    "Can I object to my data being used for scientific or historical research or statistics?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "article": 22,
+   "description": "Article 22 gives a person the right not to be subject to a decision based solely on automated processing, including profiling, that produces legal effects or similarly significantly affects them. This does not apply if the decision is necessary for a contract, is authorised by Union or Member State law, or is based on the person's explicit consent. In the contract and consent cases the controller must provide safeguards, at least the right to human intervention, to express a point of view and to contest the decision. Such decisions generally cannot be based on special categories of personal data.",
+   "questions": [
+    "Can a decision about me be made only by an automated system?",
+    "When is an automated decision allowed despite my right not to be subject to it?",
+    "Can I ask for a human to review an automated decision about me?",
+    "Can automated decisions be based on special categories of my personal data?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 23,
+   "description": "Article 23 allows Union or Member State law to restrict, by a legislative measure, the scope of the rights and obligations in Articles 12 to 22 and Article 34, and certain related principles in Article 5. Such a restriction must respect the essence of fundamental rights and be necessary and proportionate to safeguard aims such as national security, defence, public security, criminal law enforcement, other important public interests, judicial independence, the protection of the data subject or others, and enforcement of civil law claims. The legislative measure must contain specific provisions, for example on purposes, categories of data, safeguards and the right to be informed about the restriction.",
+   "questions": [
+    "Can a country's law limit my data protection rights?",
+    "For what reasons can my rights under Articles 12 to 22 be restricted?",
+    "What must a law that restricts data subject rights contain?",
+    "Must I be told if my rights have been restricted?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 24,
+   "description": "Article 24 makes the controller responsible for implementing appropriate technical and organisational measures to ensure, and be able to demonstrate, that processing complies with the Regulation. The measures depend on the nature, scope, context and purposes of the processing and on the risks to people's rights and freedoms, and must be reviewed and updated where necessary. Where proportionate, they include data protection policies. Adherence to approved codes of conduct or certification mechanisms can be used as an element to demonstrate compliance.",
+   "questions": [
+    "What is a controller responsible for under the GDPR?",
+    "Does a controller have to be able to prove that its processing complies with the Regulation?",
+    "Does the controller need to have data protection policies?",
+    "Can a code of conduct or certification help a controller show it is compliant?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 25,
+   "description": "Article 25 requires the controller to build data protection into its processing, both when deciding how to process and during the processing itself. It must use appropriate technical and organisational measures, such as pseudonymisation, designed to implement principles like data minimisation. By default, only the personal data necessary for each specific purpose may be processed, which covers the amount collected, the extent of processing, storage period and accessibility. An approved certification mechanism can be used as an element to demonstrate compliance.",
+   "questions": [
+    "What does data protection by design mean for a controller?",
+    "What does data protection by default require?",
+    "Should my personal data be made accessible to an indefinite number of people by default?",
+    "Can a certification show that a controller meets data protection by design and by default?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 26,
+   "description": "Article 26 says that where two or more controllers jointly determine the purposes and means of processing, they are joint controllers. They must determine their respective responsibilities in a transparent way through an arrangement between them, including for data subject rights and information duties, and the arrangement may designate a contact point for data subjects. The essence of the arrangement must be made available to the data subject. A person can exercise their rights against each of the joint controllers regardless of the arrangement.",
+   "questions": [
+    "What is a joint controller?",
+    "Who is responsible for my rights if two companies decide together how my data is processed?",
+    "Can I find out what joint controllers agreed between themselves?",
+    "Can I exercise my rights against any one of the joint controllers?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 27,
+   "description": "Article 27 requires a controller or processor to designate in writing a representative in the Union where Article 3(2) applies. This does not apply to occasional processing that meets the listed conditions, or to a public authority or body. The representative must be established in a Member State where the affected data subjects are, and can be addressed by supervisory authorities and data subjects on all issues related to processing. Designating a representative does not prevent legal actions against the controller or processor themselves.",
+   "questions": [
+    "Does a company outside the EU need a representative in the Union?",
+    "When is a controller or processor excused from designating a representative?",
+    "Where must the representative be established?",
+    "Can I and the data protection authority contact the representative instead of the controller?",
+    "Can legal action still be taken against the controller if it has a representative?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 28,
+   "description": "Article 28 sets rules for processors that handle personal data on behalf of a controller. The controller may use only processors providing sufficient guarantees, and the processing must be governed by a written contract or other legal act setting out the subject-matter, duration, nature, purpose and the processor's obligations, such as acting only on documented instructions, ensuring confidentiality and deleting or returning data at the end. A processor needs the controller's authorisation to engage another processor and stays fully liable to the controller for it. A processor that determines the purposes and means of processing is considered a controller for that processing.",
+   "questions": [
+    "What must a contract between a controller and a processor contain?",
+    "Can a processor hire another processor without the controller's permission?",
+    "What happens to the personal data when a processor finishes providing its services?",
+    "Is the first processor still liable if a sub-processor fails its data protection obligations?",
+    "What happens if a processor decides the purposes and means of processing itself?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10
+   ]
+  },
+  {
+   "article": 29,
+   "description": "Article 29 says that the processor, and any person acting under the authority of the controller or processor who has access to personal data, must not process those data except on the controller's instructions. The exception is where Union or Member State law requires them to do so.",
+   "questions": [
+    "Can a processor use personal data without the controller's instructions?",
+    "Can people working under the authority of a controller process data however they like?",
+    "When may a processor process data without instructions from the controller?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 30,
+   "description": "Article 30 requires each controller, and each processor, to keep a record of processing activities. A controller's record includes contact details, purposes, categories of data subjects and data, recipients, transfers to third countries, envisaged time limits for erasure and a general description of security measures, while a processor's record covers the categories of processing carried out for each controller. The records must be in writing, including electronic form, and be made available to the supervisory authority on request. Enterprises or organisations employing fewer than 250 persons are exempt unless the processing is likely to risk people's rights and freedoms, is not occasional, or includes special categories or criminal conviction data.",
+   "questions": [
+    "Does a company have to keep records of its processing activities?",
+    "What information must a controller's record of processing include?",
+    "Do processors also have to keep records?",
+    "Must records of processing be shown to the data protection authority?",
+    "Do small organisations with fewer than 250 employees have to keep these records?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 31,
+   "description": "This article says that the controller and the processor, and where applicable their representatives, must cooperate with the supervisory authority when it asks them to. The cooperation relates to the authority's performance of its tasks.",
+   "questions": [
+    "Do companies have to cooperate with the data protection authority if it asks them to?",
+    "Who has to cooperate with the supervisory authority, controllers or processors?",
+    "Does a company's representative also have to cooperate with the supervisory authority?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 32,
+   "description": "This article requires the controller and the processor to put in place appropriate technical and organisational measures to keep personal data secure, at a level suited to the risk. Examples include pseudonymisation and encryption, keeping systems confidential, intact and available, restoring access after an incident, and regularly testing the measures. Adherence to an approved code of conduct or certification may help show compliance, and people acting under the controller or processor may process data only on its instructions unless the law requires otherwise.",
+   "questions": [
+    "What security measures does a company have to put in place to protect my personal data?",
+    "Does the GDPR require encryption of personal data?",
+    "Does a company have to be able to restore my data after a technical incident?",
+    "Can an approved certification or code of conduct be used to show a company meets the security requirements?",
+    "Can someone working for a company process my data without being told to by the controller?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 33,
+   "description": "This article requires a controller to notify the supervisory authority of a personal data breach without undue delay and, where feasible, within 72 hours of becoming aware of it, unless the breach is unlikely to risk people's rights and freedoms. A processor must notify the controller without undue delay. The notification must contain certain information, may be given in phases, and the controller must document every breach.",
+   "questions": [
+    "How long does a company have to report a data breach to the data protection authority?",
+    "What happens if a data breach is reported after 72 hours?",
+    "Does a company have to report every data breach to the supervisory authority?",
+    "What information must a data breach notification contain?",
+    "If a company's processor has a data breach, does it have to tell the company?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 34,
+   "description": "This article says that when a personal data breach is likely to result in a high risk to people's rights and freedoms, the controller must tell the affected individuals without undue delay, in clear and plain language. This is not required if the data was protected, for example by encryption, if later measures remove the high risk, or if it would involve disproportionate effort, in which case a public communication is used instead. The supervisory authority can require the controller to inform people.",
+   "questions": [
+    "Does a company have to tell me if my personal data is part of a data breach?",
+    "In what situations does a company not have to tell individuals about a data breach?",
+    "What must a message to people about a data breach say?",
+    "Can the data protection authority force a company to inform people about a breach?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 35,
+   "description": "This article requires a controller to carry out a data protection impact assessment before processing that is likely to result in a high risk to people's rights and freedoms, especially when using new technologies. It lists cases where one is required, such as large-scale profiling-based decisions, large-scale processing of special categories of data, and large-scale monitoring of public areas. It also sets out what the assessment must contain, and covers advice from the data protection officer and supervisory authority lists of processing that does or does not need an assessment.",
+   "questions": [
+    "When does a company have to carry out a data protection impact assessment?",
+    "What must a data protection impact assessment include?",
+    "Is an impact assessment required for large-scale monitoring of a publicly accessible area?",
+    "Does the data protection officer have a role in an impact assessment?",
+    "Can the supervisory authority publish a list of processing that needs an impact assessment?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "article": 36,
+   "description": "This article says the controller must consult the supervisory authority before processing when a data protection impact assessment shows a high risk that the controller has not mitigated. Where the authority considers that the intended processing would infringe the Regulation, it must give written advice within up to eight weeks of receiving the request, a period that can be extended by six weeks. It also lists what the controller must provide when consulting.",
+   "questions": [
+    "When does a company have to consult the data protection authority before processing data?",
+    "How long does the supervisory authority have to give written advice if it thinks the intended processing would infringe the GDPR?",
+    "What information must a company give the authority when it asks for prior consultation?",
+    "Can the response period for a prior consultation be extended?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 37,
+   "description": "This article says when a controller or processor must designate a data protection officer: when the processing is done by a public authority or body (except courts acting judicially), or when core activities involve large-scale regular and systematic monitoring of people, or large-scale processing of special categories of data or criminal conviction data. Other organisations may designate one voluntarily, and a group of undertakings may share one. The officer is chosen for professional qualities and expert knowledge, may be staff or external, and their contact details must be published and given to the supervisory authority.",
+   "questions": [
+    "When does a company have to appoint a data protection officer?",
+    "Does a public authority have to have a data protection officer?",
+    "Can a group of companies share one data protection officer?",
+    "Can a data protection officer be an external service provider rather than an employee?",
+    "Are a data protection officer's contact details made public?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "article": 38,
+   "description": "This article sets out the position of the data protection officer. Controllers and processors must involve the officer in all data protection issues, provide resources and access, and ensure the officer gets no instructions about the tasks and is not dismissed or penalised for performing them. The officer reports to the highest management level, can be contacted by data subjects, is bound by confidentiality, and may have other duties that do not cause a conflict of interests.",
+   "questions": [
+    "Can I contact a company's data protection officer about my personal data?",
+    "Can a data protection officer be dismissed for doing their job?",
+    "Who does the data protection officer report to?",
+    "Can a data protection officer have other duties besides data protection?",
+    "Is a data protection officer bound by confidentiality?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 39,
+   "description": "This article lists the minimum tasks of the data protection officer. They include informing and advising the controller or processor and its employees about their obligations, monitoring compliance including training and audits, advising on data protection impact assessments, cooperating with the supervisory authority and acting as its contact point. The officer must have due regard to the risk of the processing.",
+   "questions": [
+    "What does a data protection officer do?",
+    "Does the data protection officer monitor whether the company complies with the GDPR?",
+    "Is the data protection officer the contact point for the supervisory authority?",
+    "Does the data protection officer advise on impact assessments?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 40,
+   "description": "This article concerns codes of conduct that help apply the GDPR. Member States, supervisory authorities, the Board and the Commission encourage them, and associations representing controllers or processors may prepare them on topics such as fair processing, children's data, breach notification and data transfers. Codes are submitted to the competent supervisory authority for an opinion and approval, may go to the Board for multi-state codes, and approved codes are registered and made public.",
+   "questions": [
+    "What is a code of conduct under the GDPR?",
+    "Who can prepare a code of conduct?",
+    "Who approves a draft code of conduct?",
+    "Are approved codes of conduct made public?",
+    "Can a code of conduct be used for transfers of personal data to third countries?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    11
+   ]
+  },
+  {
+   "article": 41,
+   "description": "This article says that compliance with an approved code of conduct may be monitored by a body that has appropriate expertise and is accredited by the competent supervisory authority. The body must show independence, have procedures for monitoring and handling complaints, and have no conflict of interests. It can take action against infringements, including suspending or excluding a controller or processor from the code, and its accreditation can be revoked. The article does not apply to processing by public authorities and bodies.",
+   "questions": [
+    "Who monitors whether companies follow an approved code of conduct?",
+    "What must a body show to be accredited to monitor a code of conduct?",
+    "What can a monitoring body do if a company breaks the code of conduct?",
+    "Can accreditation of a monitoring body be withdrawn?",
+    "Does the monitoring of codes of conduct apply to public authorities?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 42,
+   "description": "This article says Member States, supervisory authorities, the Board and the Commission encourage data protection certification mechanisms, seals and marks to demonstrate compliance. Certification is voluntary and transparent, and it does not reduce the controller's or processor's responsibility. It is issued by certification bodies or the competent supervisory authority for a maximum of three years, can be renewed, and is withdrawn if requirements are no longer met.",
+   "questions": [
+    "Is GDPR certification mandatory?",
+    "How long does a data protection certification last?",
+    "Does having a certification mean a company is no longer responsible for GDPR compliance?",
+    "Who issues data protection certifications?",
+    "What is the European Data Protection Seal?"
+   ],
+   "source_paragraphs": [
+    1,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "article": 43,
+   "description": "This article covers certification bodies that issue and renew data protection certification. They need appropriate expertise and must be accredited by the competent supervisory authority or the national accreditation body. To be accredited they must show independence, have procedures for issuing, reviewing and withdrawing certification and for handling complaints, and have no conflict of interests. Accreditation lasts at most five years and can be renewed or revoked.",
+   "questions": [
+    "Who can issue data protection certifications?",
+    "How long does a certification body's accreditation last?",
+    "What must a certification body show to be accredited?",
+    "Can a certification body's accreditation be revoked?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "article": 44,
+   "description": "This article sets the general principle for sending personal data to a third country or an international organisation. Such a transfer may take place only if the conditions in this Chapter are complied with by the controller and processor, including for onward transfers to another third country or international organisation. All the provisions of the Chapter are to be applied so that the level of protection guaranteed by the Regulation is not undermined.",
+   "questions": [
+    "Under what conditions can personal data be transferred to a country outside the EU?",
+    "Do the transfer rules also apply when data is passed on from the third country to another country?",
+    "Who has to comply with the conditions for transferring personal data to a third country?",
+    "Why does the Regulation set conditions on transfers of personal data to other countries?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 45,
+   "description": "This article allows personal data to be transferred to a third country or international organisation when the Commission has decided that it ensures an adequate level of protection; no specific authorisation is then needed. It lists what the Commission takes into account when assessing adequacy, and says the decision is made by implementing act with a review at least every four years. The Commission monitors developments, can repeal, amend or suspend a decision, consults the country concerned, and publishes a list of the countries, territories and sectors covered.",
+   "questions": [
+    "Can my data be sent to another country without extra authorisation if that country has an adequacy decision?",
+    "What does the Commission look at when deciding whether a country offers an adequate level of protection?",
+    "How often does an adequacy decision have to be reviewed?",
+    "What happens if a country no longer ensures an adequate level of protection?",
+    "Where can I find the list of countries that have an adequacy decision?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "article": 46,
+   "description": "This article covers transfers of personal data to a third country or international organisation when there is no adequacy decision. A controller or processor may transfer data only if it has provided appropriate safeguards and enforceable data subject rights and effective legal remedies are available. Some safeguards, such as binding corporate rules or standard data protection clauses, need no specific authorisation from a supervisory authority, while others, such as contractual clauses, require the competent supervisory authority's authorisation.",
+   "questions": [
+    "Can a company transfer my data to another country if there is no adequacy decision?",
+    "What are appropriate safeguards for transferring personal data to a third country?",
+    "Do standard data protection clauses need approval from the data protection authority?",
+    "Which safeguards for international transfers need authorisation from the supervisory authority?",
+    "Do I still have enforceable rights and legal remedies when my data is transferred abroad with safeguards?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 47,
+   "description": "This article deals with binding corporate rules, which the competent supervisory authority approves under the consistency mechanism. The rules must be legally binding and enforced by every member of the group of undertakings concerned, must expressly give data subjects enforceable rights, and must meet the requirements of the article. Those requirements include describing the transfers, applying the data protection principles, setting out data subject rights and complaint procedures, accepting liability, and providing for training and compliance checks.",
+   "questions": [
+    "What are binding corporate rules?",
+    "Who approves binding corporate rules?",
+    "Do binding corporate rules give me enforceable rights over my personal data?",
+    "What must binding corporate rules say about data subject rights and complaints?",
+    "Who is liable if a group member outside the EU breaks the binding corporate rules?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 48,
+   "description": "This article concerns requests from authorities of a third country to transfer or disclose personal data. A judgment of a court or tribunal, or a decision of an administrative authority, of a third country requiring this may only be recognised or enforced if it is based on an international agreement in force, such as a mutual legal assistance treaty. This is without prejudice to other grounds for transfer under the Chapter.",
+   "questions": [
+    "Must a company hand over my data if a court in another country orders it to?",
+    "When can a third-country court judgment requiring disclosure of personal data be enforced?",
+    "Does a decision of a foreign administrative authority to transfer personal data count without an international agreement?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 49,
+   "description": "This article sets out the situations in which personal data may be transferred to a third country or international organisation when there is neither an adequacy decision nor appropriate safeguards. The listed conditions include explicit consent after being informed of the risks, necessity for a contract, important reasons of public interest, legal claims, vital interests, or transfers from a public register. It also describes a limited fallback for non-repetitive transfers based on compelling legitimate interests, and requires the controller to inform the supervisory authority and the data subject and to document its assessment.",
+   "questions": [
+    "Can my data be transferred abroad if I explicitly consent to it?",
+    "What do I have to be told before I consent to a transfer to a country without an adequacy decision?",
+    "Can personal data be transferred to a third country because it is necessary for a contract with me?",
+    "When can data be transferred abroad to protect someone's vital interests?",
+    "Does the controller have to tell me and the supervisory authority about a transfer based on compelling legitimate interests?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "article": 50,
+   "description": "This article is about international cooperation between the Commission and supervisory authorities and third countries and international organisations. They are to take appropriate steps to develop cooperation mechanisms, give each other mutual assistance in enforcement, engage stakeholders, and promote the exchange and documentation of data protection legislation and practice. Mutual assistance includes notification, complaint referral, investigative assistance and information exchange.",
+   "questions": [
+    "How do data protection authorities cooperate with other countries to enforce data protection law?",
+    "What kind of mutual assistance is there between supervisory authorities and third countries?",
+    "Who is responsible for developing international cooperation on the protection of personal data?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 51,
+   "description": "This article requires each Member State to provide for one or more independent public authorities, called supervisory authorities, to monitor the application of the Regulation. Their purpose is to protect the fundamental rights and freedoms of natural persons in relation to processing and to facilitate the free flow of personal data within the Union. Supervisory authorities cooperate with each other and the Commission, and where a Member State has more than one, it designates one to represent them in the Board.",
+   "questions": [
+    "What is a supervisory authority?",
+    "Does every EU country have to have a data protection authority?",
+    "What is the job of the supervisory authority?",
+    "What happens if a Member State has more than one supervisory authority?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 52,
+   "description": "This article guarantees the independence of supervisory authorities. Each authority acts with complete independence, and its members remain free from external influence and neither seek nor take instructions from anybody. Member States must provide the resources, premises and infrastructure needed, let each authority choose its own staff, and ensure financial control that does not affect independence and separate public annual budgets.",
+   "questions": [
+    "Is the data protection authority independent?",
+    "Can anyone give instructions to the members of a supervisory authority?",
+    "Can members of a supervisory authority have another job while in office?",
+    "Who provides the resources and staff for a supervisory authority?",
+    "Does a supervisory authority have its own budget?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 53,
+   "description": "This article sets general conditions for the members of a supervisory authority. Members are appointed through a transparent procedure by the parliament, the government, the head of State or an independent body under Member State law, and must have the qualifications, experience and skills, particularly in data protection, needed for their duties. A member's duties end on expiry of the term, resignation or compulsory retirement, and a member can be dismissed only for serious misconduct or if they no longer meet the required conditions.",
+   "questions": [
+    "Who appoints the members of the data protection authority?",
+    "What qualifications must a member of a supervisory authority have?",
+    "When can a member of a supervisory authority be dismissed?",
+    "How does a member's term at a supervisory authority end?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 54,
+   "description": "This article requires each Member State to set out by law how its supervisory authority is established and staffed. The law must cover matters such as the authority's establishment, the qualifications and appointment of members, the length of their term (no less than four years, with a limited exception for the first appointment), and whether they can be reappointed. Members and staff are also bound by a duty of professional secrecy about confidential information, both during and after their term of office.",
+   "questions": [
+    "How long is the term of a member of a supervisory authority?",
+    "Can members of a supervisory authority be reappointed?",
+    "Are supervisory authority staff bound by confidentiality?",
+    "What must national law say about setting up a supervisory authority?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 55,
+   "description": "This article defines the competence of supervisory authorities. Each authority is competent for its tasks and powers on the territory of its own Member State. Where public authorities or private bodies process data on the basis of point (c) or (e) of Article 6(1), the supervisory authority of the Member State concerned is competent, and supervisory authorities are not competent over the processing operations of courts acting in their judicial capacity.",
+   "questions": [
+    "Which supervisory authority is responsible for processing in my own country?",
+    "Does a supervisory authority have power over courts?",
+    "Which supervisory authority is competent when a public authority or private body processes data on the basis of point (c) or (e) of Article 6(1)?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 56,
+   "description": "This article explains the lead supervisory authority for cross-border processing. The supervisory authority of the main or single establishment of the controller or processor acts as lead supervisory authority, and is the sole interlocutor of that controller or processor for the cross-border processing. Another authority can still handle a complaint where the matter relates only to an establishment in its Member State or substantially affects data subjects only there, but must inform the lead authority, which decides within three weeks whether to handle the case.",
+   "questions": [
+    "What is a lead supervisory authority?",
+    "Which data protection authority is the lead authority for a company operating in several countries?",
+    "Can my local data protection authority handle my complaint if it only affects people in my country?",
+    "How long does the lead supervisory authority have to decide whether to take a case?",
+    "Who does a company deal with for cross-border processing?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 57,
+   "description": "This article lists the tasks of each supervisory authority on its territory. They include monitoring and enforcing the Regulation, promoting public awareness, advising institutions, informing data subjects about their rights on request, handling and investigating complaints, cooperating with other authorities, and approving binding corporate rules and codes of conduct. The authority must make it easy to submit complaints, its tasks are free of charge for the data subject, and for manifestly unfounded or excessive requests it may charge a reasonable fee or refuse to act.",
+   "questions": [
+    "What does the data protection authority do?",
+    "Can I get information from the supervisory authority about how to exercise my rights?",
+    "Will the supervisory authority investigate my complaint and tell me the outcome?",
+    "Do I have to pay to use the supervisory authority's services?",
+    "When can the supervisory authority charge a fee or refuse to act on a request?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 58,
+   "description": "This article lists what each supervisory authority (the data protection authority) is allowed to do. It has investigative powers such as ordering information and carrying out audits, corrective powers such as warnings, reprimands, orders to comply, bans on processing and administrative fines, and authorisation and advisory powers such as approving codes of conduct and binding corporate rules. The use of these powers is subject to safeguards including effective judicial remedy and due process.",
+   "questions": [
+    "What powers does a data protection authority have to investigate a company?",
+    "Can the data protection authority order a company to comply with my request to exercise my rights?",
+    "Can the data protection authority order my data to be erased or corrected?",
+    "Can the supervisory authority fine a company or ban it from processing data?",
+    "Can the data protection authority bring legal proceedings to enforce the GDPR?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 59,
+   "description": "This article requires each supervisory authority to write an annual report on its activities. The report may list the types of infringement notified and the types of measures taken. It is sent to the national parliament, the government and other designated authorities, and is made available to the public, the Commission and the Board.",
+   "questions": [
+    "Does a data protection authority have to publish a report on what it does?",
+    "How often does a supervisory authority have to draw up an activity report?",
+    "Who receives the annual report of a supervisory authority?",
+    "What can a supervisory authority's annual report include?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 60,
+   "description": "This article sets out how the lead supervisory authority cooperates with the other supervisory authorities concerned when handling a matter. The lead authority shares information, submits a draft decision for their opinion, and must send the matter to the consistency mechanism if a relevant and reasoned objection is not followed. It also covers who notifies decisions to the controller or processor and to a person who lodged a complaint, and that the controller or processor must take measures to comply.",
+   "questions": [
+    "What does the lead supervisory authority have to do when it works with other data protection authorities on a case?",
+    "How long do other supervisory authorities have to object to a draft decision?",
+    "Who tells me the decision if I lodged a complaint with my data protection authority?",
+    "What happens if a complaint is dismissed or rejected?",
+    "What must a company do after the lead supervisory authority notifies its decision?"
+   ],
+   "source_paragraphs": [
+    1,
+    3,
+    4,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "article": 61,
+   "description": "This article requires supervisory authorities to give each other relevant information and mutual assistance so that the Regulation is applied consistently. A requested authority must reply without undue delay and no later than one month, may refuse only in limited cases, and may not charge a fee for its actions. If it does not provide the required information within one month, the requesting authority may adopt a provisional measure on its own territory.",
+   "questions": [
+    "Do data protection authorities in different countries have to help each other?",
+    "How long does a supervisory authority have to reply to a request for assistance from another authority?",
+    "When can a supervisory authority refuse a request for mutual assistance?",
+    "Can a supervisory authority charge a fee for helping another authority?",
+    "What can a supervisory authority do if another authority does not respond to its request within one month?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "article": 62,
+   "description": "This article covers joint operations of supervisory authorities, including joint investigations and joint enforcement measures involving members or staff from other Member States. Where a controller or processor has establishments in several Member States, or many data subjects in more than one Member State are likely to be substantially affected, the supervisory authority of each of those Member States has the right to take part. It also sets rules on powers of visiting staff and on responsibility and liability for damage they cause.",
+   "questions": [
+    "Can data protection authorities from different countries investigate together?",
+    "When does a supervisory authority have the right to take part in a joint operation?",
+    "Who is responsible if staff from another country's supervisory authority cause damage during a joint operation?",
+    "Can staff of a visiting supervisory authority use investigative powers in another Member State?",
+    "What can other supervisory authorities do if an authority does not respond to an invitation to a joint operation within one month?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "article": 63,
+   "description": "This article states that supervisory authorities cooperate with each other and, where relevant, with the Commission through the consistency mechanism. The purpose is to contribute to the consistent application of the Regulation throughout the Union.",
+   "questions": [
+    "What is the consistency mechanism in the GDPR for?",
+    "Do data protection authorities in different countries have to cooperate with each other?",
+    "Does the Commission take part in the consistency mechanism?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 64,
+   "description": "This article requires the European Data Protection Board to issue an opinion when a competent supervisory authority intends to adopt certain measures, such as approving binding corporate rules, a list of processing operations needing an impact assessment, or standard data protection clauses. Any supervisory authority, the Chair of the Board or the Commission can also ask the Board to examine a matter of general application. The Board adopts its opinion within eight weeks, which can be extended by six weeks, and the authority must take utmost account of it.",
+   "questions": [
+    "When does the European Data Protection Board have to give an opinion?",
+    "How long does the Board have to adopt its opinion?",
+    "What must a supervisory authority do after it receives the Board's opinion?",
+    "Who can ask the Board to examine a matter that affects more than one Member State?",
+    "Does the Board have to issue an opinion when a supervisory authority aims to approve binding corporate rules?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "article": 65,
+   "description": "This article gives the Board the power to adopt a binding decision to settle disputes in individual cases, for example when a supervisory authority concerned has raised a relevant and reasoned objection to a draft decision, or when authorities disagree on who is competent for the main establishment. The decision is adopted within one month by a two-thirds majority, with possible extensions, and is binding on the authorities concerned. The lead or complaint-receiving authority then adopts its final decision on that basis within one month after the Board notifies its decision.",
+   "questions": [
+    "When can the Board make a binding decision in a dispute between data protection authorities?",
+    "How long does the Board have to adopt a binding decision?",
+    "What majority does the Board need to adopt a binding decision?",
+    "Is the Board's decision published?",
+    "How long does the national authority have to adopt its final decision after the Board decides?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 66,
+   "description": "This article sets out an urgency procedure for exceptional circumstances in which a supervisory authority concerned considers there is an urgent need to act to protect the rights and freedoms of data subjects. It may immediately adopt provisional measures on its own territory, valid for no more than three months. It, or any supervisory authority in the situation described, can ask the Board for an urgent opinion or urgent binding decision, which is adopted within two weeks.",
+   "questions": [
+    "Can a data protection authority act immediately if there is an urgent need to protect people's rights?",
+    "How long can provisional measures under the urgency procedure last?",
+    "Can a supervisory authority ask the Board for an urgent decision?",
+    "How quickly must the Board adopt an urgent opinion or urgent binding decision?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 67,
+   "description": "This article allows the Commission to adopt implementing acts of general scope on how information is exchanged electronically between supervisory authorities, and between supervisory authorities and the Board. This includes the standardised format referred to in Article 64. Those acts follow the examination procedure referred to in Article 93(2).",
+   "questions": [
+    "Who decides how supervisory authorities exchange information electronically?",
+    "Can the Commission set a standardised format for information exchanged between supervisory authorities and the Board?",
+    "What procedure applies when the Commission adopts implementing acts on exchange of information?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 68,
+   "description": "This article establishes the European Data Protection Board as a body of the Union with legal personality, represented by its Chair. The Board is made up of the head of one supervisory authority of each Member State and the European Data Protection Supervisor, or their representatives. The Commission may take part in its activities and meetings without voting rights.",
+   "questions": [
+    "What is the European Data Protection Board?",
+    "Who are the members of the European Data Protection Board?",
+    "Does the Commission have a vote on the Board?",
+    "Who represents the Board?",
+    "What happens if a Member State has more than one supervisory authority for the Board?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 69,
+   "description": "This article says the Board must act independently when performing its tasks or exercising its powers. In doing so, it neither seeks nor takes instructions from anybody, without prejudice to certain requests by the Commission referred to in Article 70.",
+   "questions": [
+    "Is the European Data Protection Board independent?",
+    "Can anyone give instructions to the Board when it carries out its tasks?",
+    "Can the Commission make requests to the Board even though it is independent?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 70,
+   "description": "This article lists the tasks of the Board, whose main role is to ensure the consistent application of the Regulation. These include advising the Commission, issuing guidelines, recommendations and best practices on topics such as erasure of links and copies, profiling, personal data breaches, data transfers and administrative fines, and issuing opinions and binding decisions under the consistency mechanism. The Board forwards its opinions and guidelines to the Commission and makes them public, and consults interested parties where appropriate.",
+   "questions": [
+    "What does the European Data Protection Board do?",
+    "Does the Board issue guidelines on personal data breaches?",
+    "Does the Board give guidance on setting administrative fines?",
+    "Does the Board advise the Commission on data protection?",
+    "Does the Board make its opinions and guidelines public?"
+   ],
+   "source_paragraphs": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 71,
+   "description": "The Board must draw up an annual report on the protection of natural persons with regard to processing in the Union and, where relevant, in third countries and international organisations. The report is made public and sent to the European Parliament, the Council and the Commission. It must review how the guidelines, recommendations and best practices, and the binding decisions, have been applied in practice.",
+   "questions": [
+    "Does the Board have to publish an annual report?",
+    "Who receives the Board's annual report?",
+    "What does the Board's annual report have to cover?",
+    "Is the Board's annual report only about processing inside the Union?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 72,
+   "description": "The Board takes its decisions by a simple majority of its members, unless the Regulation provides otherwise. It adopts its own rules of procedure by a two-thirds majority of its members and organises its own operational arrangements.",
+   "questions": [
+    "How does the Board take its decisions?",
+    "What majority is needed for the Board to adopt its rules of procedure?",
+    "Who decides how the Board organises its own operations?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 73,
+   "description": "The Board elects a chair and two deputy chairs from among its members by simple majority. The term of office of the chair and of the deputy chairs is five years and can be renewed once.",
+   "questions": [
+    "How is the chair of the Board chosen?",
+    "How long is the chair's term of office?",
+    "Can the chair of the Board be re-elected?",
+    "How many deputy chairs does the Board have?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 74,
+   "description": "The Chair convenes the meetings of the Board and prepares its agenda, notifies the lead supervisory authority and the supervisory authorities concerned of decisions adopted under Article 65, and ensures the Board's tasks are carried out on time, especially for the consistency mechanism. The Board sets out in its rules of procedure how tasks are shared between the Chair and the deputy chairs.",
+   "questions": [
+    "What does the chair of the Board do?",
+    "Who convenes the Board's meetings and prepares its agenda?",
+    "Who tells the supervisory authorities about the Board's decisions under Article 65?",
+    "How are tasks divided between the chair and the deputy chairs?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 75,
+   "description": "The Board has a secretariat provided by the European Data Protection Supervisor, which works exclusively under the instructions of the Board's Chair. The staff involved in the Board's tasks have separate reporting lines from the Supervisor's other staff, and the Board and the European Data Protection Supervisor shall, where appropriate, establish and publish a Memorandum of Understanding. The secretariat provides analytical, administrative and logistical support and is responsible for matters such as the Board's day-to-day business, communications, translation, meeting preparation and drafting and publishing the Board's opinions and decisions.",
+   "questions": [
+    "Who provides the Board's secretariat?",
+    "Whose instructions does the Board's secretariat follow?",
+    "What support does the Board's secretariat provide?",
+    "What is the Board's secretariat responsible for?",
+    "What must the Board and the European Data Protection Supervisor do where appropriate to set out the terms of their cooperation?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "article": 76,
+   "description": "The Board's discussions are confidential where the Board considers it necessary, as provided in its rules of procedure. Access to documents submitted to Board members, experts and representatives of third parties is governed by Regulation (EC) No 1049/2001.",
+   "questions": [
+    "Are the Board's discussions confidential?",
+    "Who decides whether the Board's discussions are kept confidential?",
+    "Which rules govern access to documents given to Board members and experts?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 77,
+   "description": "Every data subject who considers that the processing of their personal data infringes the Regulation has the right to lodge a complaint with a supervisory authority, in particular in the Member State of their habitual residence, place of work or place of the alleged infringement. This is without prejudice to any other administrative or judicial remedy. The authority must inform the complainant of the progress and outcome of the complaint, including the possibility of a judicial remedy.",
+   "questions": [
+    "Can I complain to the data protection authority if I think my data is being processed unlawfully?",
+    "In which country can I lodge a complaint about how my data is processed?",
+    "Will the authority tell me what happens with my complaint?",
+    "Can I still go to court if I have complained to the supervisory authority?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 78,
+   "description": "Every natural or legal person has the right to an effective judicial remedy against a legally binding decision of a supervisory authority concerning them. A data subject also has this right where the competent supervisory authority does not handle a complaint or does not inform them of its progress or outcome within three months. Proceedings against a supervisory authority are brought before the courts of the Member State where it is established.",
+   "questions": [
+    "Can I challenge a decision of the data protection authority in court?",
+    "What can I do if the supervisory authority ignores my complaint?",
+    "What happens if the authority does not tell me about my complaint within three months?",
+    "Which country's courts hear a case against a supervisory authority?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 79,
+   "description": "A data subject who considers that their rights under the Regulation have been infringed through non-compliant processing of their personal data has the right to an effective judicial remedy, without prejudice to administrative or non-judicial remedies such as a complaint to a supervisory authority. Proceedings against a controller or processor are brought in the Member State where it has an establishment, or alternatively where the data subject habitually resides, unless the controller or processor is a public authority acting in the exercise of its public powers.",
+   "questions": [
+    "Can I take a company to court if it breaks my data protection rights?",
+    "Where can I bring a court case against a controller or processor?",
+    "Can I sue in the country where I live?",
+    "Can I go to court even if I have also complained to the supervisory authority?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 80,
+   "description": "A data subject can mandate a not-for-profit body, organisation or association that meets the conditions in the article to lodge a complaint on their behalf and to exercise their rights to remedies. Where Member State law provides for it, the body can also exercise the right to receive compensation on their behalf. Member States may also allow such a body to lodge complaints and exercise remedies independently of a data subject's mandate.",
+   "questions": [
+    "Can an organisation make a data protection complaint for me?",
+    "What kind of body can I mandate to act on my behalf?",
+    "Can a not-for-profit body claim compensation for me?",
+    "Can such an organisation lodge a complaint without being asked by an individual?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 81,
+   "description": "A court that knows of proceedings on the same subject matter, about processing by the same controller or processor, pending in another Member State must contact that court to confirm they exist. Any court other than the one first seized may suspend its proceedings. At first instance, such a court may also decline jurisdiction on a party's application if the first court has jurisdiction and its law permits consolidating the actions.",
+   "questions": [
+    "What happens if the same data protection case is pending in courts of two countries?",
+    "Can a court pause its case because another country's court is already hearing it?",
+    "When can a court decline jurisdiction because of a case in another Member State?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 82,
+   "description": "Any person who has suffered material or non-material damage because of an infringement of the Regulation has the right to receive compensation from the controller or processor. A controller involved in processing is liable for damage caused by infringing processing, while a processor is liable only if it did not comply with its own obligations or acted outside or contrary to the controller's lawful instructions. Liability is excluded if the controller or processor proves it is not in any way responsible, and where several are involved each can be held liable for the entire damage, with the right to claim back the other parties' share.",
+   "questions": [
+    "Can I get compensation if a company breaks the data protection rules and I am harmed?",
+    "Is a processor liable for damage as well as the controller?",
+    "How can a controller or processor avoid liability for damage?",
+    "If several companies were involved in the processing, who pays me the compensation?",
+    "Can a company that paid compensation claim money back from the others involved?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 83,
+   "description": "Each supervisory authority must ensure that administrative fines are effective, proportionate and dissuasive, and must consider listed factors such as the nature, gravity and duration of the infringement, whether it was intentional or negligent, and cooperation with the authority. Fines can go up to 10 000 000 EUR or 2 % of total worldwide annual turnover for some infringements, and up to 20 000 000 EUR or 4 % for others, such as breaches of the basic processing principles, data subjects' rights and rules on transfers to third countries. The total fine for linked processing operations cannot exceed the amount for the gravest infringement.",
+   "questions": [
+    "How big can a GDPR fine be?",
+    "What factors does the authority consider when deciding the amount of a fine?",
+    "What is the maximum fine for breaching a data subject's rights?",
+    "Does a company that cooperates with the supervisory authority get treated differently when fines are decided?",
+    "Can public authorities be fined?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "article": 84,
+   "description": "Member States must lay down rules on other penalties for infringements of the Regulation, in particular those not subject to administrative fines under Article 83, and take all measures needed to implement them. These penalties must be effective, proportionate and dissuasive. Each Member State must notify the Commission of the provisions it adopts and of any later amendments.",
+   "questions": [
+    "Are there penalties other than administrative fines for breaking the GDPR?",
+    "Who decides on penalties for infringements that are not covered by fines?",
+    "What must penalties set by Member States be like?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 85,
+   "description": "Member States must by law reconcile the right to protection of personal data with freedom of expression and information, including processing for journalistic, academic, artistic or literary purposes. For those purposes, Member States must provide exemptions or derogations from several chapters of the Regulation where necessary to reconcile the two rights. They must notify the Commission of the laws they adopt on this.",
+   "questions": [
+    "Does data protection law apply to journalism?",
+    "Are there exemptions for processing personal data for artistic or literary expression?",
+    "How are data protection and freedom of expression balanced?",
+    "Do Member States have to tell the Commission about their laws on freedom of expression exemptions?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 86,
+   "description": "Personal data in official documents held by a public authority, a public body or a private body carrying out a task in the public interest may be disclosed by that authority or body. Disclosure must be in accordance with the Union or Member State law the body is subject to. The aim is to reconcile public access to official documents with the right to protection of personal data.",
+   "questions": [
+    "Can personal data in official documents be made public?",
+    "How is public access to official documents balanced with data protection?",
+    "Which law decides whether personal data in an official document can be disclosed?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 87,
+   "description": "Member States may further determine the specific conditions for processing a national identification number or any other identifier of general application. Such an identifier may be used only under appropriate safeguards for the rights and freedoms of the data subject.",
+   "questions": [
+    "Can my national identification number be used freely?",
+    "Who sets the conditions for processing a national identification number?",
+    "What safeguards apply when a national identifier is used?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 88,
+   "description": "Member States may, by law or collective agreements, provide more specific rules to protect employees' personal data in the employment context, covering purposes such as recruitment, performance of the employment contract, management, health and safety at work, and termination of employment. These rules must include suitable and specific measures to safeguard the data subject's human dignity, legitimate interests and fundamental rights, with particular regard to transparency, transfers within a group of undertakings and monitoring systems at the work place. Member States must notify the Commission of these rules.",
+   "questions": [
+    "Are there special data protection rules for employees' personal data?",
+    "Can collective agreements set rules on how employee data is processed?",
+    "What must Member States' employment data rules safeguard, with particular regard to monitoring systems at the work place?",
+    "For which employment purposes can Member States set more specific rules?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 89,
+   "description": "Processing for archiving in the public interest, scientific or historical research or statistical purposes must have appropriate safeguards, including technical and organisational measures that respect data minimisation, and may include pseudonymisation where the purposes can be met that way. Union or Member State law may provide derogations from certain data subject rights for research or statistical purposes (Articles 15, 16, 18 and 21) and for archiving purposes (Articles 15, 16, 18, 19, 20 and 21), but only so far as those rights would make the purposes impossible or seriously impair them. Where the processing also serves another purpose, the derogations apply only to the research, statistical or archiving purposes.",
+   "questions": [
+    "What safeguards apply when personal data is processed for scientific research?",
+    "Can pseudonymisation be used for statistical or research processing?",
+    "Can my data protection rights be limited for scientific or historical research?",
+    "Can my rights be restricted when data is processed for archiving in the public interest?",
+    "Do the exceptions for research apply if the data is also used for another purpose?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "article": 90,
+   "description": "Member States may adopt specific rules on the powers of supervisory authorities under Article 58(1)(e) and (f) in relation to controllers or processors subject to professional secrecy or equivalent obligations of secrecy. Such rules must be necessary and proportionate to reconcile data protection with secrecy and apply only to data received or obtained in an activity covered by that obligation. Member States must notify the Commission of these rules.",
+   "questions": [
+    "Do Member States have to notify the Commission of their rules on secrecy obligations?",
+    "Can Member States limit the authority's powers where there is an obligation of secrecy?",
+    "Which personal data do the secrecy rules apply to?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 91,
+   "description": "Churches and religious associations or communities that already apply comprehensive data protection rules in a Member State when the Regulation enters into force may continue to apply them, provided they are brought into line with the Regulation. They are subject to supervision by an independent supervisory authority, which may be a specific one, as long as it meets the conditions in Chapter VI.",
+   "questions": [
+    "Can churches keep using their own data protection rules?",
+    "Who supervises the data protection rules of a church or religious association?",
+    "What condition must a church's existing data protection rules meet to continue to apply?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 92,
+   "description": "The Commission is given the power to adopt delegated acts under the conditions in this Article. The power concerning Article 12(8) and Article 43(8) is conferred for an indeterminate period from 24 May 2016 and can be revoked at any time by the European Parliament or the Council. A delegated act enters into force only if neither the Parliament nor the Council objects within three months of notification, a period that can be extended by three months.",
+   "questions": [
+    "Who can adopt delegated acts under the GDPR?",
+    "Can the Commission's power to adopt delegated acts be taken away?",
+    "How long do the Parliament and the Council have to object to a delegated act?",
+    "When does a delegated act enter into force?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 93,
+   "description": "The Commission is assisted by a committee within the meaning of Regulation (EU) No 182/2011. Where reference is made to paragraph 2, Article 5 of that Regulation applies. Where reference is made to paragraph 3, Article 8 of that Regulation applies in conjunction with Article 5.",
+   "questions": [
+    "Is the Commission assisted by a committee under the GDPR?",
+    "Which regulation governs the committee that assists the Commission?",
+    "Which articles of Regulation (EU) No 182/2011 apply to the committee procedure?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "article": 94,
+   "description": "Directive 95/46/EC is repealed with effect from 25 May 2018. References to the repealed Directive are to be read as references to this Regulation. References to the Working Party established by Article 29 of that Directive are to be read as references to the European Data Protection Board established by this Regulation.",
+   "questions": [
+    "Which earlier directive did the GDPR repeal?",
+    "When was Directive 95/46/EC repealed?",
+    "What happens to references to the old Directive?",
+    "What replaces the Article 29 Working Party?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  },
+  {
+   "article": 95,
+   "description": "The Regulation does not impose additional obligations on natural or legal persons in relation to processing connected with providing publicly available electronic communications services in public communication networks in the Union. This applies for matters where they are already subject to specific obligations with the same objective in Directive 2002/58/EC.",
+   "questions": [
+    "Does the GDPR add obligations for providers of public electronic communications services?",
+    "How does the GDPR relate to Directive 2002/58/EC?",
+    "When does the GDPR not impose extra obligations on electronic communications services?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 96,
+   "description": "International agreements involving the transfer of personal data to third countries or international organisations that Member States concluded before 24 May 2016 remain in force until amended, replaced or revoked. This applies only if the agreements comply with Union law as it applied before that date.",
+   "questions": [
+    "Do old international agreements on transferring personal data still apply?",
+    "Until when do agreements concluded before 24 May 2016 stay in force?",
+    "What condition must earlier international data transfer agreements meet to remain in force?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 97,
+   "description": "By 25 May 2020 and every four years after that, the Commission must submit a public report on the evaluation and review of the Regulation to the European Parliament and the Council. It must examine in particular the transfer of personal data to third countries and the cooperation and consistency rules, may request information from Member States and supervisory authorities, and must take into account the positions of the Parliament, the Council and other relevant bodies. If necessary, it submits proposals to amend the Regulation.",
+   "questions": [
+    "How often is the GDPR reviewed?",
+    "Who reviews the GDPR and reports on it?",
+    "What does the Commission examine when it evaluates the Regulation?",
+    "Can the Commission propose changes to the GDPR?"
+   ],
+   "source_paragraphs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "article": 98,
+   "description": "The Commission must, if appropriate, submit legislative proposals to amend other Union legal acts on the protection of personal data. The aim is uniform and consistent protection of natural persons with regard to processing. This concerns in particular the rules on processing by Union institutions, bodies, offices and agencies and on the free movement of such data.",
+   "questions": [
+    "Does the Commission have to propose amendments to other Union data protection legal acts?",
+    "Who proposes amendments to other Union data protection legal acts?",
+    "Do the rules on data processing by EU institutions fall under this review?"
+   ],
+   "source_paragraphs": [
+    1
+   ]
+  },
+  {
+   "article": 99,
+   "description": "The Regulation enters into force on the twentieth day following its publication in the Official Journal of the European Union. It applies from 25 May 2018.",
+   "questions": [
+    "When does the GDPR start to apply?",
+    "When did the GDPR enter into force?",
+    "Which date does the Regulation apply from?"
+   ],
+   "source_paragraphs": [
+    1,
+    2
+   ]
+  }
+ ]
+}
