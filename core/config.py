@@ -121,6 +121,15 @@ ROLES: dict[str, RoleConfig] = {
 }
 
 
+# The frozen evaluation judge (D39, 21 Dec 2026): Groq qwen/qwen3.8-27b with prompts/judge_v2.md. Every comparison
+# (M5, M7) scores with this role; do not change it, and do not switch judges mid-run (D28).
+FROZEN_JUDGE_ROLE = "judge_groq"
+
+
+def frozen_judge() -> RoleConfig:
+    return get_role(FROZEN_JUDGE_ROLE)
+
+
 def get_role(name: str) -> RoleConfig:
     try:
         return ROLES[name]
