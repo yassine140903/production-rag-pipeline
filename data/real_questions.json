@@ -368,7 +368,10 @@
     "id": "Q015",
     "question": "If I use my employer's computer and network, does the GDPR still protect my data, or can the employer monitor everything I do?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "5",
+      "6"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://law.stackexchange.com/questions/110530",
@@ -387,7 +390,11 @@
     "id": "Q016a",
     "question": "Does an employer decrypting and inspecting employees' encrypted web traffic fall under the GDPR, and under what conditions is it allowed?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "4",
+      "5",
+      "6"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://law.stackexchange.com/questions/110496",
@@ -425,7 +432,9 @@
     "id": "Q017a",
     "question": "Is a random but persistent app installation ID, sent to the backend on each launch, personal data under GDPR?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "4"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://law.stackexchange.com/questions/110051",
@@ -463,7 +472,12 @@
     "id": "Q018",
     "question": "A non-EU company refuses to delete my account because it says it can't verify I own it, and won't tell me how to verify. What can be done?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "3",
+      "11",
+      "12",
+      "77"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://www.reddit.com/r/gdpr/comments/1tgozo4/",
@@ -501,7 +515,10 @@
     "id": "Q020",
     "question": "A year after I left, my ex-employer reactivated my named work mailbox and keeps it live. Can I ask them to stop using it?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "17",
+      "21"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1qpays4/",
@@ -594,7 +611,9 @@
     "id": "Q024",
     "question": "I'm a US podcaster; a former guest who I think lives in Switzerland wants an old episode removed under GDPR. Does the GDPR even apply to me?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "3"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1pl3ws8/",
@@ -634,7 +653,12 @@
     "id": "Q026",
     "question": "After reports that a device maker secretly recorded users, can I use access, erasure, restriction and consent withdrawal against it, and would they work?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "7",
+      "15",
+      "17",
+      "18"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1wz4nxx/",
@@ -653,7 +677,10 @@
     "id": "Q027",
     "question": "How can I get old news articles about a minor incident from years ago removed from search results under the right to be forgotten?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "17",
+      "21"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1v2fye4/",
@@ -691,7 +718,9 @@
     "id": "Q029a",
     "question": "When a controller refuses my erasure request by citing the legal-claims exception, does it have to tell me its reasons?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "12"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1s6vdct/",
@@ -710,7 +739,9 @@
     "id": "Q029b",
     "question": "How strong a basis does a controller need to rely on the legal-claims exception to refuse erasure?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "17"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1s6vdct/",
@@ -852,7 +883,10 @@
     "id": "Q033",
     "question": "A coworker took my phone number from our company's internal system and texted me privately without my consent. Is that a breach of my personal data?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "5",
+      "29"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1w8d3oj/",
@@ -871,7 +905,11 @@
     "id": "Q034a",
     "question": "If a non-EU company's breach affects even a few users living in the EU, do the GDPR breach-notification duties to the regulator and to users apply?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "3",
+      "33",
+      "34"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1v2elbk/",
@@ -890,7 +928,10 @@
     "id": "Q034b",
     "question": "If a controller rated a breach as 'limited' internally and notified nobody, can that count against it in an investigation, or is it fine if the risk later proves to be below the threshold?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "33",
+      "83"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1v2elbk/",
@@ -974,7 +1015,11 @@
     "id": "Q037",
     "question": "Can a data protection officer be held personally liable under GDPR when their organisation breaches it?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "38",
+      "82",
+      "83"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1r2r3ho/",
@@ -1236,7 +1281,9 @@
     "id": "Q048a",
     "question": "Can a public body refuse an access request for audio recordings about me because their file format 'can't be shared externally', and must it convert them into a format I can use?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "15"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1m24byv/",
@@ -1255,7 +1302,9 @@
     "id": "Q048b",
     "question": "If a public body won't properly answer my access request, can I take it to the data protection regulator?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "77"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1m24byv/",
@@ -1393,8 +1442,11 @@
   {
     "id": "Q054",
     "question": "Is it a GDPR breach for a shop to collect customers' emails 'for receipts or returns' and then sign them up to marketing emails without telling them?",
-    "expected_action": "answer_single",
-    "relevant_articles": [],
+    "expected_action": "answer_multi",
+    "relevant_articles": [
+      "5",
+      "13"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1ix2i5y/",
@@ -1437,7 +1489,10 @@
     "id": "Q056",
     "question": "I found another customer's saved logins on the cloud PC a provider assigned me. Should this be reported to a data protection authority, and which one — the provider's home-country regulator or the affected person's?",
     "expected_action": "answer_multi",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "33",
+      "56"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1udvvcd/",
@@ -1580,7 +1635,9 @@
     "id": "Q061",
     "question": "Isn't an organisation that suffers a data breach required to contact everyone it believes was affected?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "34"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1q4js0y/",
@@ -1599,7 +1656,9 @@
     "id": "Q062",
     "question": "When an access request asks for CCTV footage that also shows other people, must the controller edit them out, or can it refuse by saying it lacks the technology to edit the footage?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "15"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1vug2zq/",
@@ -1760,7 +1819,9 @@
     "id": "Q069",
     "question": "My network equipment sends usage data to its maker. If I make an access request for the logs about my device, can the company refuse it as excessive?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "12"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/lwtaov/",
@@ -1994,7 +2055,9 @@
     "id": "Q079",
     "question": "Can a public body refuse my access request because the records about me might embarrass it?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "15"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://www.mumsnet.com/talk/legal_matters/4079395-Subject-access-requests-and-GDPR",
@@ -2013,7 +2076,9 @@
     "id": "Q080",
     "question": "My employer keeps a work mailbox under my name active. Can I make them stop?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "21"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1qpays4/",
@@ -2031,8 +2096,11 @@
   {
     "id": "Q081",
     "question": "A shop collected customers' emails 'for receipts or returns' and now sends them marketing emails. Is that a breach?",
-    "expected_action": "answer_single",
-    "relevant_articles": [],
+    "expected_action": "answer_multi",
+    "relevant_articles": [
+      "5",
+      "13"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1ix2i5y/",
@@ -2051,7 +2119,9 @@
     "id": "Q082",
     "question": "My employer added me to an all-staff WhatsApp group without asking me. Is that a GDPR breach?",
     "expected_action": "answer_single",
-    "relevant_articles": [],
+    "relevant_articles": [
+      "6"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://www.mumsnet.com/talk/am_i_being_unreasonable/3485494-Work-WhatsApp-group-and-potential-GDPR-issues",

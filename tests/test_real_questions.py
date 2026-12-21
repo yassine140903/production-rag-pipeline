@@ -24,7 +24,7 @@ def test_test_split_counts():
 def test_dev_split_size_and_total():
     assert len(DEV) == 38
     assert len(QS) == 93
-    assert counts(DEV) == {"answer_single": 14, "answer_multi": 11, "decline": 11, "clarify": 2}
+    assert counts(DEV) == {"answer_single": 12, "answer_multi": 13, "decline": 11, "clarify": 2}  # Q054, Q081 -> multi (21 Dec dev labels)
 
 
 def test_hard_declines_in_test():
