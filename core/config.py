@@ -148,3 +148,19 @@ def decider_local_models() -> list[str]:
     if not models:
         raise ConfigError("Environment variable DECIDER_LOCAL_MODELS is set but empty.")
     return models
+
+
+# --- Retrieval v2, frozen after D43 steps 5-8 on dev (21 Dec 2026; numbers in eval_runs/m4/TUNING.md) ---------------
+# Kept: D40 context ranking, D42 splitting, document expansion (step 6), bge-small embeddings (step 7).
+# Rejected on dev: synonyms (step 5), bge-reranker-base (step 8), and every M4b knob (pool, rerank off, weight, k).
+RETRIEVAL_V2_RERANK_POOL = 20
+RETRIEVAL_V2_RERANK = True
+RETRIEVAL_V2_BM25_WEIGHT = 1.0
+RETRIEVAL_V2_RRF_K = 60
+RETRIEVAL_V2_SYNONYMS = False
+RETRIEVAL_V2_EXPANSIONS = True
+RETRIEVAL_V2_EMBEDDER = "BAAI/bge-small-en-v1.5"
+RETRIEVAL_V2_EMBEDDER_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+RETRIEVAL_V2_COLLECTION = "gdpr_chunks_v2_bge"
+RETRIEVAL_V2_INDEX = "gdpr_chunks_v2"
+RETRIEVAL_V2_RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"

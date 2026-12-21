@@ -1,0 +1,34 @@
+# DRAFT BM25 synonym list for Yassine's review (M4b Task 3). NOT used in any run yet (D41 step 5).
+# Built only from DEV question wording + GDPR article text; no test rows, no DIAGNOSIS misses.
+# Format: lay term = GDPR terms appended to the BM25 query only (dense search and the reranker see the question as asked).
+# Each line ends with the dev rows whose wording contains the lay term.
+delete = erasure erase   # dev: Q018, Q019
+removed = erasure erase   # dev: Q024, Q027
+right to be forgotten = erasure   # dev: Q027
+search results = erasure   # dev: Q027
+news = freedom of expression information   # dev: Q027
+breach = personal data breach notify   # dev: Q033, Q034a, Q034b, Q034c, Q046b, Q054, Q061, Q076, Q081, Q082
+regulator = supervisory authority   # dev: Q016b, Q034a, Q048b, Q056
+data protection authority = supervisory authority   # dev: Q034c, Q056
+complain = lodge complaint supervisory authority   # dev: Q034c
+access request = right of access   # dev: Q048a, Q048b, Q062, Q069, Q079
+refuses = refuse request reasons   # dev: Q018, Q019, Q029a
+refuse = refuse request reasons   # dev: Q029b, Q048a, Q062, Q069, Q079
+reasons = inform reasons not taking action   # dev: Q029a
+company = controller   # dev: Q018, Q033, Q034a, Q046b, Q069
+organisation = controller   # dev: Q037, Q061
+employer = controller employment   # dev: Q015, Q016a, Q016b, Q020, Q076, Q077, Q080, Q082
+employees = employment   # dev: Q016a
+provider = processor   # dev: Q056
+non-EU = not established Union representative   # dev: Q018, Q034a
+lives in = data subjects who are in the Union   # dev: Q024
+marketing = direct marketing object   # dev: Q054, Q081
+withdrawal = withdraw consent   # dev: Q026
+liable = liability compensation damage   # dev: Q037
+public body = public authority   # dev: Q048a, Q048b, Q079
+verify = identity   # dev: Q018
+installation ID = online identifier   # dev: Q017a
+pregnancy = data concerning health special categories   # dev: Q077
+other people = rights and freedoms of others   # dev: Q062
+without telling = inform transparency   # dev: Q054
+monitor = monitoring   # dev: Q015

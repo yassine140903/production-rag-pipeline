@@ -1,0 +1,13 @@
+# BM25 synonyms (D43 step 5): lay term = GDPR terms appended to the BM25 query only (dense search and the reranker
+# see the question as asked). General vocabulary only; the 11 pairs fixed by Yassine on 21 Dec 2026.
+delete = erasure erase
+removed = erasure erase
+right to be forgotten = erasure
+regulator = supervisory authority
+data protection authority = supervisory authority
+complain = lodge complaint
+access request = right of access
+withdrawal = withdraw consent
+liable = liability compensation
+public body = public authority
+monitor = monitoring

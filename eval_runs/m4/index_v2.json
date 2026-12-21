@@ -1,0 +1,117 @@
+{
+ "max_seq_length": 256,
+ "qdrant_points": 567,
+ "es_docs": 666,
+ "parents": 99,
+ "paragraph_chunks": 567,
+ "over_limit_chunks": 17,
+ "over_limit_articles": [
+  4,
+  5,
+  9,
+  13,
+  14,
+  15,
+  23,
+  28,
+  40,
+  45,
+  47,
+  49,
+  57,
+  58,
+  70,
+  83
+ ],
+ "over_limit_detail": [
+  {
+   "article": 4,
+   "paragraph": 1,
+   "tokens": 1632
+  },
+  {
+   "article": 5,
+   "paragraph": 1,
+   "tokens": 355
+  },
+  {
+   "article": 9,
+   "paragraph": 2,
+   "tokens": 613
+  },
+  {
+   "article": 13,
+   "paragraph": 2,
+   "tokens": 306
+  },
+  {
+   "article": 14,
+   "paragraph": 2,
+   "tokens": 304
+  },
+  {
+   "article": 15,
+   "paragraph": 1,
+   "tokens": 272
+  },
+  {
+   "article": 23,
+   "paragraph": 1,
+   "tokens": 300
+  },
+  {
+   "article": 28,
+   "paragraph": 3,
+   "tokens": 474
+  },
+  {
+   "article": 40,
+   "paragraph": 2,
+   "tokens": 258
+  },
+  {
+   "article": 45,
+   "paragraph": 2,
+   "tokens": 277
+  },
+  {
+   "article": 47,
+   "paragraph": 2,
+   "tokens": 743
+  },
+  {
+   "article": 49,
+   "paragraph": 1,
+   "tokens": 511
+  },
+  {
+   "article": 57,
+   "paragraph": 1,
+   "tokens": 659
+  },
+  {
+   "article": 58,
+   "paragraph": 2,
+   "tokens": 331
+  },
+  {
+   "article": 58,
+   "paragraph": 3,
+   "tokens": 266
+  },
+  {
+   "article": 70,
+   "paragraph": 1,
+   "tokens": 1065
+  },
+  {
+   "article": 83,
+   "paragraph": 2,
+   "tokens": 377
+  }
+ ],
+ "split_into_chunks": 195,
+ "sentence_fallback_pieces": 2,
+ "still_over_limit": [],
+ "v1_paragraph_chunks": 389
+}

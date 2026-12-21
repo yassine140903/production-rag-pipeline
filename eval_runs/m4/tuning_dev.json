@@ -1,0 +1,6807 @@
+{
+ "n_rows": 25,
+ "keep_rule": ">= 2 more articles found in the writer context (pooled)",
+ "rows": [
+  "Q015",
+  "Q016a",
+  "Q017a",
+  "Q018",
+  "Q020",
+  "Q024",
+  "Q026",
+  "Q027",
+  "Q029a",
+  "Q029b",
+  "Q033",
+  "Q034a",
+  "Q034b",
+  "Q037",
+  "Q048a",
+  "Q048b",
+  "Q054",
+  "Q056",
+  "Q061",
+  "Q062",
+  "Q069",
+  "Q079",
+  "Q080",
+  "Q081",
+  "Q082"
+ ],
+ "v1_as_shipped": {
+  "summary": {
+   "n_rows": 25,
+   "n_relevant": 45,
+   "found_context": 14,
+   "writer_context_recall": 0.35333333333333333,
+   "found_top5": 16,
+   "recall5": 0.4033333333333333,
+   "n_multi": 13,
+   "all_found_top5_multi": 2,
+   "all_found_context_multi": 2
+  },
+  "per_row": [
+   {
+    "id": "Q015",
+    "relevant": [
+     5,
+     6
+    ],
+    "top5": [
+     39,
+     88,
+     38,
+     9,
+     47
+    ],
+    "context": [
+     39,
+     9,
+     47,
+     85,
+     32
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q016a",
+    "relevant": [
+     4,
+     5,
+     6
+    ],
+    "top5": [
+     9,
+     2,
+     88,
+     47,
+     38
+    ],
+    "context": [
+     2,
+     47,
+     38,
+     83,
+     87
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 3,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q017a",
+    "relevant": [
+     4
+    ],
+    "top5": [
+     33,
+     19,
+     4,
+     25,
+     14
+    ],
+    "context": [
+     33,
+     19,
+     4,
+     25,
+     14
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q018",
+    "relevant": [
+     3,
+     11,
+     12,
+     77
+    ],
+    "top5": [
+     93,
+     83,
+     57,
+     96,
+     48
+    ],
+    "context": [
+     93,
+     83,
+     57,
+     96,
+     48
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 4,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q020",
+    "relevant": [
+     17,
+     21
+    ],
+    "top5": [
+     96,
+     53,
+     21,
+     42,
+     43
+    ],
+    "context": [
+     96,
+     53,
+     21,
+     42,
+     43
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 2,
+    "recall_context": 0.5,
+    "recall5": 0.5,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q024",
+    "relevant": [
+     3
+    ],
+    "top5": [
+     96,
+     15,
+     45,
+     29,
+     48
+    ],
+    "context": [
+     96,
+     15,
+     45,
+     48,
+     32
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q026",
+    "relevant": [
+     7,
+     15,
+     17,
+     18
+    ],
+    "top5": [
+     13,
+     19,
+     17,
+     18,
+     7
+    ],
+    "context": [
+     19,
+     14,
+     13,
+     18,
+     7
+    ],
+    "found_context": 2,
+    "found_top5": 3,
+    "n_relevant": 4,
+    "recall_context": 0.5,
+    "recall5": 0.75,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q027",
+    "relevant": [
+     17,
+     21
+    ],
+    "top5": [
+     41,
+     21,
+     17,
+     15,
+     82
+    ],
+    "context": [
+     41,
+     21,
+     17,
+     15,
+     79
+    ],
+    "found_context": 2,
+    "found_top5": 2,
+    "n_relevant": 2,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": true
+   },
+   {
+    "id": "Q029a",
+    "relevant": [
+     12
+    ],
+    "top5": [
+     18,
+     17,
+     12,
+     19,
+     61
+    ],
+    "context": [
+     18,
+     19,
+     17,
+     61,
+     12
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q029b",
+    "relevant": [
+     17
+    ],
+    "top5": [
+     18,
+     17,
+     12,
+     35,
+     83
+    ],
+    "context": [
+     18,
+     12,
+     17,
+     35,
+     83
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q033",
+    "relevant": [
+     5,
+     29
+    ],
+    "top5": [
+     33,
+     34,
+     17,
+     49,
+     20
+    ],
+    "context": [
+     17,
+     49,
+     20,
+     34,
+     33
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q034a",
+    "relevant": [
+     3,
+     33,
+     34
+    ],
+    "top5": [
+     83,
+     75,
+     93,
+     68
+    ],
+    "context": [
+     68,
+     83,
+     93,
+     75
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 3,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q034b",
+    "relevant": [
+     33,
+     83
+    ],
+    "top5": [
+     33,
+     34,
+     83
+    ],
+    "context": [
+     33,
+     83,
+     34
+    ],
+    "found_context": 2,
+    "found_top5": 2,
+    "n_relevant": 2,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": true
+   },
+   {
+    "id": "Q037",
+    "relevant": [
+     38,
+     82,
+     83
+    ],
+    "top5": [
+     38,
+     39,
+     34,
+     37,
+     33
+    ],
+    "context": [
+     34,
+     33,
+     39,
+     37,
+     38
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 3,
+    "recall_context": 0.3333333333333333,
+    "recall5": 0.3333333333333333,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q048a",
+    "relevant": [
+     15
+    ],
+    "top5": [
+     86,
+     57,
+     61,
+     12,
+     60
+    ],
+    "context": [
+     86,
+     57,
+     12,
+     60,
+     1
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q048b",
+    "relevant": [
+     77
+    ],
+    "top5": [
+     86,
+     37,
+     34,
+     38,
+     80
+    ],
+    "context": [
+     34,
+     57,
+     86,
+     37,
+     80
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q054",
+    "relevant": [
+     5,
+     13
+    ],
+    "top5": [
+     21,
+     34,
+     33,
+     90
+    ],
+    "context": [
+     21,
+     90,
+     33,
+     34
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q056",
+    "relevant": [
+     33,
+     56
+    ],
+    "top5": [
+     37,
+     39,
+     38,
+     35,
+     33
+    ],
+    "context": [
+     39,
+     38,
+     35,
+     33,
+     70
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 2,
+    "recall_context": 0.5,
+    "recall5": 0.5,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q061",
+    "relevant": [
+     34
+    ],
+    "top5": [
+     34,
+     47,
+     33
+    ],
+    "context": [
+     47,
+     34,
+     33
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q062",
+    "relevant": [
+     15
+    ],
+    "top5": [
+     12,
+     61,
+     29,
+     32,
+     15
+    ],
+    "context": [
+     29,
+     32,
+     15,
+     11,
+     12
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q069",
+    "relevant": [
+     12
+    ],
+    "top5": [
+     12,
+     57,
+     15,
+     29,
+     61
+    ],
+    "context": [
+     57,
+     29,
+     13,
+     15,
+     61
+    ],
+    "found_context": 0,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q079",
+    "relevant": [
+     15
+    ],
+    "top5": [
+     86,
+     61,
+     57,
+     12,
+     4
+    ],
+    "context": [
+     57,
+     86,
+     34,
+     61,
+     12
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q080",
+    "relevant": [
+     21
+    ],
+    "top5": [
+     88,
+     30,
+     70,
+     52,
+     53
+    ],
+    "context": [
+     30,
+     70,
+     52,
+     53,
+     40
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q081",
+    "relevant": [
+     5,
+     13
+    ],
+    "top5": [
+     21,
+     34,
+     33
+    ],
+    "context": [
+     21,
+     34,
+     33
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q082",
+    "relevant": [
+     6
+    ],
+    "top5": [
+     47,
+     33,
+     34
+    ],
+    "context": [
+     47,
+     33,
+     34
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   }
+  ]
+ },
+ "v1_plus_D40_D42": {
+  "config": {
+   "rerank_pool": 20,
+   "rerank": true,
+   "bm25_weight": 1.0,
+   "rrf_k": 60,
+   "synonyms": false,
+   "final_n": 10,
+   "max_parents": 5
+  },
+  "summary": {
+   "n_rows": 25,
+   "n_relevant": 45,
+   "found_context": 17,
+   "writer_context_recall": 0.38666666666666666,
+   "found_top5": 17,
+   "recall5": 0.38666666666666666,
+   "n_multi": 13,
+   "all_found_top5_multi": 3,
+   "all_found_context_multi": 3
+  },
+  "per_row": [
+   {
+    "id": "Q015",
+    "relevant": [
+     5,
+     6
+    ],
+    "top5": [
+     39,
+     57,
+     47,
+     88,
+     38
+    ],
+    "context": [
+     39,
+     88,
+     57,
+     47,
+     38
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q016a",
+    "relevant": [
+     4,
+     5,
+     6
+    ],
+    "top5": [
+     2,
+     88,
+     47,
+     38,
+     83
+    ],
+    "context": [
+     2,
+     88,
+     47,
+     38,
+     83
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 3,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q017a",
+    "relevant": [
+     4
+    ],
+    "top5": [
+     33,
+     5,
+     57,
+     21,
+     15
+    ],
+    "context": [
+     33,
+     5,
+     57,
+     21,
+     15
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q018",
+    "relevant": [
+     3,
+     11,
+     12,
+     77
+    ],
+    "top5": [
+     83,
+     57,
+     96,
+     48,
+     46
+    ],
+    "context": [
+     83,
+     57,
+     96,
+     48,
+     46
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 4,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q020",
+    "relevant": [
+     17,
+     21
+    ],
+    "top5": [
+     96,
+     47,
+     53,
+     21,
+     42
+    ],
+    "context": [
+     96,
+     47,
+     53,
+     88,
+     21
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 2,
+    "recall_context": 0.5,
+    "recall5": 0.5,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q024",
+    "relevant": [
+     3
+    ],
+    "top5": [
+     96,
+     45,
+     29,
+     57,
+     32
+    ],
+    "context": [
+     96,
+     29,
+     45,
+     57,
+     32
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q026",
+    "relevant": [
+     7,
+     15,
+     17,
+     18
+    ],
+    "top5": [
+     17,
+     18,
+     7,
+     15,
+     4
+    ],
+    "context": [
+     17,
+     18,
+     7,
+     15,
+     4
+    ],
+    "found_context": 4,
+    "found_top5": 4,
+    "n_relevant": 4,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": true
+   },
+   {
+    "id": "Q027",
+    "relevant": [
+     17,
+     21
+    ],
+    "top5": [
+     41,
+     21,
+     17,
+     82,
+     79
+    ],
+    "context": [
+     41,
+     21,
+     82,
+     17,
+     89
+    ],
+    "found_context": 2,
+    "found_top5": 2,
+    "n_relevant": 2,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": true
+   },
+   {
+    "id": "Q029a",
+    "relevant": [
+     12
+    ],
+    "top5": [
+     18,
+     17,
+     19,
+     12,
+     15
+    ],
+    "context": [
+     18,
+     17,
+     12,
+     19,
+     15
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q029b",
+    "relevant": [
+     17
+    ],
+    "top5": [
+     18,
+     17,
+     12,
+     35,
+     83
+    ],
+    "context": [
+     18,
+     17,
+     82,
+     12,
+     35
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q033",
+    "relevant": [
+     5,
+     29
+    ],
+    "top5": [
+     4,
+     33,
+     34,
+     7,
+     17
+    ],
+    "context": [
+     33,
+     4,
+     34,
+     7,
+     17
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q034a",
+    "relevant": [
+     3,
+     33,
+     34
+    ],
+    "top5": [
+     83,
+     93,
+     68,
+     75,
+     33
+    ],
+    "context": [
+     83,
+     93,
+     75,
+     68,
+     33
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 3,
+    "recall_context": 0.3333333333333333,
+    "recall5": 0.3333333333333333,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q034b",
+    "relevant": [
+     33,
+     83
+    ],
+    "top5": [
+     33,
+     34,
+     83
+    ],
+    "context": [
+     33,
+     34,
+     83
+    ],
+    "found_context": 2,
+    "found_top5": 2,
+    "n_relevant": 2,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": true
+   },
+   {
+    "id": "Q037",
+    "relevant": [
+     38,
+     82,
+     83
+    ],
+    "top5": [
+     38,
+     39,
+     34,
+     37,
+     33
+    ],
+    "context": [
+     38,
+     39,
+     37,
+     34,
+     33
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 3,
+    "recall_context": 0.3333333333333333,
+    "recall5": 0.3333333333333333,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q048a",
+    "relevant": [
+     15
+    ],
+    "top5": [
+     86,
+     57,
+     61,
+     12,
+     60
+    ],
+    "context": [
+     86,
+     57,
+     61,
+     12,
+     60
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q048b",
+    "relevant": [
+     77
+    ],
+    "top5": [
+     86,
+     37,
+     34,
+     38,
+     80
+    ],
+    "context": [
+     86,
+     37,
+     38,
+     80,
+     34
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q054",
+    "relevant": [
+     5,
+     13
+    ],
+    "top5": [
+     4,
+     21,
+     34,
+     33,
+     70
+    ],
+    "context": [
+     4,
+     34,
+     33,
+     21,
+     70
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q056",
+    "relevant": [
+     33,
+     56
+    ],
+    "top5": [
+     37,
+     39,
+     38,
+     35,
+     33
+    ],
+    "context": [
+     37,
+     39,
+     38,
+     35,
+     33
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 2,
+    "recall_context": 0.5,
+    "recall5": 0.5,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q061",
+    "relevant": [
+     34
+    ],
+    "top5": [
+     34,
+     4,
+     33
+    ],
+    "context": [
+     34,
+     33,
+     4
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q062",
+    "relevant": [
+     15
+    ],
+    "top5": [
+     12,
+     61,
+     32,
+     15,
+     13
+    ],
+    "context": [
+     12,
+     61,
+     15,
+     32,
+     13
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q069",
+    "relevant": [
+     12
+    ],
+    "top5": [
+     12,
+     57,
+     15,
+     29,
+     61
+    ],
+    "context": [
+     12,
+     57,
+     15,
+     61,
+     29
+    ],
+    "found_context": 1,
+    "found_top5": 1,
+    "n_relevant": 1,
+    "recall_context": 1.0,
+    "recall5": 1.0,
+    "all_found_top5": true,
+    "all_found_context": true,
+    "multi": false
+   },
+   {
+    "id": "Q079",
+    "relevant": [
+     15
+    ],
+    "top5": [
+     86,
+     61,
+     57,
+     12,
+     30
+    ],
+    "context": [
+     86,
+     61,
+     12,
+     57,
+     30
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q080",
+    "relevant": [
+     21
+    ],
+    "top5": [
+     88,
+     30,
+     52,
+     53,
+     57
+    ],
+    "context": [
+     88,
+     30,
+     52,
+     53,
+     57
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   },
+   {
+    "id": "Q081",
+    "relevant": [
+     5,
+     13
+    ],
+    "top5": [
+     21,
+     4,
+     34,
+     33
+    ],
+    "context": [
+     21,
+     34,
+     33,
+     4
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 2,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": true
+   },
+   {
+    "id": "Q082",
+    "relevant": [
+     6
+    ],
+    "top5": [
+     33,
+     47,
+     4,
+     34,
+     58
+    ],
+    "context": [
+     33,
+     47,
+     34,
+     4,
+     58
+    ],
+    "found_context": 0,
+    "found_top5": 0,
+    "n_relevant": 1,
+    "recall_context": 0.0,
+    "recall5": 0.0,
+    "all_found_top5": false,
+    "all_found_context": false,
+    "multi": false
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": "1. Rerank pool",
+   "entering": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   },
+   "current_summary": {
+    "n_rows": 25,
+    "n_relevant": 45,
+    "found_context": 17,
+    "writer_context_recall": 0.38666666666666666,
+    "found_top5": 17,
+    "recall5": 0.38666666666666666,
+    "n_multi": 13,
+    "all_found_top5_multi": 3,
+    "all_found_context_multi": 3
+   },
+   "candidates": [
+    {
+     "label": "pool=64",
+     "config": {
+      "rerank_pool": 64,
+      "rerank": true,
+      "bm25_weight": 1.0,
+      "rrf_k": 60,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 13,
+      "writer_context_recall": 0.31333333333333335,
+      "found_top5": 12,
+      "recall5": 0.2733333333333333,
+      "n_multi": 13,
+      "all_found_top5_multi": 1,
+      "all_found_context_multi": 1
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        39,
+        57,
+        47,
+        88,
+        38
+       ],
+       "context": [
+        39,
+        57,
+        88,
+        47,
+        38
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        34,
+        9,
+        57,
+        38,
+        2
+       ],
+       "context": [
+        34,
+        9,
+        57,
+        38,
+        2
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        33,
+        15,
+        5,
+        19,
+        29
+       ],
+       "context": [
+        33,
+        15,
+        5,
+        19,
+        29
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        83,
+        61,
+        93,
+        68,
+        12
+       ],
+       "context": [
+        83,
+        93,
+        61,
+        68,
+        12
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 4,
+       "recall_context": 0.25,
+       "recall5": 0.25,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        94,
+        96,
+        73,
+        47,
+        53
+       ],
+       "context": [
+        94,
+        96,
+        47,
+        73,
+        53
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        41,
+        94,
+        47,
+        60,
+        18
+       ],
+       "context": [
+        41,
+        94,
+        47,
+        60,
+        18
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        19,
+        17,
+        18,
+        7,
+        14
+       ],
+       "context": [
+        19,
+        17,
+        18,
+        7,
+        14
+       ],
+       "found_context": 3,
+       "found_top5": 3,
+       "n_relevant": 4,
+       "recall_context": 0.75,
+       "recall5": 0.75,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        17,
+        16,
+        15,
+        41,
+        11
+       ],
+       "context": [
+        17,
+        16,
+        15,
+        41,
+        11
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        17,
+        12,
+        19,
+        15
+       ],
+       "context": [
+        18,
+        17,
+        12,
+        19,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        17,
+        19,
+        12,
+        14
+       ],
+       "context": [
+        18,
+        17,
+        19,
+        12,
+        14
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        4,
+        33,
+        7,
+        34
+       ],
+       "context": [
+        4,
+        33,
+        7,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        83,
+        75,
+        93,
+        68,
+        99
+       ],
+       "context": [
+        83,
+        75,
+        93,
+        68,
+        99
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        82,
+        83
+       ],
+       "context": [
+        33,
+        34,
+        82,
+        83
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        38,
+        34,
+        37,
+        39,
+        57
+       ],
+       "context": [
+        38,
+        34,
+        37,
+        39,
+        57
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        95,
+        12
+       ],
+       "context": [
+        86,
+        61,
+        57,
+        95,
+        12
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        86,
+        37,
+        12,
+        34,
+        38
+       ],
+       "context": [
+        86,
+        37,
+        12,
+        80,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33,
+        70
+       ],
+       "context": [
+        21,
+        34,
+        4,
+        33,
+        70
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        37,
+        39,
+        38,
+        14,
+        35
+       ],
+       "context": [
+        37,
+        38,
+        39,
+        14,
+        35
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        4,
+        33
+       ],
+       "context": [
+        34,
+        33,
+        4
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        61,
+        30,
+        29,
+        32
+       ],
+       "context": [
+        12,
+        61,
+        15,
+        30,
+        29
+       ],
+       "found_context": 1,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        57,
+        15,
+        29,
+        61
+       ],
+       "context": [
+        12,
+        57,
+        15,
+        29,
+        61
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        41,
+        12
+       ],
+       "context": [
+        86,
+        61,
+        12,
+        57,
+        41
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        9,
+        88,
+        47,
+        4,
+        30
+       ],
+       "context": [
+        9,
+        88,
+        47,
+        4,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33,
+        47
+       ],
+       "context": [
+        21,
+        34,
+        4,
+        33,
+        47
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        47,
+        4,
+        34,
+        52
+       ],
+       "context": [
+        33,
+        47,
+        34,
+        4,
+        52
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    }
+   ],
+   "kept": "current",
+   "reason": "no change finds >= 2 more articles; current setting kept",
+   "setting_after": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   }
+  },
+  {
+   "step": "2. Reranker",
+   "entering": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   },
+   "current_summary": {
+    "n_rows": 25,
+    "n_relevant": 45,
+    "found_context": 17,
+    "writer_context_recall": 0.38666666666666666,
+    "found_top5": 17,
+    "recall5": 0.38666666666666666,
+    "n_multi": 13,
+    "all_found_top5_multi": 3,
+    "all_found_context_multi": 3
+   },
+   "candidates": [
+    {
+     "label": "rerank=off",
+     "config": {
+      "rerank_pool": 20,
+      "rerank": false,
+      "bm25_weight": 1.0,
+      "rrf_k": 60,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 14,
+      "writer_context_recall": 0.35333333333333333,
+      "found_top5": 13,
+      "recall5": 0.34,
+      "n_multi": 13,
+      "all_found_top5_multi": 0,
+      "all_found_context_multi": 0
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        57,
+        23,
+        88,
+        39,
+        77
+       ],
+       "context": [
+        57,
+        88,
+        23,
+        39,
+        47
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        2,
+        88,
+        38,
+        30,
+        28
+       ],
+       "context": [
+        2,
+        88,
+        38,
+        30,
+        28
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        4,
+        57,
+        21,
+        15,
+        79
+       ],
+       "context": [
+        4,
+        57,
+        21,
+        15,
+        79
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        96,
+        8,
+        45,
+        33,
+        43
+       ],
+       "context": [
+        96,
+        8,
+        45,
+        33,
+        43
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 4,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        70,
+        88,
+        42,
+        96,
+        47
+       ],
+       "context": [
+        70,
+        88,
+        42,
+        96,
+        47
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        9,
+        83,
+        17,
+        32,
+        96
+       ],
+       "context": [
+        9,
+        83,
+        17,
+        32,
+        96
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        7,
+        13,
+        18,
+        14,
+        4
+       ],
+       "context": [
+        7,
+        13,
+        14,
+        18,
+        4
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 4,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        8,
+        79,
+        89,
+        4,
+        17
+       ],
+       "context": [
+        8,
+        79,
+        89,
+        4,
+        17
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        12,
+        17,
+        19,
+        15
+       ],
+       "context": [
+        18,
+        12,
+        17,
+        19,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        12,
+        82,
+        60,
+        17
+       ],
+       "context": [
+        18,
+        82,
+        12,
+        60,
+        17
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        34,
+        33,
+        4,
+        20,
+        86
+       ],
+       "context": [
+        34,
+        33,
+        4,
+        20,
+        86
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        33,
+        93,
+        70,
+        34,
+        83
+       ],
+       "context": [
+        33,
+        93,
+        83,
+        70,
+        34
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 3,
+       "recall_context": 0.6666666666666666,
+       "recall5": 0.6666666666666666,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        70,
+        58,
+        49
+       ],
+       "context": [
+        33,
+        34,
+        70,
+        58,
+        49
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        35,
+        38,
+        39,
+        33,
+        34
+       ],
+       "context": [
+        35,
+        38,
+        33,
+        39,
+        82
+       ],
+       "found_context": 2,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.6666666666666666,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        89,
+        85,
+        61,
+        86,
+        57
+       ],
+       "context": [
+        89,
+        61,
+        85,
+        57,
+        86
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        80,
+        86,
+        14,
+        38,
+        18
+       ],
+       "context": [
+        80,
+        86,
+        14,
+        15,
+        38
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        34,
+        88,
+        4,
+        33
+       ],
+       "context": [
+        21,
+        34,
+        88,
+        33,
+        4
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        39,
+        35,
+        47,
+        77,
+        44
+       ],
+       "context": [
+        39,
+        35,
+        44,
+        47,
+        77
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        33,
+        4,
+        70
+       ],
+       "context": [
+        34,
+        33,
+        4,
+        70
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        13,
+        32,
+        20,
+        57
+       ],
+       "context": [
+        12,
+        13,
+        32,
+        7,
+        20
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        15,
+        77,
+        57,
+        34
+       ],
+       "context": [
+        12,
+        15,
+        77,
+        57,
+        34
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        57,
+        15,
+        12,
+        85
+       ],
+       "context": [
+        86,
+        15,
+        57,
+        12,
+        85
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        88,
+        57,
+        54,
+        52,
+        77
+       ],
+       "context": [
+        88,
+        57,
+        54,
+        52,
+        77
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        4,
+        34,
+        33,
+        40,
+        88
+       ],
+       "context": [
+        4,
+        34,
+        33,
+        40,
+        88
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        34,
+        75,
+        88,
+        54
+       ],
+       "context": [
+        33,
+        34,
+        88,
+        75,
+        54
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    }
+   ],
+   "kept": "current",
+   "reason": "no change finds >= 2 more articles; current setting kept",
+   "setting_after": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   }
+  },
+  {
+   "step": "3. BM25 weight in RRF",
+   "entering": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   },
+   "current_summary": {
+    "n_rows": 25,
+    "n_relevant": 45,
+    "found_context": 17,
+    "writer_context_recall": 0.38666666666666666,
+    "found_top5": 17,
+    "recall5": 0.38666666666666666,
+    "n_multi": 13,
+    "all_found_top5_multi": 3,
+    "all_found_context_multi": 3
+   },
+   "candidates": [
+    {
+     "label": "bm25_weight=1.5",
+     "config": {
+      "rerank_pool": 20,
+      "rerank": true,
+      "bm25_weight": 1.5,
+      "rrf_k": 60,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 12,
+      "writer_context_recall": 0.27999999999999997,
+      "found_top5": 12,
+      "recall5": 0.27999999999999997,
+      "n_multi": 13,
+      "all_found_top5_multi": 1,
+      "all_found_context_multi": 1
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        57,
+        88,
+        38,
+        9,
+        32
+       ],
+       "context": [
+        57,
+        88,
+        38,
+        9,
+        32
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        9,
+        2,
+        62,
+        88,
+        87
+       ],
+       "context": [
+        9,
+        2,
+        88,
+        87,
+        62
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        38,
+        57,
+        9,
+        29,
+        30
+       ],
+       "context": [
+        38,
+        57,
+        9,
+        29,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        93,
+        57,
+        33,
+        4,
+        18
+       ],
+       "context": [
+        93,
+        18,
+        57,
+        33,
+        4
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 4,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        47,
+        88,
+        57,
+        58,
+        64
+       ],
+       "context": [
+        47,
+        88,
+        57,
+        54,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        60,
+        64,
+        29,
+        57,
+        55
+       ],
+       "context": [
+        60,
+        64,
+        29,
+        57,
+        9
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        19,
+        18,
+        7,
+        14,
+        13
+       ],
+       "context": [
+        19,
+        18,
+        7,
+        14,
+        13
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 4,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        17,
+        15,
+        82,
+        79,
+        80
+       ],
+       "context": [
+        17,
+        15,
+        82,
+        79,
+        80
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "context": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        17,
+        12,
+        6,
+        35
+       ],
+       "context": [
+        18,
+        17,
+        12,
+        6,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        4,
+        33,
+        34,
+        7,
+        17
+       ],
+       "context": [
+        33,
+        4,
+        34,
+        7,
+        17
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        93,
+        33,
+        34,
+        4
+       ],
+       "context": [
+        93,
+        34,
+        33,
+        4
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 3,
+       "recall_context": 0.6666666666666666,
+       "recall5": 0.6666666666666666,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        83,
+        47
+       ],
+       "context": [
+        33,
+        34,
+        83,
+        47
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        38,
+        37,
+        34,
+        33,
+        35
+       ],
+       "context": [
+        38,
+        37,
+        34,
+        33,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "context": [
+        86,
+        57,
+        61,
+        12,
+        64
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        86,
+        37,
+        80,
+        38,
+        43
+       ],
+       "context": [
+        86,
+        37,
+        80,
+        38,
+        43
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        34,
+        33,
+        12,
+        90
+       ],
+       "context": [
+        21,
+        34,
+        33,
+        12,
+        90
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        39,
+        47,
+        70,
+        51,
+        45
+       ],
+       "context": [
+        39,
+        47,
+        70,
+        51,
+        45
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        4,
+        33,
+        70
+       ],
+       "context": [
+        34,
+        33,
+        4,
+        70
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        61,
+        32,
+        57,
+        13
+       ],
+       "context": [
+        12,
+        61,
+        32,
+        57,
+        13
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        57,
+        15,
+        61,
+        58
+       ],
+       "context": [
+        12,
+        57,
+        15,
+        61,
+        58
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        12,
+        30
+       ],
+       "context": [
+        86,
+        61,
+        12,
+        57,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        88,
+        4,
+        30,
+        57,
+        40
+       ],
+       "context": [
+        88,
+        30,
+        57,
+        4,
+        40
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33
+       ],
+       "context": [
+        21,
+        33,
+        4,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        47,
+        34,
+        62,
+        58
+       ],
+       "context": [
+        33,
+        47,
+        34,
+        62,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    },
+    {
+     "label": "bm25_weight=2",
+     "config": {
+      "rerank_pool": 20,
+      "rerank": true,
+      "bm25_weight": 2.0,
+      "rrf_k": 60,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 12,
+      "writer_context_recall": 0.27999999999999997,
+      "found_top5": 12,
+      "recall5": 0.27999999999999997,
+      "n_multi": 13,
+      "all_found_top5_multi": 1,
+      "all_found_context_multi": 1
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        57,
+        88,
+        38,
+        9,
+        32
+       ],
+       "context": [
+        57,
+        88,
+        38,
+        9,
+        32
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        9,
+        2,
+        62,
+        88,
+        87
+       ],
+       "context": [
+        9,
+        2,
+        88,
+        87,
+        62
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        38,
+        57,
+        9,
+        29,
+        30
+       ],
+       "context": [
+        38,
+        57,
+        9,
+        29,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        93,
+        57,
+        33,
+        4,
+        18
+       ],
+       "context": [
+        93,
+        18,
+        57,
+        33,
+        4
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 4,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        47,
+        88,
+        57,
+        58,
+        64
+       ],
+       "context": [
+        47,
+        88,
+        57,
+        54,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        60,
+        64,
+        29,
+        57,
+        55
+       ],
+       "context": [
+        60,
+        64,
+        29,
+        57,
+        9
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        19,
+        18,
+        7,
+        14,
+        13
+       ],
+       "context": [
+        19,
+        18,
+        7,
+        14,
+        13
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 4,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        17,
+        15,
+        82,
+        79,
+        80
+       ],
+       "context": [
+        17,
+        15,
+        82,
+        79,
+        80
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "context": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        17,
+        12,
+        6,
+        35
+       ],
+       "context": [
+        18,
+        17,
+        12,
+        6,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        4,
+        33,
+        34,
+        7,
+        17
+       ],
+       "context": [
+        33,
+        4,
+        34,
+        7,
+        17
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        93,
+        33,
+        34,
+        4
+       ],
+       "context": [
+        93,
+        34,
+        33,
+        4
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 3,
+       "recall_context": 0.6666666666666666,
+       "recall5": 0.6666666666666666,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        83,
+        47
+       ],
+       "context": [
+        33,
+        34,
+        83,
+        47
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        38,
+        37,
+        34,
+        33,
+        35
+       ],
+       "context": [
+        38,
+        37,
+        34,
+        33,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "context": [
+        86,
+        57,
+        61,
+        12,
+        64
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        86,
+        37,
+        80,
+        38,
+        43
+       ],
+       "context": [
+        86,
+        37,
+        80,
+        38,
+        43
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        34,
+        33,
+        12,
+        90
+       ],
+       "context": [
+        21,
+        34,
+        33,
+        12,
+        90
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        39,
+        47,
+        70,
+        51,
+        45
+       ],
+       "context": [
+        39,
+        47,
+        70,
+        51,
+        45
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        4,
+        33,
+        70
+       ],
+       "context": [
+        34,
+        33,
+        4,
+        70
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        61,
+        32,
+        57,
+        13
+       ],
+       "context": [
+        12,
+        61,
+        32,
+        57,
+        13
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        57,
+        15,
+        61,
+        58
+       ],
+       "context": [
+        12,
+        57,
+        15,
+        61,
+        58
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        12,
+        30
+       ],
+       "context": [
+        86,
+        61,
+        12,
+        57,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        88,
+        4,
+        30,
+        57,
+        40
+       ],
+       "context": [
+        88,
+        30,
+        57,
+        4,
+        40
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33
+       ],
+       "context": [
+        21,
+        33,
+        4,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        47,
+        34,
+        62,
+        58
+       ],
+       "context": [
+        33,
+        47,
+        34,
+        62,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    }
+   ],
+   "kept": "current",
+   "reason": "no change finds >= 2 more articles; current setting kept",
+   "setting_after": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   }
+  },
+  {
+   "step": "4. RRF k",
+   "entering": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   },
+   "current_summary": {
+    "n_rows": 25,
+    "n_relevant": 45,
+    "found_context": 17,
+    "writer_context_recall": 0.38666666666666666,
+    "found_top5": 17,
+    "recall5": 0.38666666666666666,
+    "n_multi": 13,
+    "all_found_top5_multi": 3,
+    "all_found_context_multi": 3
+   },
+   "candidates": [
+    {
+     "label": "k=10",
+     "config": {
+      "rerank_pool": 20,
+      "rerank": true,
+      "bm25_weight": 1.0,
+      "rrf_k": 10,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 17,
+      "writer_context_recall": 0.38666666666666666,
+      "found_top5": 17,
+      "recall5": 0.38666666666666666,
+      "n_multi": 13,
+      "all_found_top5_multi": 3,
+      "all_found_context_multi": 3
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        39,
+        57,
+        47,
+        88,
+        38
+       ],
+       "context": [
+        39,
+        88,
+        57,
+        47,
+        38
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        2,
+        88,
+        47,
+        38,
+        83
+       ],
+       "context": [
+        2,
+        88,
+        47,
+        38,
+        83
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        33,
+        5,
+        57,
+        21,
+        15
+       ],
+       "context": [
+        33,
+        5,
+        57,
+        21,
+        15
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        83,
+        57,
+        96,
+        48,
+        46
+       ],
+       "context": [
+        83,
+        57,
+        96,
+        48,
+        46
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 4,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        96,
+        47,
+        53,
+        21,
+        42
+       ],
+       "context": [
+        96,
+        47,
+        53,
+        88,
+        21
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        96,
+        45,
+        29,
+        57,
+        32
+       ],
+       "context": [
+        96,
+        29,
+        45,
+        57,
+        32
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        17,
+        18,
+        7,
+        15,
+        4
+       ],
+       "context": [
+        17,
+        18,
+        7,
+        15,
+        4
+       ],
+       "found_context": 4,
+       "found_top5": 4,
+       "n_relevant": 4,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        41,
+        21,
+        17,
+        82,
+        79
+       ],
+       "context": [
+        41,
+        21,
+        82,
+        17,
+        89
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "context": [
+        18,
+        17,
+        12,
+        19,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        17,
+        12,
+        35,
+        83
+       ],
+       "context": [
+        18,
+        17,
+        82,
+        12,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        4,
+        33,
+        34,
+        7,
+        17
+       ],
+       "context": [
+        33,
+        4,
+        34,
+        7,
+        17
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        83,
+        93,
+        68,
+        75,
+        33
+       ],
+       "context": [
+        83,
+        93,
+        75,
+        68,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        83
+       ],
+       "context": [
+        33,
+        34,
+        83
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        38,
+        39,
+        34,
+        37,
+        33
+       ],
+       "context": [
+        38,
+        39,
+        37,
+        34,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "context": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        86,
+        37,
+        34,
+        38,
+        80
+       ],
+       "context": [
+        86,
+        37,
+        38,
+        80,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        4,
+        21,
+        34,
+        33,
+        70
+       ],
+       "context": [
+        4,
+        34,
+        33,
+        21,
+        70
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        37,
+        39,
+        38,
+        35,
+        33
+       ],
+       "context": [
+        37,
+        39,
+        38,
+        35,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        4,
+        33
+       ],
+       "context": [
+        34,
+        33,
+        4
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        61,
+        32,
+        15,
+        13
+       ],
+       "context": [
+        12,
+        61,
+        15,
+        32,
+        13
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        57,
+        15,
+        29,
+        61
+       ],
+       "context": [
+        12,
+        57,
+        15,
+        61,
+        29
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        12,
+        30
+       ],
+       "context": [
+        86,
+        61,
+        12,
+        57,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        88,
+        30,
+        52,
+        53,
+        57
+       ],
+       "context": [
+        88,
+        30,
+        52,
+        53,
+        57
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33
+       ],
+       "context": [
+        21,
+        34,
+        33,
+        4
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        47,
+        4,
+        34,
+        58
+       ],
+       "context": [
+        33,
+        47,
+        34,
+        4,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    },
+    {
+     "label": "k=30",
+     "config": {
+      "rerank_pool": 20,
+      "rerank": true,
+      "bm25_weight": 1.0,
+      "rrf_k": 30,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 17,
+      "writer_context_recall": 0.38666666666666666,
+      "found_top5": 17,
+      "recall5": 0.38666666666666666,
+      "n_multi": 13,
+      "all_found_top5_multi": 3,
+      "all_found_context_multi": 3
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        39,
+        57,
+        47,
+        88,
+        38
+       ],
+       "context": [
+        39,
+        88,
+        57,
+        47,
+        38
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        2,
+        88,
+        47,
+        38,
+        83
+       ],
+       "context": [
+        2,
+        88,
+        47,
+        38,
+        83
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        33,
+        5,
+        57,
+        21,
+        15
+       ],
+       "context": [
+        33,
+        5,
+        57,
+        21,
+        15
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        83,
+        57,
+        96,
+        48,
+        46
+       ],
+       "context": [
+        83,
+        57,
+        96,
+        48,
+        46
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 4,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        96,
+        47,
+        53,
+        21,
+        42
+       ],
+       "context": [
+        96,
+        47,
+        53,
+        88,
+        21
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        96,
+        45,
+        29,
+        57,
+        32
+       ],
+       "context": [
+        96,
+        29,
+        45,
+        57,
+        32
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        17,
+        18,
+        7,
+        15,
+        4
+       ],
+       "context": [
+        17,
+        18,
+        7,
+        15,
+        4
+       ],
+       "found_context": 4,
+       "found_top5": 4,
+       "n_relevant": 4,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        41,
+        21,
+        17,
+        82,
+        79
+       ],
+       "context": [
+        41,
+        21,
+        82,
+        17,
+        89
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "context": [
+        18,
+        17,
+        12,
+        19,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        17,
+        12,
+        35,
+        83
+       ],
+       "context": [
+        18,
+        17,
+        82,
+        12,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        4,
+        33,
+        34,
+        7,
+        17
+       ],
+       "context": [
+        33,
+        4,
+        34,
+        7,
+        17
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        83,
+        93,
+        68,
+        75,
+        33
+       ],
+       "context": [
+        83,
+        93,
+        75,
+        68,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        83
+       ],
+       "context": [
+        33,
+        34,
+        83
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        38,
+        39,
+        34,
+        37,
+        33
+       ],
+       "context": [
+        38,
+        39,
+        37,
+        34,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "context": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        86,
+        37,
+        34,
+        38,
+        80
+       ],
+       "context": [
+        86,
+        37,
+        38,
+        80,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        4,
+        21,
+        34,
+        33,
+        70
+       ],
+       "context": [
+        4,
+        34,
+        33,
+        21,
+        70
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        37,
+        39,
+        38,
+        35,
+        33
+       ],
+       "context": [
+        37,
+        39,
+        38,
+        35,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        4,
+        33
+       ],
+       "context": [
+        34,
+        33,
+        4
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        61,
+        32,
+        15,
+        13
+       ],
+       "context": [
+        12,
+        61,
+        15,
+        32,
+        13
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        57,
+        15,
+        29,
+        61
+       ],
+       "context": [
+        12,
+        57,
+        15,
+        61,
+        29
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        12,
+        30
+       ],
+       "context": [
+        86,
+        61,
+        12,
+        57,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        88,
+        30,
+        52,
+        53,
+        57
+       ],
+       "context": [
+        88,
+        30,
+        52,
+        53,
+        57
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33
+       ],
+       "context": [
+        21,
+        34,
+        33,
+        4
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        47,
+        4,
+        34,
+        58
+       ],
+       "context": [
+        33,
+        47,
+        34,
+        4,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    },
+    {
+     "label": "k=100",
+     "config": {
+      "rerank_pool": 20,
+      "rerank": true,
+      "bm25_weight": 1.0,
+      "rrf_k": 100,
+      "synonyms": false,
+      "final_n": 10,
+      "max_parents": 5
+     },
+     "summary": {
+      "n_rows": 25,
+      "n_relevant": 45,
+      "found_context": 17,
+      "writer_context_recall": 0.38666666666666666,
+      "found_top5": 17,
+      "recall5": 0.38666666666666666,
+      "n_multi": 13,
+      "all_found_top5_multi": 3,
+      "all_found_context_multi": 3
+     },
+     "per_row": [
+      {
+       "id": "Q015",
+       "relevant": [
+        5,
+        6
+       ],
+       "top5": [
+        39,
+        57,
+        47,
+        88,
+        38
+       ],
+       "context": [
+        39,
+        88,
+        57,
+        47,
+        38
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q016a",
+       "relevant": [
+        4,
+        5,
+        6
+       ],
+       "top5": [
+        2,
+        88,
+        47,
+        38,
+        83
+       ],
+       "context": [
+        2,
+        88,
+        47,
+        38,
+        83
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 3,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q017a",
+       "relevant": [
+        4
+       ],
+       "top5": [
+        33,
+        5,
+        57,
+        21,
+        15
+       ],
+       "context": [
+        33,
+        5,
+        57,
+        21,
+        15
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q018",
+       "relevant": [
+        3,
+        11,
+        12,
+        77
+       ],
+       "top5": [
+        83,
+        57,
+        96,
+        48,
+        46
+       ],
+       "context": [
+        83,
+        57,
+        96,
+        48,
+        46
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 4,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q020",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        96,
+        47,
+        53,
+        21,
+        42
+       ],
+       "context": [
+        96,
+        47,
+        53,
+        88,
+        21
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q024",
+       "relevant": [
+        3
+       ],
+       "top5": [
+        96,
+        45,
+        29,
+        57,
+        32
+       ],
+       "context": [
+        96,
+        29,
+        45,
+        57,
+        32
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q026",
+       "relevant": [
+        7,
+        15,
+        17,
+        18
+       ],
+       "top5": [
+        17,
+        18,
+        7,
+        15,
+        4
+       ],
+       "context": [
+        17,
+        18,
+        7,
+        15,
+        4
+       ],
+       "found_context": 4,
+       "found_top5": 4,
+       "n_relevant": 4,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q027",
+       "relevant": [
+        17,
+        21
+       ],
+       "top5": [
+        41,
+        21,
+        17,
+        82,
+        79
+       ],
+       "context": [
+        41,
+        21,
+        82,
+        17,
+        89
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q029a",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        18,
+        17,
+        19,
+        12,
+        15
+       ],
+       "context": [
+        18,
+        17,
+        12,
+        19,
+        15
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q029b",
+       "relevant": [
+        17
+       ],
+       "top5": [
+        18,
+        17,
+        12,
+        35,
+        83
+       ],
+       "context": [
+        18,
+        17,
+        82,
+        12,
+        35
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q033",
+       "relevant": [
+        5,
+        29
+       ],
+       "top5": [
+        4,
+        33,
+        34,
+        7,
+        17
+       ],
+       "context": [
+        33,
+        4,
+        34,
+        7,
+        17
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034a",
+       "relevant": [
+        3,
+        33,
+        34
+       ],
+       "top5": [
+        83,
+        93,
+        68,
+        75,
+        33
+       ],
+       "context": [
+        83,
+        93,
+        75,
+        68,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q034b",
+       "relevant": [
+        33,
+        83
+       ],
+       "top5": [
+        33,
+        34,
+        83
+       ],
+       "context": [
+        33,
+        34,
+        83
+       ],
+       "found_context": 2,
+       "found_top5": 2,
+       "n_relevant": 2,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": true
+      },
+      {
+       "id": "Q037",
+       "relevant": [
+        38,
+        82,
+        83
+       ],
+       "top5": [
+        38,
+        39,
+        34,
+        37,
+        33
+       ],
+       "context": [
+        38,
+        39,
+        37,
+        34,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 3,
+       "recall_context": 0.3333333333333333,
+       "recall5": 0.3333333333333333,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q048a",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "context": [
+        86,
+        57,
+        61,
+        12,
+        60
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q048b",
+       "relevant": [
+        77
+       ],
+       "top5": [
+        86,
+        37,
+        34,
+        38,
+        80
+       ],
+       "context": [
+        86,
+        37,
+        38,
+        80,
+        34
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q054",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        4,
+        21,
+        34,
+        33,
+        70
+       ],
+       "context": [
+        4,
+        34,
+        33,
+        21,
+        70
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q056",
+       "relevant": [
+        33,
+        56
+       ],
+       "top5": [
+        37,
+        39,
+        38,
+        35,
+        33
+       ],
+       "context": [
+        37,
+        39,
+        38,
+        35,
+        33
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 2,
+       "recall_context": 0.5,
+       "recall5": 0.5,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q061",
+       "relevant": [
+        34
+       ],
+       "top5": [
+        34,
+        4,
+        33
+       ],
+       "context": [
+        34,
+        33,
+        4
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q062",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        12,
+        61,
+        32,
+        15,
+        13
+       ],
+       "context": [
+        12,
+        61,
+        15,
+        32,
+        13
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q069",
+       "relevant": [
+        12
+       ],
+       "top5": [
+        12,
+        57,
+        15,
+        29,
+        61
+       ],
+       "context": [
+        12,
+        57,
+        15,
+        61,
+        29
+       ],
+       "found_context": 1,
+       "found_top5": 1,
+       "n_relevant": 1,
+       "recall_context": 1.0,
+       "recall5": 1.0,
+       "all_found_top5": true,
+       "all_found_context": true,
+       "multi": false
+      },
+      {
+       "id": "Q079",
+       "relevant": [
+        15
+       ],
+       "top5": [
+        86,
+        61,
+        57,
+        12,
+        30
+       ],
+       "context": [
+        86,
+        61,
+        12,
+        57,
+        30
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q080",
+       "relevant": [
+        21
+       ],
+       "top5": [
+        88,
+        30,
+        52,
+        53,
+        57
+       ],
+       "context": [
+        88,
+        30,
+        52,
+        53,
+        57
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      },
+      {
+       "id": "Q081",
+       "relevant": [
+        5,
+        13
+       ],
+       "top5": [
+        21,
+        4,
+        34,
+        33
+       ],
+       "context": [
+        21,
+        34,
+        33,
+        4
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 2,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": true
+      },
+      {
+       "id": "Q082",
+       "relevant": [
+        6
+       ],
+       "top5": [
+        33,
+        47,
+        4,
+        34,
+        58
+       ],
+       "context": [
+        33,
+        47,
+        34,
+        4,
+        58
+       ],
+       "found_context": 0,
+       "found_top5": 0,
+       "n_relevant": 1,
+       "recall_context": 0.0,
+       "recall5": 0.0,
+       "all_found_top5": false,
+       "all_found_context": false,
+       "multi": false
+      }
+     ]
+    }
+   ],
+   "kept": "current",
+   "reason": "no change finds >= 2 more articles; current setting kept",
+   "setting_after": {
+    "rerank_pool": 20,
+    "rerank": true,
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "synonyms": false,
+    "final_n": 10,
+    "max_parents": 5
+   }
+  }
+ ],
+ "final": {
+  "config": {
+   "rerank_pool": 20,
+   "rerank": true,
+   "bm25_weight": 1.0,
+   "rrf_k": 60,
+   "synonyms": false,
+   "final_n": 10,
+   "max_parents": 5
+  },
+  "summary": {
+   "n_rows": 25,
+   "n_relevant": 45,
+   "found_context": 17,
+   "writer_context_recall": 0.38666666666666666,
+   "found_top5": 17,
+   "recall5": 0.38666666666666666,
+   "n_multi": 13,
+   "all_found_top5_multi": 3,
+   "all_found_context_multi": 3
+  }
+ }
+}
