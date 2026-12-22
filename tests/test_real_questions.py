@@ -24,7 +24,7 @@ def test_test_split_counts():
 def test_dev_split_size_and_total():
     assert len(DEV) == 38
     assert len(QS) == 93
-    assert counts(DEV) == {"answer_single": 12, "answer_multi": 13, "decline": 11, "clarify": 2}  # Q054, Q081 -> multi (21 Dec dev labels)
+    assert counts(DEV) == {"answer_single": 13, "answer_multi": 14, "decline": 9, "clarify": 2}  # Q019, Q034c -> answer (22 Dec)
 
 
 def test_hard_declines_in_test():
@@ -39,12 +39,11 @@ def test_clarify_natural_and_derived():
 
 
 def test_pairs():
-    p01, p02 = [q for q in QS if q.pair_id == "P01"], [q for q in QS if q.pair_id == "P02"]
-    assert sorted(q.id for q in p01) == ["Q019", "Q020"] and {q.split for q in p01} == {"dev"}
+    # P01 (Q019/Q020) was removed on 22 Dec: both are answer rows now, so it no longer flips the action.
+    p02 = [q for q in QS if q.pair_id == "P02"]
     assert sorted(q.id for q in p02) == ["Q023", "Q045"] and {q.split for q in p02} == {"test"}
-    for pair in (p01, p02):
-        assert len({action_class(q.expected_action) for q in pair}) == 2
-    assert {q.pair_id for q in QS} == {None, "P01", "P02"}
+    assert len({action_class(q.expected_action) for q in p02}) == 2
+    assert {q.pair_id for q in QS} == {None, "P02"}
 
 
 def test_every_test_row_with_an_answer_has_relevant_articles():

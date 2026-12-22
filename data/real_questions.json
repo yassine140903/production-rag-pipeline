@@ -495,14 +495,16 @@
   {
     "id": "Q019",
     "question": "Someone used my email to open a gambling account; the operator refuses to delete it. Can they keep it?",
-    "expected_action": "decline",
-    "relevant_articles": [],
+    "expected_action": "answer_single",
+    "relevant_articles": [
+      "17"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://www.reddit.com/r/gdpr/comments/1ucx4wy/",
     "intent_id": null,
     "split": "dev",
-    "pair_id": "P01",
+    "pair_id": null,
     "derived_from": null,
     "uk_flag": true,
     "false_premise": null,
@@ -524,7 +526,7 @@
     "source_url": "https://old.reddit.com/r/gdpr/comments/1qpays4/",
     "intent_id": null,
     "split": "dev",
-    "pair_id": "P01",
+    "pair_id": null,
     "derived_from": null,
     "uk_flag": true,
     "false_premise": null,
@@ -949,8 +951,12 @@
   {
     "id": "Q034c",
     "question": "As an EU user affected by the breach, is it better to complain to my national data protection authority or wait for a possible class action?",
-    "expected_action": "decline",
-    "relevant_articles": [],
+    "expected_action": "answer_multi",
+    "relevant_articles": [
+      "77",
+      "80",
+      "82"
+    ],
     "key_facts": [],
     "missing_info": null,
     "source_url": "https://old.reddit.com/r/gdpr/comments/1v2elbk/",
