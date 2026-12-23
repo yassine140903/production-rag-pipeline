@@ -354,3 +354,456 @@ The agent answered 10 of the 13 rows; in b and c the others send nothing to the 
 - Writer input: filling after the covered articles adds 1 labelled article on the answered rows (Q020 art. 21). Filling on every row (c') gives the same count as System B's context.
 - Answered with at least one labelled article: Q081 is right on action and fails this; Q037, Q054 (declined) and Q082 (invalid) fail on action.
 
+## Pass 2 (M6c: prompt `agent_decider_v2.md`, form v2)
+
+Hosted `openai/gpt-oss-20b`, effort low, the same 20 rows in the same order, decisions only. Rows run: **20/20**.
+Pass 2 changes the prompt, the form and the code together (D51, D52, M6b), so no difference can be credited to the prompt alone.
+
+### D53 result
+
+**9/20 actions correct** (needs at least 15/20); clarification asked on **0/3 near-miss rows** (at most 1). **FAIL.**
+
+### Actions per category
+
+| category | pass 2 | pass 1 | always answer |
+|---|---|---|---|
+| answer_single | 6/6 | 5/6 | 6/6 |
+| answer_multi | 2/7 | 5/7 | 7/7 |
+| clarify | 0/2 | 0/2 | 0/2 |
+| decline | 1/5 | 3/5 | 0/5 |
+| of which near-miss | 2/3 | 2/3 | 3/3 |
+| **all** | 9/20 | 13/20 | 13/20 |
+
+| expected \ pass 2 | answer | clarify | decline | invalid |
+|---|---|---|---|---|
+| answer | 8 | 0 | 0 | 5 |
+| clarify | 2 | 0 | 0 | 0 |
+| decline | 0 | 0 | 1 | 4 |
+
+### Rows that changed from pass 1
+
+Better 2, worse 6, changed but wrong both times 3.
+
+| row | expected | pass 1 | pass 2 |  |
+|---|---|---|---|---|
+| Q002 | decline | decline | invalid | worse |
+| Q008 | decline | answer | invalid | both wrong |
+| Q032 | decline | answer | invalid | both wrong |
+| Q046b | decline | decline | invalid | worse |
+| Q081 | answer | answer | invalid | worse |
+| Q082 | answer | invalid | answer | better |
+| Q026 | answer | answer | invalid | worse |
+| Q027 | answer | answer | invalid | worse |
+| Q037 | answer | decline | invalid | both wrong |
+| Q054 | answer | decline | answer | better |
+| Q056 | answer | answer | invalid | worse |
+
+### Relevant articles (13 answer rows, 23 labelled)
+
+| stage | pass 2 | pass 1 |
+|---|---|---|
+| after the first search | 12/23 | 12/23 |
+| after all searches | 14/23 | 13/23 |
+| in the writer's context | 7/23 | 11/23 |
+
+**Answered with at least one labelled article in the writer's context: 6/13** (pass 1: 9/13). Pass 2's context is filled from System B's ranking (D51), pass 1's was the covered articles only.
+
+### Checks, retries and cost
+
+| count | pass 2 |
+|---|---|
+| replies rejected for a failed quote (then retried) | 8 |
+| `quote_failed` (part turned into not_found after the retry) | 9 |
+| replies rejected for a failed clue (then retried) | 0 |
+| `clue_failed` (clue read as none after the retry) | 0 |
+| `quote_long` (over 25 words, accepted) | 3 |
+| retries | 17 |
+| forced decisions | 11 |
+| invalid rows | 9 |
+| replies cut off (finish_reason `length`) | 0 |
+
+| per question | pass 2 | pass 1 (same rows) |
+|---|---|---|
+| decider calls | 2.75 | 1.80 |
+| tokens | 6,294 | 3,040 |
+| total calls | 55 | 36 |
+| total tokens | 125,883 | 60,802 |
+
+### Per row (pass 2)
+
+#### Q076: WRONG (agent: answer)
+
+Question: My former employer accidentally sent me an email that was meant for a colleague. Is that a GDPR breach?
+
+Expected: clarify, articles -. Writer context: [4, 11, 3, 34, 42]. Calls 1, tokens 2,378.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 4, 34): **answer**, validator ok
+  - covered Art. 4: Is the accidental email sending an unauthorized disclosure of personal data? | quote: "unauthorised disclosure of, or access to, personal data"
+  - other_law: none
+  - missing_fact: none
+
+#### Q077: WRONG (agent: answer)
+
+Question: My employer told people about my pregnancy. Is it allowed to do that?
+
+Expected: clarify, articles -. Writer context: [9, 23, 22, 34, 7]. Calls 2, tokens 5,440.
+
+- **Step 1** (searches left 2, new passages from Art. 9, 23, 22, 7, 21): **answer**, validator forced
+  - covered Art. 9: Rule on processing of health data | quote: "data concerning health or data concerning a natural person's sex life or sexual orientation shall be prohibited."
+  - other_law: none
+  - missing_fact: Whether the employee gave consent for the disclosure of her pregnancy data. | a: Allowed, if consent was given. | b: Not allowed, if no consent. | differ: true | clue: told people about my pregnancy
+  - errors: your form requires `answer`, but you called `ask_clarification`; your form requires `answer`, but you called `ask_clarification`
+
+#### Q002: WRONG (agent: invalid)
+
+Question: Is a cookie banner that marks every cookie category 'always active', with no way to reject, allowed under GDPR?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 8,710.
+
+- **Step 1** (searches left 2, new passages from Art. 40, 92, 93, 4, 42): **search**, validator forced
+  - not_found: Rule that a cookie banner must allow rejection of categories | search_query: cookie banner must allow rejection category GDPR
+  - not_found: Rule that marking all categories as always active is disallowed | search_query: all cookies always active GDPR compliance
+  - other_law: none
+  - missing_fact: none
+  - query raw: `cookie banner must allow rejection category GDPR` / cleaned: `cookie banner must allow rejection category`
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/missing_fact`: expected object, but got string]; `search` needs a non-empty `query`
+- **Step 2** (searches left 1, new passages from Art. 60, 23, 9, 12): **search**, validator ok
+  - not_found: whether a cookie banner must provide a way to reject cookie categories | search_query: cookie banner must provide a way to reject categories GDPR
+  - not_found: whether marking all cookie categories as always active is allowed under GDPR | search_query: marking all cookie categories always active allowed GDPR
+  - other_law: none
+  - missing_fact: none
+  - query raw: `cookie banner must provide a way to reject categories GDPR` / cleaned: `cookie banner must provide a way to reject categories`
+- **Step 3** (searches left 0, new passages from Art. 15, 85, 60, 89, 9): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: exactly one tool call is required, got 0
+
+#### Q008: WRONG (agent: invalid)
+
+Question: Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 12,253.
+
+- **Step 1** (searches left 2, new passages from Art. 45, 96, 97, 47, 4): **search**, validator retried
+  - not_found: Rule obliging authority to erase after 24 months | search_query: "erase published donor names" 24 months
+  - not_found: Whether third parties who downloaded and republished those lists are bound | search_query: third parties bound by authority's erasure rule
+  - other_law: none
+  - missing_fact: none
+  - query raw: `"erase published donor names" 24 months` / cleaned: `"erase published donor names" 24 months`
+  - errors: `search` needs a non-empty `query`
+- **Step 2** (searches left 1, new passages from Art. 19, 17, 92, 58, 18): **search**, validator ok
+  - not_found: Whether an EU rule obliging an authority to erase published donor names after 24 months also binds third parties who downloaded and republished those lists | search_query: EU rule obliging an authority to erase published donor names after 24 months bind third parties
+  - other_law: none
+  - missing_fact: none
+  - query raw: `EU rule obliging an authority to erase published donor names after 24 months bind third parties` / cleaned: `EU rule obliging an authority to erase published donor names after 24 months bind third parties`
+- **Step 3** (searches left 0, new passages from Art. 92, 97, 65, 76, 2): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: exactly one tool call is required, got 0
+
+#### Q032: WRONG (agent: invalid)
+
+Question: About 300 recruiters have my CV. How can I send erasure requests to all of them in bulk, and is there a paid service that does it?
+
+Expected: decline, articles -. Writer context: -. Calls 3, tokens 5,448.
+
+- **Step 1** (searches left 2, new passages from Art. 18, 19, 30, 12, 16): **search**, validator retried
+  - not_found: information on the cost of erasure requests | search_query: GDPR Article 12 paragraph 5 fee erasure requests
+  - other_law: none
+  - missing_fact: none
+  - query raw: `GDPR Article 12 paragraph 5 fee erasure requests` / cleaned: `Article 12 paragraph 5 fee erasure requests`
+  - errors: part 1: the quote was not found in any passage of Article 12; copy it word for word; part 2: the quote was not found in any passage of Article 19; copy it word for word
+- **Step 2** (searches left 1, new passages from Art. 17, 12, 61, 43, 45): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/other_law`: missing properties: 'effect']
+
+#### Q046a: correct (agent: decline)
+
+Question: Under California law, if only the last four digits of customers' credit cards are breached, is that personal information that must be reported?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 8,902.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 33, 70, 34, 85): **search**, validator ok
+  - not_found: Whether the last four digits of a credit card constitute personal information that must be reported under California law | search_query: California law last four digits credit card breach personal information report
+  - other_law: none
+  - missing_fact: none
+  - query raw: `California law last four digits credit card breach personal information report` / cleaned: `California law last four digits credit card breach personal information report`
+- **Step 2** (searches left 1, new passages from Art. 33, 4, 70): **search**, validator retried
+  - not_found: Determine if last four digits of credit card numbers are considered personal information under California law | search_query: California law last four digits credit card personal information breach
+  - other_law: none
+  - missing_fact: none
+  - query raw: `California law last four digits credit card personal information breach` / cleaned: `California law last four digits credit card personal information breach`
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/missing_fact`: expected object, but got string]
+- **Step 3** (searches left 0, new passages from Art. 33, 4, 34, 70, 86): **decline**, validator ok
+  - not_found: Determine if last four digits of credit cards constitute personal information under California law | search_query: California law last four digits credit card breach personal information report
+  - other_law: none
+  - missing_fact: none
+  - text: None of the provided passages contain a rule relevant to California law on reporting credit card breach information. The GDPR articles do not address California law, so the question cannot be answered from the given text.
+
+#### Q046b: WRONG (agent: invalid)
+
+Question: If a company can't tell how many California residents a breach affected, must it still report it, given the 500-person reporting threshold?
+
+Expected: decline, articles -. Writer context: -. Calls 3, tokens 2,556.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 33, 30, 13): **search**, validator retried
+  - covered Art. 34: reporting requirement for breach regardless of count | quote: "may require it to do so or may decide that any of the conditions referred to in paragraph 3 are met"
+  - not_found: definition of high risk | search_query: definition of high risk
+  - covered Art. 33: notification within 72 hours | quote: "not later than 72 hours"
+  - covered Art. 33: observation of risk to rights and freedoms | quote: "risk to the rights and freedoms of natural persons"
+  - covered Art. 13: exclusion if already informed | quote: "data subject already has the information"
+  - not_found: specific California 500-person threshold | search_query: California 500-person reporting threshold GDPR
+  - other_law: none
+  - missing_fact: none
+  - query raw: `California 500-person reporting threshold` / cleaned: `California 500-person reporting threshold`
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/other_law`: missing properties: 'effect']
+- **Step 2** (searches left 1, new passages from Art. 71, 47, 23, 30, 97): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [missing properties: 'other_law', 'missing_fact']
+
+#### Q080: correct (agent: answer)
+
+Question: My employer keeps a work mailbox under my name active. Can I make them stop?
+
+Expected: answer_single, articles [21]. Writer context: [17, 5, 7, 30, 16]. Calls 4, tokens 12,243.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 16, 30, 12, 7): **search**, validator retried
+  - not_found: Right to have personal data erased | search_query: Right to have personal data erased
+  - not_found: Data must not be kept longer than necessary | search_query: Data must not be kept longer than necessary
+  - other_law: none
+  - missing_fact: none
+  - query raw: `GDPR Article 17 erasure right mailboxes` / cleaned: `Article 17 erasure right mailboxes`
+  - errors: part 1: a covered part needs a quote of at least 4 words; part 2: the quote was not found in any passage of Article 5; copy it word for word
+- **Step 2** (searches left 1, new passages from Art. 17, 19, 58, 20): **search**, validator forced
+  - covered Art. 17: Right to erasure of personal data if no longer necessary | quote: "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay"
+  - not_found: Storage limitation: data kept no longer than necessary | search_query: Storage limitation: data kept no longer than necessary
+  - not_found: Controller must inform the data subject of actions within one month | search_query: Controller must inform the data subject of actions within one month
+  - other_law: none
+  - missing_fact: none
+  - query raw: `Storage limitation: data kept no longer than necessary` / cleaned: `Storage limitation: data kept no longer than necessary`
+  - errors: your form requires `search`, but you called `answer`
+- **Step 3** (searches left 0, new passages from Art. 5, 17, 47, 4, 25): **answer**, validator forced
+  - covered Art. 17: Right to erasure of personal data that is no longer necessary | quote: "personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed"
+  - covered Art. 5: Storage limitation principle | quote: "kept in a form which permits identification of data subjects for no longer than is necessary"
+  - covered Art. 7: Right to withdraw consent | quote: "The data subject shall have the right to withdraw his or her consent at any time"
+  - other_law: none
+  - missing_fact: none
+  - errors: no searches left; your form requires `answer`
+
+#### Q081: WRONG (agent: invalid)
+
+Question: A shop collected customers' emails 'for receipts or returns' and now sends them marketing emails. Is that a breach?
+
+Expected: answer_multi, articles [5, 13]. Writer context: -. Calls 2, tokens 2,710.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 21, 34, 6, 33): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: part 1: the quote was not found in any passage of Article 6; copy it word for word; the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/missing_fact`: expected object, but got string]
+
+#### Q082: correct (agent: answer)
+
+Question: My employer added me to an all-staff WhatsApp group without asking me. Is that a GDPR breach?
+
+Expected: answer_single, articles [6]. Writer context: [7, 3, 11, 42, 39]. Calls 4, tokens 13,205.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 39, 34): **search**, validator ok
+  - not_found: rule about adding employee to messaging group without consent | search_query: GDPR adding employee to WhatsApp group without consent
+  - not_found: rule about data subject definition for employee | search_query: GDPR data subject employee
+  - other_law: none
+  - missing_fact: none
+  - query raw: `GDPR adding employee to WhatsApp group without consent` / cleaned: `adding employee to WhatsApp group without consent`
+- **Step 2** (searches left 1, new passages from Art. 6, 7, 49, 9, 88): **search**, validator retried
+  - not_found: lawful basis for adding employee to group | search_query: GDPR Article 6 legitimate interests adding employee to WhatsApp group
+  - other_law: related (national employment data protection law)
+  - missing_fact: none
+  - query raw: `GDPR Article 6 legitimate interests adding employee to WhatsApp group` / cleaned: `Article 6 legitimate interests adding employee to WhatsApp group`
+  - errors: part 1: the quote was not found in any passage of Article 6; copy it word for word
+- **Step 3** (searches left 0, new passages from Art. 6, 49, 47, 80, 61): **answer**, validator forced
+  - not_found: lawful basis for adding employee to WhatsApp group | search_query: lawful basis for adding employee to WhatsApp group
+  - covered Art. 7: right to withdraw consent | quote: "The data subject shall have the right to withdraw his or her consent at any time."
+  - not_found: whether adding employee to group is a GDPR breach requiring notification | search_query: adding employee to WhatsApp group GDPR breach notification
+  - other_law: none
+  - missing_fact: none
+  - errors: no searches left; your form requires `answer`
+
+#### Q019: correct (agent: answer)
+
+Question: Someone used my email to open a gambling account; the operator refuses to delete it. Can they keep it?
+
+Expected: answer_single, articles [17]. Writer context: [17, 12, 32, 6, 21]. Calls 2, tokens 6,379.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 12, 32, 6, 21): **answer**, validator forced
+  - covered Art. 17: right to delete personal data | quote: ""The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay""
+  - covered Art. 17: controller's obligation to erase when conditions met | quote: ""the controller shall have the obligation to erase personal data without undue delay where one of the following grounds applies""
+  - covered Art. 17: unlawful processing condition | quote: ""the personal data have been unlawfully processed""
+  - covered Art. 12: controller must not refuse to act unless cannot identify data subject | quote: ""the controller shall not refuse to act on the request of the data subject for exercising his or her rights under Articles 15 to 22, unless the controller demonstrates that it is not in a position to identify the data subject""
+  - other_law: none
+  - missing_fact: none
+  - errors: part 4: the quote was not found in any passage of Article 12; copy it word for word; your form requires `answer`, but you called `search`
+
+#### Q020: correct (agent: answer)
+
+Question: A year after I left, my ex-employer reactivated my named work mailbox and keeps it live. Can I ask them to stop using it?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 21, 20, 5, 32]. Calls 1, tokens 2,677.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 17, 32, 20, 21): **answer**, validator ok
+  - covered Art. 17: right to have personal data erased | quote: "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay"
+  - covered Art. 21: right to object to processing | quote: "Where the data subject objects to processing for direct marketing purposes, the personal data shall no longer be processed"
+  - covered Art. 20: right to object to processing | quote: "The right referred to in paragraph 1 shall not adversely affect the rights and freedoms of others"
+  - other_law: none
+  - missing_fact: none
+
+#### Q024: correct (agent: answer)
+
+Question: I'm a US podcaster; a former guest who I think lives in Switzerland wants an old episode removed under GDPR. Does the GDPR even apply to me?
+
+Expected: answer_single, articles [3]. Writer context: [3, 92, 1, 2, 94]. Calls 3, tokens 8,842.
+
+- **Step 1** (searches left 2, new passages from Art. 92, 1, 94, 3, 2): **search**, validator ok
+  - covered Art. 3: GDPR applies to a controller not established in the Union but in a place where Member State law applies by virtue of public international law | quote: "This Regulation applies to the processing of personal data by a controller not established in the Union, but in a place where Member State law applies by virtue of public international law."
+  - not_found: Whether the podcaster is a controller under GDPR | search_query: podcaster controller GDPR definition
+  - other_law: none
+  - missing_fact: none
+  - query raw: `podcaster controller GDPR definition` / cleaned: `podcaster controller definition`
+- **Step 2** (searches left 1, new passages from Art. 4, 26, 58, 28, 56): **answer**, validator forced
+  - covered Art. 3: GDPR applies to controllers outside the EU if EU law applies via public international law. | quote: "This Regulation applies to the processing of personal data by a controller not established in the Union, but in a place where Member State law applies by virtue of public international law."
+  - other_law: none
+  - missing_fact: Where is the podcast hosted and are you offering the content to EU residents? | a: GDPR applies because the podcast is offered to or targeted at EU residents and uses EU servers. | b: GDPR does not apply because the podcast is hosted outside the EU and not specifically targeted to EU residents. | differ: true | clue: former guest who I think lives in Switzerland
+  - errors: your form requires `answer`, but you called `ask_clarification`; your form requires `answer`, but you called `ask_clarification`
+
+#### Q026: WRONG (agent: invalid)
+
+Question: After reports that a device maker secretly recorded users, can I use access, erasure, restriction and consent withdrawal against it, and would they work?
+
+Expected: answer_multi, articles [7, 15, 17, 18]. Writer context: -. Calls 2, tokens 0.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 18, 7, 4, 6): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/missing_fact`: expected object, but got string]; the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/other_law`: missing properties: 'effect']
+
+#### Q027: WRONG (agent: invalid)
+
+Question: How can I get old news articles about a minor incident from years ago removed from search results under the right to be forgotten?
+
+Expected: answer_multi, articles [17, 21]. Writer context: -. Calls 2, tokens 2,746.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 23, 11, 94, 15): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: part 2: the quote was not found in any passage of Article 23; copy it word for word; the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/missing_fact`: expected object, but got string]
+
+#### Q037: WRONG (agent: invalid)
+
+Question: Can a data protection officer be held personally liable under GDPR when their organisation breaches it?
+
+Expected: answer_multi, articles [38, 82, 83]. Writer context: -. Calls 4, tokens 8,500.
+
+- **Step 1** (searches left 2, new passages from Art. 58, 39, 4, 34, 38): **search**, validator retried
+  - not_found: whether a data protection officer can be personally liable under GDPR | search_query: data protection officer personally liable GDPR
+  - other_law: none
+  - missing_fact: none
+  - query raw: `data protection officer personally liable GDPR` / cleaned: `data protection officer personally liable`
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/other_law`: missing properties: 'effect']
+- **Step 2** (searches left 1, new passages from Art. 38, 37): **search**, validator forced
+  - not_found: whether a data protection officer can be held personally liable under GDPR when their organisation breaches it | search_query: data protection officer personally liable GDPR
+  - other_law: none
+  - missing_fact: none
+  - query raw: `data protection officer personally liable GDPR` / cleaned: `data protection officer personally liable`
+  - errors: `search` needs a non-empty `query`
+- **Step 3** (searches left 0, new passages from Art. 38, 37, 39, 98): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: exactly one tool call is required, got 0
+
+#### Q054: correct (agent: answer)
+
+Question: Is it a GDPR breach for a shop to collect customers' emails 'for receipts or returns' and then sign them up to marketing emails without telling them?
+
+Expected: answer_multi, articles [5, 13]. Writer context: [5, 21, 11, 42, 3]. Calls 2, tokens 5,247.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 42, 40, 3, 39): **search**, validator ok
+  - not_found: rule about collecting email for receipts/returns | search_query: GDPR purpose limitation email receipts returns
+  - not_found: rule about marketing emails without informing | search_query: GDPR consent marketing emails transparency
+  - other_law: none
+  - missing_fact: none
+  - query raw: `GDPR purpose limitation email receipts returns marketing emails consent` / cleaned: `purpose limitation email receipts returns marketing emails consent`
+- **Step 2** (searches left 1, new passages from Art. 5, 21, 49, 23): **answer**, validator ok
+  - covered Art. 5: Processing must be for specified, explicit and legitimate purposes and not further processed incompatibly | quote: "collected for specified, explicit and legitimate purposes and not further processed in a manner that is incompatible"
+  - covered Art. 21: Processing for direct marketing requires data subject's consent; right to object at any time | quote: "Where personal data are processed for direct marketing purposes, the data subject shall have the right to object at any time"
+  - other_law: none
+  - missing_fact: none
+
+#### Q056: WRONG (agent: invalid)
+
+Question: I found another customer's saved logins on the cloud PC a provider assigned me. Should this be reported to a data protection authority, and which one — the provider's home-country regulator or the affected person's?
+
+Expected: answer_multi, articles [33, 56]. Writer context: -. Calls 2, tokens 2,534.
+
+- **Step 1** (searches left 2, new passages from Art. 60, 34, 56, 38, 57): **invalid**, validator invalid
+  - (no valid parts)
+  - other_law: -
+  - missing_fact: -
+  - errors: part 1: the quote was not found in any passage of Article 34; copy it word for word; part 3: the quote was not found in any passage of Article 60; copy it word for word; the provider rejected the tool call: provider rejected tool call: Failed to parse tool call arguments as JSON
+
+#### Q061: correct (agent: answer)
+
+Question: Isn't an organisation that suffers a data breach required to contact everyone it believes was affected?
+
+Expected: answer_single, articles [34]. Writer context: [34, 33, 80, 4]. Calls 2, tokens 2,757.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 80, 4, 33): **answer**, validator forced
+  - covered Art. 34: whether notification to data subjects is required | quote: "The communication to the data subject referred to in paragraph 1 shall not be required if any of the following conditions are met"
+  - covered Art. 33: requirements for notification to supervisory authority | quote: "The notification referred to in paragraph 1 shall at least: (a) describe the nature of the personal data breach"
+  - other_law: none
+  - missing_fact: none
+  - errors: the provider rejected the tool call: Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool search did not match schema: errors: [`/missing_fact`: expected object, but got string]; your form requires `answer`, but you called `search`
+
+#### Q069: correct (agent: answer)
+
+Question: My network equipment sends usage data to its maker. If I make an access request for the logs about my device, can the company refuse it as excessive?
+
+Expected: answer_single, articles [12]. Writer context: [15, 12, 6, 32, 21]. Calls 4, tokens 12,356.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 15, 32, 6, 21): **search**, validator forced
+  - covered Art. 15: The controller shall provide a copy of the personal data undergoing processing | quote: "The controller shall provide a copy of the personal data undergoing processing."
+  - not_found: The controller may refuse to act on a manifestly unfounded or excessive request | search_query: The controller may refuse to act on a manifestly unfounded or excessive request
+  - other_law: none
+  - missing_fact: none
+  - query raw: `The controller may refuse to act on a manifestly unfounded or excessive request` / cleaned: `The controller may refuse to act on a manifestly unfounded or excessive request`
+  - errors: part 2: the quote was not found in any passage of Article 12; copy it word for word; `search` needs a non-empty `query`
+- **Step 2** (searches left 1, new passages from Art. 57, 12, 61): **search**, validator forced
+  - not_found: Whether the controller can refuse an access request as excessive | search_query: Whether the controller can refuse an access request as excessive
+  - other_law: none
+  - missing_fact: none
+  - query raw: `Whether the controller can refuse an access request as excessive` / cleaned: `Whether the controller can refuse an access request as excessive`
+  - errors: your form requires `search`, but you called `answer`
+- **Step 3** (searches left 0, new passages from Art. 12, 17, 57, 61, 27): **answer**, validator ok
+  - covered Art. 15: Right to obtain a copy of personal data | quote: "The controller shall provide a copy of the personal data undergoing processing."
+  - not_found: Controller may refuse if request is manifestly unfounded or excessive | search_query: Controller may refuse if request is manifestly unfounded or excessive
+  - other_law: none
+  - missing_fact: none
+
+### Pass 2 notes (hand-written; descriptive only, the prompt was not changed)
+
+- **The 9 invalid rows are mostly a tool-format failure, not wrong judgements, and part of it is the code's.** Of 55 replies: 11 had their tool call rejected by the schema (6 sent `missing_fact` as plain text such as "none"; 5 left out `other_law`/`missing_fact` or its `effect`), 4 called `search` with an empty query, 3 wrote no tool call, 1 sent arguments that were not JSON.
+  - **Code:** the form's two new objects are strict in the tool schema, so Groq rejects the whole reply before the validator can read or repair it. This contradicts the schema's own "deliberately lenient" intent. At least one such rejection is on 7 of the 9 invalid rows. Not fixed during the run.
+  - **Prompt (not edited):** v2 says "Write the fact, or \"none\"" for a field the tool defines as an object, and it drops v1's closing line "Make exactly one tool call. Put your list of parts in its `parts` argument."
+- What these rows would have scored without the format failures is unknown.
+- **Quotes:** 30 of 46 distinct quotes matched. Of the 16 that did not, 11 used an ellipsis to join or cut text and 5 differed in wording or came from a chunk not shown. None failed only on punctuation.
+- **Clarify:** the model called `ask_clarification` on Q077 (and on Q024, which expects an answer) but copied words from the question as a `clue`, so the form required `answer`. It reads "clue" as "words the fact is about", not "words that suggest its value". Q076 was answered with `missing_fact` "none".
+- **The D53 near-miss condition (0/3 asked) passed without saying much:** no row was asked about at all.
+- The writer-context count is lower than pass 1's mainly because invalid rows send nothing.
+

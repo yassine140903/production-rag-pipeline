@@ -1,16 +1,19 @@
-"""The agent loop (D1, D45, D47, D49): code searches first, then at most 3 decisions, so at most 2 more searches.
+"""The agent loop (D1, D45, D49, D51, D54): code searches first, then at most 3 decisions, so at most 2 more searches.
 
 The loop takes its dependencies as arguments so it runs unchanged with mocks, a local decider or the hosted one:
   search       object with `ranked(query)` (whole reranked pool), `paragraphs(query, article)` (that article's paragraph
-               chunks, best first) and `context(parents) -> str`
+               chunks, best first), `system_b(query)` (System B's ranked parents) and `context(parents) -> str`
   decide_llm   (messages, tools) -> LLMResult
   write_llm    (messages) -> LLMResult
+One retry per question. A reply still broken after it falls back to the last valid form of the question, read with
+no searches left (`fallback_form`); with no earlier valid form the result is `invalid`.
 A daily limit or transport error raises out of `run_agent`; a rerun replays finished calls from the LLM cache.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -19,17 +22,28 @@ import openai
 
 from core.llm import LLMResult, Usage
 from pipelines.agent.tools import ANSWER, ASK, DECLINE, SEARCH, tool_schemas
-from pipelines.agent.validator import Check, validate
+from pipelines.agent.validator import Check, action_text, implied_action, validate
 from pipelines.evaluation.v1_runner import turn2_question, v1_action, writer_messages
 from pipelines.retrieval_v2.passages import map_to_paragraphs
 from pipelines.router.router import format_passages
 
-PROMPTS = {1: Path("prompts/agent_decider_v1.md"), 2: Path("prompts/agent_decider_v1_turn2.md")}
+PROMPTS = {1: Path("prompts/agent_decider_v3.md"), 2: Path("prompts/agent_decider_v3_turn2.md")}
 MAX_DECISIONS = 3
 CHUNKS_PER_SEARCH = 5
 MAX_PARENTS = 5
 NO_NEW = "No new passages found."
-PARTIAL_SENTENCE = "Not covered by the GDPR articles I found: {parts}."
+RETRY_MESSAGE = ("Your last reply could not be used: {error}. Reply with exactly one tool call that fixes this. "
+                 "Do not write any text.")  # frozen 23 Dec 2026; the same for every row and both turns
+
+
+_NAME_RE = re.compile(r"\b(?:General\s+Data\s+Protection\s+Regulation|GDPR)\b(?:['\u2019]s\b)?", re.I)
+
+
+def clean_query(query: str) -> str:
+    """D51: a follow-up query without the regulation's name, spaces tidied. Kept as is if nothing would be left."""
+    out = " ".join(_NAME_RE.sub(" ", query).split())
+    out = " ".join(out.replace("( )", " ").replace("()", " ").split())
+    return out if re.search(r"\w", out) else query
 
 
 def load_system_prompt(turn: int) -> str:
@@ -42,12 +56,16 @@ def prompt_sha256(turn: int) -> str:
 
 
 def build_messages(turn: int, question: str, missing_info: str | None, shown: list, searches_left: int,
-                   no_new: bool = False, searches: list[tuple[str, bool]] | None = None) -> list[dict]:
+                   no_new: bool = False, searches: list[tuple[str, bool]] | None = None,
+                   asked: str | None = None) -> list[dict]:
     """`searches` = every earlier query of this question, the code's first one included, with whether it found new
-    passages (D50)."""
+    passages (D50). `asked` = on turn 2, the question the agent asked (the endpoint has it; eval rows do not)."""
     user = f"Question:\n{question}\n\n"
     if turn == 2:
-        user += f"You asked the user for more information. Their reply:\n{missing_info}\n\n"
+        if asked:
+            user += f"You asked the user: {asked}\nTheir reply:\n{missing_info}\n\n"
+        else:
+            user += f"You asked the user for more information. Their reply:\n{missing_info}\n\n"
     passages = format_passages([{"citation": r.citation, "text": r.text} for r in shown]) or "(none)"
     user += f"Passages:\n{passages}\n\n"
     if no_new:
@@ -74,7 +92,8 @@ def _call_record(res: LLMResult) -> dict:
     u = res.usage
     return {"prompt_tokens": u.prompt_tokens, "completion_tokens": u.completion_tokens,
             "reasoning_tokens": u.reasoning_tokens, "total_tokens": u.total_tokens,
-            "latency_s": round(res.latency_s, 3), "cache_hit": res.cache_hit, "model": res.model}
+            "latency_s": round(res.latency_s, 3), "cache_hit": res.cache_hit, "model": res.model,
+            "finish_reason": res.finish_reason}
 
 
 def _call(decide_llm: Callable, messages: list[dict], tools: list[dict]) -> LLMResult:
@@ -88,24 +107,16 @@ def _call(decide_llm: Callable, messages: list[dict], tools: list[dict]) -> LLMR
                          provider="?", model="?", model_error=str(e)[:300])
 
 
-def _retry_messages(messages: list[dict], res: LLMResult, errors: list[str]) -> list[dict]:
-    shown = res.text or "; ".join(f"{t.name}({t.arguments_raw})" for t in res.tool_calls) or "(no reply)"
-    return messages + [{"role": "assistant", "content": shown},
-                       {"role": "user", "content": f"Your reply was not valid: {'; '.join(errors)}. "
-                                                   "Make exactly one tool call."}]
+def _retry_messages(messages: list[dict], reason: str) -> list[dict]:
+    """The same input plus one message. The refused reply is not shown back: the local model copied it as text."""
+    return messages + [{"role": "user", "content": RETRY_MESSAGE.format(error=reason)}]
 
 
-def _forced_text(action: str, parts: list[dict]) -> str | None:
-    """D49: a forced search uses the first not_found part's query; a forced question or decline uses the part's need."""
-    def first(*labels):
-        return next(p for p in parts if p["label"] in labels)
-    if action == SEARCH:
-        return first("not_found")["search_query"]
-    if action == ASK:
-        return first("user_must_say")["need"]
-    if action == DECLINE:
-        return next((p["need"] for label in ("other_law", "not_found") for p in parts if p["label"] == label), None)
-    return None
+def _reply(res: LLMResult, check: Check) -> dict:
+    """The raw form of one reply, rejected ones included."""
+    args = [t.arguments if t.arguments is not None else t.arguments_raw for t in res.tool_calls]
+    return {"tool": check.tool, "args": args[0] if len(args) == 1 else (args or res.text), "errors": check.errors,
+            "repairs": check.repairs, "format_error": check.format_error}
 
 
 @dataclass
@@ -114,6 +125,10 @@ class AgentResult:
     outcome: str                              # answer | clarify | decline | invalid (D8: a writer abstention = decline)
     text: str | None = None                   # question / decline reason / answer
     parts: list[dict] = field(default_factory=list)
+    missing_fact: str | None = None
+    parts_not_found: list[str] = field(default_factory=list)  # D56: reported beside the answer, not inside it
+    fallback_form: bool = False
+    searches: int = 0                         # searches run, the code's first one included
     writer_articles: list[int] = field(default_factory=list)
     first_search_articles: list[int] = field(default_factory=list)
     shown_articles: list[int] = field(default_factory=list)
@@ -128,55 +143,68 @@ class AgentResult:
 
 
 def run_agent(question: str, search: Any, decide_llm: Callable, write_llm: Callable, turn: int = 1,
-              missing_info: str | None = None) -> AgentResult:
+              missing_info: str | None = None, asked: str | None = None) -> AgentResult:
     if turn == 2 and not missing_info:
         raise ValueError("turn 2 needs missing_info")
-    full_question = turn2_question(question, missing_info) if turn == 2 else question
+    full_question = question
+    if turn == 2:
+        full_question = turn2_question(question, f"{asked} {missing_info}" if asked else missing_info)
     shown = _new_chunks(search, full_question, [])
     out = AgentResult(action="invalid", outcome="invalid", first_search_articles=_articles(shown))
     chunks_new, no_new = shown, False
     searches: list[tuple[str, bool]] = [(full_question, bool(shown))]  # the code's first search is listed too
+    last_valid: Check | None = None
     for n in range(1, MAX_DECISIONS + 1):
         left = MAX_DECISIONS - n
-        messages = build_messages(turn, question, missing_info, shown, left, no_new, searches)
+        messages = build_messages(turn, question, missing_info, shown, left, no_new, searches, asked)
         tools = tool_schemas(turn)
         res = _call(decide_llm, messages, tools)
         calls = [_call_record(res)]
-        check: Check = validate(res, turn, left, set(_articles(shown)))
-        errors, repairs = [], list(check.repairs)
+        check = validate(res, turn, left, shown, lenient=out.retries > 0)
+        replies = [_reply(res, check)]
         status = "ok"
-        if not check.ok:
-            errors += check.errors
-            if out.retries == 0 and not check.force_now:  # one retry per question
-                out.retries = 1
-                res = _call(decide_llm, _retry_messages(messages, res, check.errors), tools)
-                calls.append(_call_record(res))
-                check = validate(res, turn, left, set(_articles(shown)))
-                repairs += check.repairs
-                status = "retried"
-                if not check.ok:
-                    errors += check.errors
+        if check.form_ok:
+            last_valid = check
+        if not check.ok and out.retries == 0 and not check.force_now:  # one retry per question
+            out.retries = 1
+            res = _call(decide_llm, _retry_messages(messages, check.reason), tools)
+            calls.append(_call_record(res))
+            check = validate(res, turn, left, shown, lenient=True)
+            replies.append(_reply(res, check))
+            status = "retried"
+            if check.form_ok:
+                last_valid = check
+        errors = [e for x in replies for e in x["errors"]]
+        repairs = [r for x in replies for r in x["repairs"]]
         out.api_calls += len(calls)
-        if not check.form_ok:
-            status, action, text = "invalid", "invalid", None
-        elif check.ok:
+        form = check
+        if check.form_ok and check.ok:
             action, text = check.implied, check.text
-        else:
+        elif check.form_ok:
             status, action = "forced", check.implied
-            text = _forced_text(action, check.parts)
+            text = action_text(action, check.parts, check.missing_fact)
             out.forced += 1
-        record = {"n": n, "searches_left": left, "form": check.parts, "tool": check.tool, "action": action,
-                  "query": text if action == SEARCH else None, "text": text,
+        elif last_valid is not None:
+            status, form, out.fallback_form = "fallback_form", last_valid, True
+            action = implied_action(form.parts, 0, form.missing_fact)
+            text = action_text(action, form.parts, form.missing_fact)
+        else:
+            status, action, text = "invalid", "invalid", None
+        query = clean_query(text) if action == SEARCH else None
+        record = {"n": n, "searches_left": left, "form": form.parts, "missing_fact": form.missing_fact,
+                  "replies": replies, "tool": check.tool, "action": action, "query": query,
+                  "raw_query": text if action == SEARCH else None, "text": text,
                   "new_articles": _articles(chunks_new), "new_chunk_ids": [r.chunk_id for r in chunks_new],
                   "shown_articles": _articles(shown),
                   "validator": {"status": status, "errors": errors, "repairs": repairs}, "calls": calls}
         out.decisions.append(record)
-        out.parts = check.parts
-        out.shown_articles = _articles(shown)
+        out.parts, out.missing_fact = form.parts, form.missing_fact
+        out.parts_not_found = [p["need"] for p in form.parts if p["label"] == "not_found"]
+        out.shown_articles, out.searches = _articles(shown), len(searches)
         if action == SEARCH:
-            chunks_new = _new_chunks(search, text, shown)
+            chunks_new = _new_chunks(search, query, shown)
             no_new = not chunks_new
-            searches.append((text, not no_new))
+            searches.append((query, not no_new))
             shown = shown + chunks_new
             continue
         out.action, out.text = action, text
@@ -188,22 +216,24 @@ def run_agent(question: str, search: Any, decide_llm: Callable, write_llm: Calla
 
 
 def _write(out: AgentResult, full_question: str, search: Any, shown: list, write_llm: Callable) -> None:
-    """Full parent articles cited in the covered parts (max 5), the unchanged v1 writer prompt."""
-    cited = list(dict.fromkeys(p["article"] for p in out.parts if p["label"] == "covered"))[:MAX_PARENTS]
-    parents = []
-    for article in cited:
+    """D51: full parent articles, the covered ones first, then System B's article ranking for the same input, max 5.
+    The v1 writer prompt is unchanged, and the answer is the writer's text as is (D56)."""
+    parents, cited = [], []
+    for article in dict.fromkeys(p["article"] for p in out.parts if p["label"] == "covered"):
         best = next(r for r in shown if r.article_number == article)
         parents.append((best.parent_id, 0.0, best))
+        cited.append(article)
+    for parent in search.system_b(full_question):
+        if parent[2].article_number not in cited:
+            parents.append(parent)
+            cited.append(parent[2].article_number)
+    parents, cited = parents[:MAX_PARENTS], cited[:MAX_PARENTS]
     context = search.context(parents)
     messages = writer_messages(full_question, context)
     res = write_llm(messages)
     if res.text is None or not res.text.strip():
         raise RuntimeError(f"empty writer output ({res.model_error or res.finish_reason})")
-    answer = res.text
-    missing = [p["need"].rstrip(". ") for p in out.parts if p["label"] == "not_found"]
-    if missing:
-        answer += "\n\n" + PARTIAL_SENTENCE.format(parts="; ".join(missing))
     out.writer_articles = cited
     out.writer = {**_call_record(res), "context": context,
                   "prompt_hash": hashlib.sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()[:16]}
-    out.text, out.outcome = answer, v1_action(res.text)
+    out.text, out.outcome = res.text, v1_action(res.text)

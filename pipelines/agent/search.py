@@ -27,6 +27,10 @@ class V2Search:
                   for h in sorted(hits, key=lambda h: h["_id"])]  # fixed order, so ties are reproducible
         return self.v2._rerank(query, chunks, len(chunks))
 
+    def system_b(self, query: str) -> list:
+        """System B's ranked parents for this input (D51 writer context)."""
+        return self.v2.retrieve(query).parents
+
     def context(self, parents: list) -> str:
         from pipelines.retrieval_v2.context import assemble
         return assemble(self.v2.es_client, self.v2.index, parents)

@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from contextlib import asynccontextmanager
+from api.agent import agent_router
 from api.feedback import maybe_trigger_judge
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
@@ -15,6 +16,7 @@ from core.qdrant_store import QdrantStore
 from core.es_store import ESStore
 from pipelines.query.pipeline import QueryPipeline
 from pipelines.ingestion.pipeline import run_ingestion
+from pipelines.agent.serve import AgentService
 from api.eval_runner import run_eval_and_update_metrics
 from api.metrics import (
     REQUEST_COUNT,
@@ -75,6 +77,10 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="GDPR RAG API", lifespan=lifespan)
 metrics_app = make_asgi_app()
 app.mount("/metrics", metrics_app)
+
+# POST /agent/query (v2). Its fallback is v1's answer (D38); /query below is unchanged.
+agent_service = AgentService(fallback=lambda question: pipeline.run(question)["answer"])
+app.include_router(agent_router(agent_service))
 
 
 # ── Health check ─────────────────────────────────────────────
