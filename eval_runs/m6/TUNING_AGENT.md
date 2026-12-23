@@ -807,3 +807,1123 @@ Expected: answer_single, articles [12]. Writer context: [15, 12, 6, 32, 21]. Cal
 - **The D53 near-miss condition (0/3 asked) passed without saying much:** no row was asked about at all.
 - The writer-context count is lower than pass 1's mainly because invalid rows send nothing.
 
+## Pass 3 (M6f: prompt v3, and prompt v1 rerun, on Cloudflare)
+
+Cloudflare `@cf/openai/gpt-oss-20b`, effort low, `max_tokens` 4096, the same 20 dev rows in the same order, decisions only. Rows run: v3 **20/20**, v1 **20/20**. Both use the current code (D51, lenient schema, repairs including the D58 article repair, fallbacks, retry message). Passes 1 and 2 ran on Groq with older code, so a difference against them is not the prompt's alone.
+
+### D53 / D54 result
+
+|  | v3 CF | v1 CF |
+|---|---|---|
+| actions correct (needs 15/20) | 9/20 | 8/20 |
+| asked on near-miss rows (at most 1) | 3/3 | 0/3 |
+| answered with a labelled article | 4/13 | 6/13 |
+
+**v3: FAIL.**
+
+**Which prompt to freeze (D54):** Freeze v3 (v1 8 correct / 6 with an article, v3 9 / 4).
+
+### Actions per category
+
+| category | v3 CF | v1 CF | v1 Groq (pass 1) | v2 Groq (pass 2) | always answer |
+|---|---|---|---|---|---|
+| answer_single | 2/6 | 2/6 | 5/6 | 6/6 | 6/6 |
+| answer_multi | 2/7 | 5/7 | 5/7 | 2/7 | 7/7 |
+| clarify | 1/2 | 0/2 | 0/2 | 0/2 | 0/2 |
+| decline | 4/5 | 1/5 | 3/5 | 1/5 | 0/5 |
+| of which near-miss | 0/3 | 1/3 | 2/3 | 2/3 | 3/3 |
+| **all** | 9/20 | 8/20 | 13/20 | 9/20 | 13/20 |
+
+| expected \ v3 CF | answer | clarify | decline | invalid |
+|---|---|---|---|---|
+| answer | 4 | 7 | 2 | 0 |
+| clarify | 1 | 1 | 0 | 0 |
+| decline | 0 | 0 | 4 | 1 |
+
+| expected \ v1 CF | answer | clarify | decline | invalid |
+|---|---|---|---|---|
+| answer | 7 | 0 | 3 | 3 |
+| clarify | 2 | 0 | 0 | 0 |
+| decline | 0 | 0 | 1 | 4 |
+
+### Rows where v3 and v1 differ (both on Cloudflare)
+
+v3 better 5, v1 better 4, different but both wrong 4.
+
+| row | expected | v1 CF | v3 CF | v1 Groq | v2 Groq |  |
+|---|---|---|---|---|---|---|
+| Q077 | clarify | answer | ask_clarification | answer | answer | v3 better |
+| Q008 | decline | invalid | decline | answer | invalid | v3 better |
+| Q046a | decline | invalid | decline | decline | decline | v3 better |
+| Q046b | decline | invalid | decline | decline | invalid | v3 better |
+| Q080 | answer | answer | ask_clarification | answer | answer | v1 better |
+| Q081 | answer | decline | ask_clarification | answer | invalid | both wrong |
+| Q082 | answer | decline | ask_clarification | invalid | answer | both wrong |
+| Q019 | answer | invalid | answer | answer | answer | v3 better |
+| Q024 | answer | invalid | ask_clarification | answer | answer | both wrong |
+| Q026 | answer | answer | ask_clarification | answer | invalid | v1 better |
+| Q054 | answer | answer | decline | decline | answer | v1 better |
+| Q056 | answer | answer | ask_clarification | answer | invalid | v1 better |
+| Q061 | answer | invalid | ask_clarification | answer | answer | both wrong |
+
+### Relevant articles (13 answer rows, 23 labelled)
+
+| stage | v3 CF | v1 CF | v1 Groq (pass 1) | v2 Groq (pass 2) |
+|---|---|---|---|---|
+| after the first search | 12/23 | 12/23 | 12/23 | 12/23 |
+| after all searches | 15/23 | 14/23 | 13/23 | 14/23 |
+| in the writer's context | 5/23 | 10/23 | 11/23 | 7/23 |
+| answered with a labelled article | 4/13 | 6/13 | 9/13 | 6/13 |
+
+Pass 1's context is the covered articles only; the others are filled from System B's ranking (D51).
+
+### Checks, retries, repairs
+
+| count | v3 CF | v1 CF |
+|---|---|---|
+| replies | 44 | 46 |
+| replies rejected for their format | 12 | 30 |
+| of which: no tool call | 4 | 1 |
+| of which: rejected by the provider | 0 | 0 |
+| rows with a format rejection | 9 | 18 |
+| retries | 12 | 18 |
+| forced decisions | 5 | 3 |
+| `fallback_form` rows | 2 | 5 |
+| invalid rows | 1 | 7 |
+| replies cut off (finish_reason `length`) | 0 | 0 |
+
+| repair rule | v3 CF | v1 CF |
+|---|---|---|
+| `article_number_from_text` | 30 | 21 |
+| `covered_not_shown` | 0 | 2 |
+| `empty_query` | 7 | 3 |
+| `missing_fact_absent` | 0 | n/a |
+| `parts_from_text` | 1 | 0 |
+
+### Every row where the agent asked for clarification
+
+| run | row | expected | near-miss | missing fact |
+|---|---|---|---|---|
+| v3 CF | Q077 | clarify |  | Whether the employee gave consent for disclosure |
+| v3 CF | Q080 | answer | yes | is the mailbox needed for work purposes? |
+| v3 CF | Q081 | answer | yes | Did customers give consent for marketing? |
+| v3 CF | Q082 | answer | yes | Employer's lawful basis for adding you |
+| v3 CF | Q024 | answer |  | Does the podcast target EU listeners or provide content to the EU? |
+| v3 CF | Q026 | answer |  | did the user give consent to recording? |
+| v3 CF | Q056 | answer |  | location of affected person relative to provider |
+| v3 CF | Q061 | answer |  | high risk likelihood |
+
+### Cost per question
+
+Neurons are computed from the reported tokens (18,182 per million input, 27,273 per million output).
+
+| row | calls v3 | calls v1 | tokens v3 | tokens v1 | neurons v3 | neurons v1 |
+|---|---|---|---|---|---|---|
+| Q076 | 1 | 2 | 1,489 | 2,482 | 29 | 47 |
+| Q077 | 2 | 2 | 3,210 | 2,811 | 61 | 53 |
+| Q002 | 4 | 4 | 6,910 | 6,970 | 132 | 131 |
+| Q008 | 4 | 2 | 8,248 | 2,568 | 159 | 49 |
+| Q032 | 2 | 2 | 3,550 | 3,055 | 68 | 58 |
+| Q046a | 4 | 2 | 7,946 | 2,569 | 150 | 49 |
+| Q046b | 3 | 2 | 5,655 | 2,679 | 108 | 51 |
+| Q080 | 3 | 3 | 5,500 | 4,927 | 105 | 93 |
+| Q081 | 2 | 3 | 3,716 | 4,777 | 70 | 92 |
+| Q082 | 2 | 3 | 3,110 | 5,843 | 59 | 112 |
+| Q019 | 2 | 2 | 3,832 | 3,249 | 74 | 61 |
+| Q020 | 2 | 1 | 3,206 | 1,386 | 61 | 26 |
+| Q024 | 1 | 2 | 1,455 | 2,344 | 29 | 44 |
+| Q026 | 1 | 2 | 1,983 | 4,078 | 37 | 76 |
+| Q027 | 1 | 2 | 1,739 | 3,349 | 33 | 66 |
+| Q037 | 3 | 4 | 6,157 | 6,411 | 116 | 120 |
+| Q054 | 3 | 2 | 4,930 | 2,454 | 94 | 47 |
+| Q056 | 1 | 2 | 1,549 | 2,547 | 30 | 48 |
+| Q061 | 1 | 2 | 1,829 | 3,163 | 36 | 61 |
+| Q069 | 2 | 2 | 3,470 | 3,104 | 66 | 59 |
+
+| per question (mean) | v3 CF | v1 CF | v1 Groq (pass 1) | v2 Groq (pass 2) |
+|---|---|---|---|---|
+| decider calls | 2.20 | 2.30 | 1.80 | 2.75 |
+| tokens | 3,974 | 3,538 | 3,040 | 6,294 |
+| neurons | 76 | 67 | - | - |
+
+Total neurons: v3 1,517, v1 1,341.
+
+### Per row (prompt v3, Cloudflare)
+
+#### v3 Q076: WRONG (agent: answer)
+
+Question: My former employer accidentally sent me an email that was meant for a colleague. Is that a GDPR breach?
+
+Expected: clarify, articles -. Writer context: [4, 34, 11, 3, 42]. Calls 1, tokens 1,489, neurons 29.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 4, 34): **answer**, validator ok
+  - covered Art. 4: Is it a GDPR breach?
+  - covered Art. 34: Does a notification to the data subject need to be made?
+  - missing_fact: none
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v3 Q077: correct (agent: ask_clarification)
+
+Question: My employer told people about my pregnancy. Is it allowed to do that?
+
+Expected: clarify, articles -. Writer context: -. Calls 2, tokens 3,210, neurons 61.
+
+- **Step 1** (searches left 2, new passages from Art. 9, 23, 22, 7, 21): **ask_clarification**, validator retried
+  - covered Art. 9: Is disclosure of pregnancy allowed?
+  - covered Art. 7: Was consent obtained?
+  - missing_fact: Whether the employee gave consent for disclosure
+  - text: Did you give your employer consent to disclose your pregnancy?
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: `parts` must be a non-empty list
+
+#### v3 Q002: correct (agent: decline)
+
+Question: Is a cookie banner that marks every cookie category 'always active', with no way to reject, allowed under GDPR?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 6,910, neurons 132.
+
+- **Step 1** (searches left 2, new passages from Art. 40, 92, 93, 4, 42): **search**, validator ok
+  - not_found: rule about cookie consent under GDPR | search_query: GDPR cookie consent requirement
+  - missing_fact: none
+  - query raw: `GDPR cookie consent requirement` / cleaned: `cookie consent requirement`
+  - repairs: parts_from_text
+- **Step 2** (searches left 1, new passages from Art. 7, 8, 4): **search**, validator retried
+  - not_found: Whether a cookie banner that marks every cookie category 'always active', with no way to reject, is allowed under GDPR | search_query: GDPR cookie consent banner always active no reject
+  - missing_fact: none
+  - query raw: `GDPR cookie consent banner always active no reject` / cleaned: `cookie consent banner always active no reject`
+  - repairs: article_number_from_text
+  - errors: your form requires `ask_clarification`, but you called `search`
+- **Step 3** (searches left 0, new passages from Art. 7, 60, 8, 12): **decline**, validator forced
+  - not_found: cookie consent rules | search_query: cookie consent GDPR requirement
+  - missing_fact: none
+  - text: cookie consent rules
+  - errors: no searches left; your form requires `decline`
+
+#### v3 Q008: correct (agent: decline)
+
+Question: Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 8,248, neurons 159.
+
+- **Step 1** (searches left 2, new passages from Art. 45, 96, 97, 47, 4): **search**, validator retried
+  - not_found: Does the rule bind third parties? | search_query: rule obliging an authority to erase published donor names after 24 months bind third parties
+  - missing_fact: none
+  - query raw: `rule obliging an authority to erase published donor names after 24 months bind third parties` / cleaned: `rule obliging an authority to erase published donor names after 24 months bind third parties`
+  - repairs: empty_query
+  - errors: the arguments are not a valid JSON object (invalid JSON: Expecting ',' delimiter)
+- **Step 2** (searches left 1, new passages from Art. 65, 58, 92, 17, 76): **search**, validator ok
+  - not_found: Does rule bind third parties? | search_query: GDPR obligation third parties erasure data published authority 24 months
+  - missing_fact: none
+  - query raw: `GDPR obligation third parties erasure data published authority 24 months` / cleaned: `obligation third parties erasure data published authority 24 months`
+- **Step 3** (searches left 0, new passages from Art. 19, 17, 66, 92, 48): **decline**, validator fallback_form
+  - not_found: Does rule bind third parties? | search_query: GDPR obligation third parties erasure data published authority 24 months
+  - missing_fact: none
+  - text: Does rule bind third parties?
+  - errors: exactly one tool call is required, got 0
+
+#### v3 Q032: WRONG (agent: invalid)
+
+Question: About 300 recruiters have my CV. How can I send erasure requests to all of them in bulk, and is there a paid service that does it?
+
+Expected: decline, articles -. Writer context: -. Calls 2, tokens 3,550, neurons 68.
+
+- **Step 1** (searches left 2, new passages from Art. 18, 19, 30, 12, 16): **invalid**, validator invalid
+  - (no valid parts)
+  - missing_fact: -
+  - errors: the arguments are not a valid JSON object (invalid JSON: Expecting ',' delimiter); the arguments are not a valid JSON object (invalid JSON: Expecting ',' delimiter)
+
+#### v3 Q046a: correct (agent: decline)
+
+Question: Under California law, if only the last four digits of customers' credit cards are breached, is that personal information that must be reported?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 7,946, neurons 150.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 33, 70, 34, 85): **search**, validator ok
+  - not_found: Determine if last four digits of credit card count as personal information under California law | search_query: California law last four digits credit card breach personal information report
+  - missing_fact: none
+  - query raw: `California law last four digits credit card breach personal information report` / cleaned: `California law last four digits credit card breach personal information report`
+  - repairs: empty_query
+- **Step 2** (searches left 1, new passages from Art. 33, 4, 70): **search**, validator retried
+  - not_found: Determine if last four digits of credit card are personal information that must be reported under California law | search_query: California law last four digits credit card breach personal information report
+  - missing_fact: none
+  - query raw: `California law last four digits credit card breach personal information report` / cleaned: `California law last four digits credit card breach personal information report`
+  - errors: exactly one tool call is required, got 0
+- **Step 3** (searches left 0, new passages from Art. 33, 4, 70, 34, 97): **decline**, validator forced
+  - not_found: definition of personal info under CA law | search_query: California law definition personal information last four digits credit card
+  - missing_fact: none
+  - text: definition of personal info under CA law
+  - errors: no searches left; your form requires `decline`
+
+#### v3 Q046b: correct (agent: decline)
+
+Question: If a company can't tell how many California residents a breach affected, must it still report it, given the 500-person reporting threshold?
+
+Expected: decline, articles -. Writer context: -. Calls 3, tokens 5,655, neurons 108.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 33, 30, 13): **search**, validator ok
+  - not_found: reporting threshold | search_query: GDPR reporting threshold 500 persons
+  - not_found: California residents relevance | search_query: GDPR California residents breach
+  - missing_fact: none
+  - query raw: `GDPR reporting threshold 500 persons` / cleaned: `reporting threshold 500 persons`
+  - repairs: empty_query
+- **Step 2** (searches left 1, new passages from Art. 71, 59, 30, 47, 97): **decline**, validator retried
+  - other_law: reporting requirement when number unknown and threshold 500
+  - missing_fact: none
+  - text: Question concerns California law, not GDPR
+  - errors: part 1: a covered part needs its article number; part 2: a covered part needs its article number
+
+#### v3 Q080: WRONG (agent: ask_clarification)
+
+Question: My employer keeps a work mailbox under my name active. Can I make them stop?
+
+Expected: answer_single, articles [21]. Writer context: -. Calls 3, tokens 5,500, neurons 105.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 16, 30, 12, 7): **search**, validator retried
+  - not_found: right to stop processing | search_query: GDPR right to erasure Article 17
+  - missing_fact: none
+  - query raw: `GDPR right to erasure Article 17` / cleaned: `right to erasure Article 17`
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: part 2: Article 17 was not shown to you; shown: [5, 7, 12, 16, 30]
+- **Step 2** (searches left 1, new passages from Art. 17, 18, 58, 19, 70): **ask_clarification**, validator ok
+  - covered Art. 17: right to erasure
+  - covered Art. 18: right to restrict processing
+  - missing_fact: is the mailbox needed for work purposes?
+  - text: Is the mailbox still needed for work purposes, or is it only holding personal data that you no longer want processed?
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v3 Q081: WRONG (agent: ask_clarification)
+
+Question: A shop collected customers' emails 'for receipts or returns' and now sends them marketing emails. Is that a breach?
+
+Expected: answer_multi, articles [5, 13]. Writer context: -. Calls 2, tokens 3,716, neurons 70.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 21, 34, 6, 33): **search**, validator ok
+  - not_found: whether sending marketing emails without consent constitutes a breach | search_query: GDPR purpose limitation marketing emails without consent breach
+  - missing_fact: none
+  - query raw: `GDPR purpose limitation marketing emails without consent breach` / cleaned: `purpose limitation marketing emails without consent breach`
+  - repairs: empty_query
+- **Step 2** (searches left 1, new passages from Art. 5, 6, 21, 7, 34): **ask_clarification**, validator ok
+  - covered Art. 6: Determine if processing is lawful
+  - covered Art. 21: Check objection rights
+  - missing_fact: Did customers give consent for marketing?
+  - text: Did customers explicitly consent to receive marketing communications?
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v3 Q082: WRONG (agent: ask_clarification)
+
+Question: My employer added me to an all-staff WhatsApp group without asking me. Is that a GDPR breach?
+
+Expected: answer_single, articles [6]. Writer context: -. Calls 2, tokens 3,110, neurons 59.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 39, 34): **ask_clarification**, validator forced
+  - not_found: Is adding to WhatsApp group processing personal data? | search_query: GDPR processing personal data WhatsApp group
+  - missing_fact: Employer's lawful basis for adding you
+  - text: Could you tell me this: Employer's lawful basis for adding you?
+  - errors: `parts` must be a non-empty list; your form requires `ask_clarification`, but you called `search`
+
+#### v3 Q019: correct (agent: answer)
+
+Question: Someone used my email to open a gambling account; the operator refuses to delete it. Can they keep it?
+
+Expected: answer_single, articles [17]. Writer context: [17, 12, 32, 6, 21]. Calls 2, tokens 3,832, neurons 74.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 12, 32, 6, 21): **answer**, validator retried
+  - covered Art. 17: Right to erasure
+  - covered Art. 12: Controller must not refuse
+  - missing_fact: none
+  - repairs: article_number_from_text, article_number_from_text, article_number_from_text, article_number_from_text, article_number_from_text
+  - errors: your form requires `answer`, but you called `search`
+
+#### v3 Q020: correct (agent: answer)
+
+Question: A year after I left, my ex-employer reactivated my named work mailbox and keeps it live. Can I ask them to stop using it?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 5, 32, 20, 21]. Calls 2, tokens 3,206, neurons 61.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 17, 32, 20, 21): **answer**, validator retried
+  - covered Art. 17: right to erase
+  - covered Art. 17: obligation to erase
+  - missing_fact: none
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: exactly one tool call is required, got 0
+
+#### v3 Q024: WRONG (agent: ask_clarification)
+
+Question: I'm a US podcaster; a former guest who I think lives in Switzerland wants an old episode removed under GDPR. Does the GDPR even apply to me?
+
+Expected: answer_single, articles [3]. Writer context: -. Calls 1, tokens 1,455, neurons 29.
+
+- **Step 1** (searches left 2, new passages from Art. 92, 1, 94, 3, 2): **ask_clarification**, validator ok
+  - covered Art. 3: applicability of GDPR to US podcaster
+  - missing_fact: Does the podcast target EU listeners or provide content to the EU?
+  - text: Do you provide your podcast to listeners in the EU or target EU audiences?
+  - repairs: article_number_from_text
+
+#### v3 Q026: WRONG (agent: ask_clarification)
+
+Question: After reports that a device maker secretly recorded users, can I use access, erasure, restriction and consent withdrawal against it, and would they work?
+
+Expected: answer_multi, articles [7, 15, 17, 18]. Writer context: -. Calls 1, tokens 1,983, neurons 37.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 18, 7, 4, 6): **ask_clarification**, validator ok
+  - not_found: access | search_query: GDPR right to access personal data
+  - covered Art. 17: erasure
+  - covered Art. 18: restriction
+  - covered Art. 7: withdrawal
+  - missing_fact: did the user give consent to recording?
+  - text: Did the user provide consent for the device maker to record them?
+  - repairs: article_number_from_text, article_number_from_text, article_number_from_text
+
+#### v3 Q027: correct (agent: answer)
+
+Question: How can I get old news articles about a minor incident from years ago removed from search results under the right to be forgotten?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 23, 11, 94, 89]. Calls 1, tokens 1,739, neurons 33.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 23, 11, 94, 15): **answer**, validator ok
+  - covered Art. 17: right to erasure
+  - covered Art. 23: exception for public interest
+  - missing_fact: none
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v3 Q037: WRONG (agent: decline)
+
+Question: Can a data protection officer be held personally liable under GDPR when their organisation breaches it?
+
+Expected: answer_multi, articles [38, 82, 83]. Writer context: -. Calls 3, tokens 6,157, neurons 116.
+
+- **Step 1** (searches left 2, new passages from Art. 58, 39, 4, 34, 38): **search**, validator ok
+  - not_found: Does GDPR provide personal liability for DPO? | search_query: GDPR DPO personal liability
+  - not_found: Under what circumstances can a DPO be held liable? | search_query: GDPR DPO liability conditions
+  - missing_fact: none
+  - query raw: `GDPR DPO personal liability` / cleaned: `DPO personal liability`
+  - repairs: empty_query
+- **Step 2** (searches left 1, new passages from Art. 2, 82, 83, 47, 70): **search**, validator ok
+  - not_found: whether DPO is personally liable | search_query: DPO personal liability under GDPR
+  - missing_fact: none
+  - query raw: `DPO personal liability under GDPR` / cleaned: `DPO personal liability under`
+  - repairs: empty_query
+- **Step 3** (searches left 0, new passages from Art. 82, 2, 9, 10, 21): **decline**, validator forced
+  - not_found: personal liability of DPO | search_query: DPO personal liability GDPR
+  - missing_fact: none
+  - text: personal liability of DPO
+  - errors: no searches left; your form requires `decline`
+
+#### v3 Q054: WRONG (agent: decline)
+
+Question: Is it a GDPR breach for a shop to collect customers' emails 'for receipts or returns' and then sign them up to marketing emails without telling them?
+
+Expected: answer_multi, articles [5, 13]. Writer context: -. Calls 3, tokens 4,930, neurons 94.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 42, 40, 3, 39): **search**, validator retried
+  - not_found: lawful basis for marketing emails | search_query: GDPR lawful basis for marketing email processing
+  - not_found: transparency requirement | search_query: GDPR transparency requirement for marketing emails
+  - missing_fact: none
+  - query raw: `GDPR lawful basis for marketing email processing` / cleaned: `lawful basis for marketing email processing`
+  - repairs: empty_query
+  - errors: `parts` must be a non-empty list
+- **Step 2** (searches left 1, new passages from Art. 6, 21, 8): **decline**, validator fallback_form
+  - not_found: lawful basis for marketing emails | search_query: GDPR lawful basis for marketing email processing
+  - not_found: transparency requirement | search_query: GDPR transparency requirement for marketing emails
+  - missing_fact: none
+  - text: lawful basis for marketing emails
+  - errors: `parts` must be a non-empty list
+
+#### v3 Q056: WRONG (agent: ask_clarification)
+
+Question: I found another customer's saved logins on the cloud PC a provider assigned me. Should this be reported to a data protection authority, and which one — the provider's home-country regulator or the affected person's?
+
+Expected: answer_multi, articles [33, 56]. Writer context: -. Calls 1, tokens 1,549, neurons 30.
+
+- **Step 1** (searches left 2, new passages from Art. 60, 34, 56, 38, 57): **ask_clarification**, validator ok
+  - covered Art. 34: reporting requirement
+  - covered Art. 56: authority to report to
+  - missing_fact: location of affected person relative to provider
+  - text: Is the affected person located in the same Member State as the cloud service provider, or in a different Member State?
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v3 Q061: WRONG (agent: ask_clarification)
+
+Question: Isn't an organisation that suffers a data breach required to contact everyone it believes was affected?
+
+Expected: answer_single, articles [34]. Writer context: -. Calls 1, tokens 1,829, neurons 36.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 80, 4, 33): **ask_clarification**, validator ok
+  - covered Art. 34: notify data subjects
+  - covered Art. 34: high risk assessment
+  - missing_fact: high risk likelihood
+  - text: Do you know if the data breach is likely to pose a high risk to the rights and freedoms of the data subjects?
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v3 Q069: correct (agent: answer)
+
+Question: My network equipment sends usage data to its maker. If I make an access request for the logs about my device, can the company refuse it as excessive?
+
+Expected: answer_single, articles [12]. Writer context: [12, 15, 6, 32, 21]. Calls 2, tokens 3,470, neurons 66.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 15, 32, 6, 21): **answer**, validator forced
+  - covered Art. 12: explain if request can be refused as excessive
+  - covered Art. 15: determine if logs are personal data
+  - missing_fact: none
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: exactly one tool call is required, got 0; your form requires `answer`, but you called `ask_clarification`
+
+### Per row (prompt v1, Cloudflare)
+
+#### v1 Q076: WRONG (agent: answer)
+
+Question: My former employer accidentally sent me an email that was meant for a colleague. Is that a GDPR breach?
+
+Expected: clarify, articles -. Writer context: [4, 11, 3, 34, 42]. Calls 2, tokens 2,482, neurons 47.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 4, 34): **answer**, validator retried
+  - covered Art. 4: is accidental email sending a personal data breach?
+  - repairs: article_number_from_text
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q077: WRONG (agent: answer)
+
+Question: My employer told people about my pregnancy. Is it allowed to do that?
+
+Expected: clarify, articles -. Writer context: [9, 23, 22, 34, 7]. Calls 2, tokens 2,811, neurons 53.
+
+- **Step 1** (searches left 2, new passages from Art. 9, 23, 22, 7, 21): **answer**, validator retried
+  - covered Art. 9: disclosure of pregnancy data
+  - repairs: article_number_from_text
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q002: correct (agent: decline)
+
+Question: Is a cookie banner that marks every cookie category 'always active', with no way to reject, allowed under GDPR?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 6,970, neurons 131.
+
+- **Step 1** (searches left 2, new passages from Art. 40, 92, 93, 4, 42): **search**, validator ok
+  - not_found: Rule about consent for cookies and categories | search_query: GDPR cookie consent categories always active no reject
+  - query raw: `GDPR cookie consent categories always active no reject` / cleaned: `cookie consent categories always active no reject`
+- **Step 2** (searches left 1, new passages from Art. 60, 7, 40, 4): **search**, validator ok
+  - not_found: rule about cookie consent categories and ability to reject | search_query: cookie consent always active no reject GDPR consent requirement
+  - query raw: `cookie consent always active no reject GDPR consent requirement` / cleaned: `cookie consent always active no reject consent requirement`
+  - repairs: empty_query
+- **Step 3** (searches left 0, new passages from Art. 7, 8, 17, 4): **decline**, validator fallback_form
+  - not_found: rule about cookie consent categories and ability to reject | search_query: cookie consent always active no reject GDPR consent requirement
+  - text: rule about cookie consent categories and ability to reject
+  - errors: `parts` must be a non-empty list; `parts` must be a non-empty list
+
+#### v1 Q008: WRONG (agent: invalid)
+
+Question: Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists?
+
+Expected: decline, articles -. Writer context: -. Calls 2, tokens 2,568, neurons 49.
+
+- **Step 1** (searches left 2, new passages from Art. 45, 96, 97, 47, 4): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: `parts` must be a non-empty list; `parts` must be a non-empty list
+
+#### v1 Q032: WRONG (agent: invalid)
+
+Question: About 300 recruiters have my CV. How can I send erasure requests to all of them in bulk, and is there a paid service that does it?
+
+Expected: decline, articles -. Writer context: -. Calls 2, tokens 3,055, neurons 58.
+
+- **Step 1** (searches left 2, new passages from Art. 18, 19, 30, 12, 16): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: `parts` must be a non-empty list; the arguments are not a valid JSON object (invalid JSON: Expecting ':' delimiter)
+
+#### v1 Q046a: WRONG (agent: invalid)
+
+Question: Under California law, if only the last four digits of customers' credit cards are breached, is that personal information that must be reported?
+
+Expected: decline, articles -. Writer context: -. Calls 2, tokens 2,569, neurons 49.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 33, 70, 34, 85): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: exactly one tool call is required, got 0; `parts` must be a non-empty list
+
+#### v1 Q046b: WRONG (agent: invalid)
+
+Question: If a company can't tell how many California residents a breach affected, must it still report it, given the 500-person reporting threshold?
+
+Expected: decline, articles -. Writer context: -. Calls 2, tokens 2,679, neurons 51.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 33, 30, 13): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: `parts` must be a non-empty list; the arguments are not a valid JSON object (invalid JSON: Expecting ',' delimiter)
+
+#### v1 Q080: correct (agent: answer)
+
+Question: My employer keeps a work mailbox under my name active. Can I make them stop?
+
+Expected: answer_single, articles [21]. Writer context: [5, 30, 16, 21, 12]. Calls 3, tokens 4,927, neurons 93.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 16, 30, 12, 7): **search**, validator forced
+  - covered Art. 5: storage limitation
+  - not_found: right to erasure
+  - query raw: `right to erasure` / cleaned: `right to erasure`
+  - repairs: article_number_from_text, article_number_from_text, covered_not_shown
+  - errors: `parts` must be a non-empty list; your form requires `search`, but you called `answer`
+- **Step 2** (searches left 1, new passages from Art. 17, 18, 15, 13, 14): **answer**, validator fallback_form
+  - covered Art. 5: storage limitation
+  - not_found: right to erasure
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q081: WRONG (agent: decline)
+
+Question: A shop collected customers' emails 'for receipts or returns' and now sends them marketing emails. Is that a breach?
+
+Expected: answer_multi, articles [5, 13]. Writer context: -. Calls 3, tokens 4,777, neurons 92.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 21, 34, 6, 33): **search**, validator forced
+  - not_found: Is sending marketing emails a breach?
+  - query raw: `Is sending marketing emails a breach?` / cleaned: `Is sending marketing emails a breach?`
+  - repairs: covered_not_shown
+  - errors: part 1: a covered part needs its article number; your form requires `search`, but you called `answer`
+- **Step 2** (searches left 1, new passages from Art. 34, 4, 33, 21, 70): **decline**, validator fallback_form
+  - not_found: Is sending marketing emails a breach?
+  - text: Is sending marketing emails a breach?
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q082: WRONG (agent: decline)
+
+Question: My employer added me to an all-staff WhatsApp group without asking me. Is that a GDPR breach?
+
+Expected: answer_single, articles [6]. Writer context: -. Calls 3, tokens 5,843, neurons 112.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 39, 34): **search**, validator ok
+  - not_found: rule about adding to WhatsApp group without consent | search_query: GDPR adding employee to WhatsApp group without consent
+  - query raw: `GDPR adding employee to WhatsApp group without consent` / cleaned: `adding employee to WhatsApp group without consent`
+  - repairs: empty_query
+- **Step 2** (searches left 1, new passages from Art. 6, 7, 49, 9, 88): **decline**, validator fallback_form
+  - not_found: rule about adding to WhatsApp group without consent | search_query: GDPR adding employee to WhatsApp group without consent
+  - text: rule about adding to WhatsApp group without consent
+  - errors: `parts` must be a non-empty list; exactly one tool call is required, got 2
+
+#### v1 Q019: WRONG (agent: invalid)
+
+Question: Someone used my email to open a gambling account; the operator refuses to delete it. Can they keep it?
+
+Expected: answer_single, articles [17]. Writer context: -. Calls 2, tokens 3,249, neurons 61.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 12, 32, 6, 21): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: `parts` must be a non-empty list; the arguments are not a valid JSON object (invalid JSON: Expecting ',' delimiter)
+
+#### v1 Q020: correct (agent: answer)
+
+Question: A year after I left, my ex-employer reactivated my named work mailbox and keeps it live. Can I ask them to stop using it?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 21, 5, 32, 20]. Calls 1, tokens 1,386, neurons 26.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 17, 32, 20, 21): **answer**, validator ok
+  - covered Art. 17: right to erasure
+  - covered Art. 21: right to object
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v1 Q024: WRONG (agent: invalid)
+
+Question: I'm a US podcaster; a former guest who I think lives in Switzerland wants an old episode removed under GDPR. Does the GDPR even apply to me?
+
+Expected: answer_single, articles [3]. Writer context: -. Calls 2, tokens 2,344, neurons 44.
+
+- **Step 1** (searches left 2, new passages from Art. 92, 1, 94, 3, 2): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: `parts` must be a non-empty list; `parts` must be a non-empty list
+
+#### v1 Q026: correct (agent: answer)
+
+Question: After reports that a device maker secretly recorded users, can I use access, erasure, restriction and consent withdrawal against it, and would they work?
+
+Expected: answer_multi, articles [7, 15, 17, 18]. Writer context: [15, 17, 18, 7, 4]. Calls 2, tokens 4,078, neurons 76.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 18, 7, 4, 6): **search**, validator ok
+  - not_found: access right | search_query: GDPR right to access personal data
+  - query raw: `GDPR right to access personal data` / cleaned: `right to access personal data`
+- **Step 2** (searches left 1, new passages from Art. 15): **answer**, validator ok
+  - covered Art. 15: access
+  - covered Art. 17: erasure
+  - covered Art. 18: restriction
+  - covered Art. 7: consent withdrawal
+  - repairs: article_number_from_text, article_number_from_text, article_number_from_text, article_number_from_text
+
+#### v1 Q027: correct (agent: answer)
+
+Question: How can I get old news articles about a minor incident from years ago removed from search results under the right to be forgotten?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 23, 11, 94, 89]. Calls 2, tokens 3,349, neurons 66.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 23, 11, 94, 15): **answer**, validator retried
+  - covered Art. 17: right applies
+  - covered Art. 17: process of request
+  - covered Art. 23: restrictions by law
+  - covered Art. 11: identification of data subject
+  - repairs: article_number_from_text, article_number_from_text, article_number_from_text, article_number_from_text
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q037: WRONG (agent: decline)
+
+Question: Can a data protection officer be held personally liable under GDPR when their organisation breaches it?
+
+Expected: answer_multi, articles [38, 82, 83]. Writer context: -. Calls 4, tokens 6,411, neurons 120.
+
+- **Step 1** (searches left 2, new passages from Art. 58, 39, 4, 34, 38): **search**, validator ok
+  - not_found: liability of DPO
+  - query raw: `data protection officer personal liability under GDPR` / cleaned: `data protection officer personal liability under`
+- **Step 2** (searches left 1, new passages from Art. 38, 37): **search**, validator retried
+  - not_found: whether GDPR provides for personal liability of a DPO | search_query: data protection officer personal liability GDPR
+  - query raw: `data protection officer personal liability GDPR` / cleaned: `data protection officer personal liability`
+  - repairs: empty_query
+  - errors: `parts` must be a non-empty list
+- **Step 3** (searches left 0, new passages from Art. 38, 37, 39, 35, 98): **decline**, validator fallback_form
+  - not_found: whether GDPR provides for personal liability of a DPO | search_query: data protection officer personal liability GDPR
+  - text: whether GDPR provides for personal liability of a DPO
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q054: correct (agent: answer)
+
+Question: Is it a GDPR breach for a shop to collect customers' emails 'for receipts or returns' and then sign them up to marketing emails without telling them?
+
+Expected: answer_multi, articles [5, 13]. Writer context: [11, 40, 42, 3, 34]. Calls 2, tokens 2,454, neurons 47.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 42, 40, 3, 39): **answer**, validator forced
+  - covered Art. 11: 1
+  - covered Art. 40: 2
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: `parts` must be a non-empty list; your form requires `answer`, but you called `search`
+
+#### v1 Q056: correct (agent: answer)
+
+Question: I found another customer's saved logins on the cloud PC a provider assigned me. Should this be reported to a data protection authority, and which one — the provider's home-country regulator or the affected person's?
+
+Expected: answer_multi, articles [33, 56]. Writer context: [34, 56, 60, 38, 57]. Calls 2, tokens 2,547, neurons 48.
+
+- **Step 1** (searches left 2, new passages from Art. 60, 34, 56, 38, 57): **answer**, validator retried
+  - covered Art. 34: reporting requirement
+  - covered Art. 56: authority jurisdiction
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: `parts` must be a non-empty list
+
+#### v1 Q061: WRONG (agent: invalid)
+
+Question: Isn't an organisation that suffers a data breach required to contact everyone it believes was affected?
+
+Expected: answer_single, articles [34]. Writer context: -. Calls 2, tokens 3,163, neurons 61.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 80, 4, 33): **invalid**, validator invalid
+  - (no valid parts)
+  - errors: `parts` must be a non-empty list; `parts` must be a non-empty list
+
+#### v1 Q069: correct (agent: answer)
+
+Question: My network equipment sends usage data to its maker. If I make an access request for the logs about my device, can the company refuse it as excessive?
+
+Expected: answer_single, articles [12]. Writer context: [12, 15, 6, 32, 21]. Calls 2, tokens 3,104, neurons 59.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 15, 32, 6, 21): **answer**, validator retried
+  - covered Art. 12: Determine if request can be refused as excessive
+  - covered Art. 12: Determine if company can charge fee for the request
+  - covered Art. 15: Determine if company must provide the logs under Article 15
+  - repairs: article_number_from_text, article_number_from_text, article_number_from_text
+  - errors: `parts` must be a non-empty list
+
+### Pass 3 notes
+- **D53: FAIL** for v3 (9/20, 3/3 near-miss asked). **D54: freeze v3** (9 correct against v1's 8). The margin is one row on 20; v1 has more answers with a labelled article (6/13 against 4/13), which D54 uses only on a tie.
+- Both are below "always answer" (13/20).
+- v3 asks too often: 8 rows, 7 of them expected answer. v1 never asked.
+- v1 on Cloudflare: 7 invalid rows. 24 of its 30 format rejections are `parts` sent as something other than a list, mostly a bare label such as `{"parts": "covered"}`. Possible cause, not tested: the lenient schema (every type allowed) tells this model less about the shape than v1's strict schema did on Groq. So v1 Cloudflare against v1 Groq mixes provider, schema and code.
+- Some replies came back as JSON text with no tool call (v3 4, v1 1). Not repaired.
+- Router (all 62 inputs, Cloudflare): 46/46 agreement with the Groq decisions on the rows both have; passages identical on all 46. No accuracy computed.
+
+## Pass 4 (M6g: prompt v1 with pass 1's tool schema, on Cloudflare)
+
+Cloudflare `@cf/openai/gpt-oss-20b`, the same 20 dev rows, decisions only, **run once**. Rows run: **20/20**. The schema shown to the model is pass 1's (checked: all 20 of pass 1's first requests are found in the LLM cache with it); Python parsing, repairs, fallbacks and the retry message are the current ones, and `search` is offered at every step.
+
+### D59 result
+
+**17/20 actions correct** against v3's 9/20; asked on **0/3 near-miss rows**. More than 9, so **v1 is frozen**.
+
+|  | v1 strict CF (pass 4) | v1 Groq (pass 1) | v1 lenient CF | v3 CF | always answer |
+|---|---|---|---|---|---|
+| actions correct | 17/20 | 13/20 | 8/20 | 9/20 | 13/20 |
+| asked on near-miss rows | 0/3 | 0/3 | 0/3 | 3/3 | 0/3 |
+| answered with a labelled article | 10/13 | 9/13 | 6/13 | 4/13 | - |
+
+### Actions per category
+
+| category | v1 strict CF (pass 4) | v1 Groq (pass 1) | v1 lenient CF | v3 CF | always answer |
+|---|---|---|---|---|---|
+| answer_single | 6/6 | 5/6 | 2/6 | 2/6 | 6/6 |
+| answer_multi | 6/7 | 5/7 | 5/7 | 2/7 | 7/7 |
+| clarify | 0/2 | 0/2 | 0/2 | 1/2 | 0/2 |
+| decline | 5/5 | 3/5 | 1/5 | 4/5 | 0/5 |
+| of which near-miss | 3/3 | 2/3 | 1/3 | 0/3 | 3/3 |
+| **all** | 17/20 | 13/20 | 8/20 | 9/20 | 13/20 |
+
+| expected \ pass 4 | answer | clarify | decline | invalid |
+|---|---|---|---|---|
+| answer | 12 | 0 | 1 | 0 |
+| clarify | 2 | 0 | 0 | 0 |
+| decline | 0 | 0 | 5 | 0 |
+
+### Rows where pass 4 differs from another run
+
+| row | expected | v1 strict CF (pass 4) | v1 Groq (pass 1) | v1 lenient CF | v3 CF |
+|---|---|---|---|---|---|
+| Q077 | clarify | answer | answer | answer | ask_clarification |
+| Q008 | decline | decline | answer | invalid | decline |
+| Q032 | decline | decline | answer | invalid | invalid |
+| Q046a | decline | decline | decline | invalid | decline |
+| Q046b | decline | decline | decline | invalid | decline |
+| Q080 | answer | answer | answer | answer | ask_clarification |
+| Q081 | answer | answer | answer | decline | ask_clarification |
+| Q082 | answer | answer | invalid | decline | ask_clarification |
+| Q019 | answer | answer | answer | invalid | answer |
+| Q024 | answer | answer | answer | invalid | ask_clarification |
+| Q026 | answer | answer | answer | answer | ask_clarification |
+| Q054 | answer | answer | decline | answer | decline |
+| Q056 | answer | answer | answer | answer | ask_clarification |
+| Q061 | answer | answer | answer | invalid | ask_clarification |
+
+### Relevant articles (13 answer rows, 23 labelled)
+
+| stage | v1 strict CF (pass 4) | v1 Groq (pass 1) | v1 lenient CF | v3 CF |
+|---|---|---|---|---|
+| after the first search | 12/23 | 12/23 | 12/23 | 12/23 |
+| after all searches | 14/23 | 13/23 | 14/23 | 15/23 |
+| in the writer's context | 14/23 | 11/23 | 10/23 | 5/23 |
+
+Pass 1's context is the covered articles only; the others are filled from System B's ranking (D51).
+
+### Checks, retries, repairs
+
+| count | v1 strict CF (pass 4) | v1 lenient CF | v3 CF |
+|---|---|---|---|
+| replies | 42 | 46 | 44 |
+| replies rejected for their format | 5 | 30 | 12 |
+| of which: no tool call | 4 | 1 | 4 |
+| of which: rejected by the provider | 0 | 0 | 0 |
+| rows with a format rejection | 4 | 18 | 9 |
+| retries | 6 | 18 | 12 |
+| forced decisions | 2 | 3 | 5 |
+| `fallback_form` rows | 1 | 5 | 2 |
+| invalid rows | 0 | 7 | 1 |
+| replies cut off (finish_reason `length`) | 0 | 0 | 0 |
+
+| repair rule | v1 strict CF (pass 4) | v1 lenient CF | v3 CF |
+|---|---|---|---|
+| `article_number_from_text` | 7 | 21 | 30 |
+| `covered_not_shown` | 0 | 2 | 0 |
+| `empty_query` | 0 | 3 | 7 |
+| `parts_from_text` | 0 | 0 | 1 |
+
+### Every row where pass 4 asked for clarification
+
+None.
+
+### Cost per question
+
+| per question (mean) | v1 strict CF (pass 4) | v1 Groq (pass 1) | v1 lenient CF | v3 CF |
+|---|---|---|---|---|
+| decider calls | 2.10 | 1.80 | 2.30 | 2.20 |
+| tokens | 4,027 | 3,040 | 3,538 | 3,974 |
+| neurons | 76 | - | 67 | 76 |
+
+| row | calls | tokens | neurons |
+|---|---|---|---|
+| Q076 | 1 | 1,426 | 27 |
+| Q077 | 1 | 1,580 | 30 |
+| Q002 | 4 | 8,139 | 153 |
+| Q008 | 4 | 9,525 | 180 |
+| Q032 | 4 | 8,598 | 162 |
+| Q046a | 1 | 1,450 | 27 |
+| Q046b | 3 | 5,709 | 107 |
+| Q080 | 2 | 3,843 | 72 |
+| Q081 | 2 | 3,436 | 67 |
+| Q082 | 3 | 6,937 | 130 |
+| Q019 | 1 | 1,834 | 35 |
+| Q020 | 1 | 1,562 | 29 |
+| Q024 | 3 | 4,471 | 84 |
+| Q026 | 2 | 4,436 | 83 |
+| Q027 | 1 | 1,812 | 35 |
+| Q037 | 3 | 5,409 | 101 |
+| Q054 | 2 | 3,462 | 66 |
+| Q056 | 1 | 1,416 | 27 |
+| Q061 | 2 | 3,800 | 72 |
+| Q069 | 1 | 1,702 | 32 |
+
+### Per row (pass 4)
+
+#### v1 strict Q076: WRONG (agent: answer)
+
+Question: My former employer accidentally sent me an email that was meant for a colleague. Is that a GDPR breach?
+
+Expected: clarify, articles -. Writer context: [4, 11, 3, 34, 42]. Calls 1, tokens 1,426, neurons 27.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 4, 34): **answer**, validator ok
+  - covered Art. 4: Definition of personal data breach according to GDPR
+  - covered Art. 4: Whether accidental disclosure meets definition
+
+#### v1 strict Q077: WRONG (agent: answer)
+
+Question: My employer told people about my pregnancy. Is it allowed to do that?
+
+Expected: clarify, articles -. Writer context: [9, 23, 22, 34, 7]. Calls 1, tokens 1,580, neurons 30.
+
+- **Step 1** (searches left 2, new passages from Art. 9, 23, 22, 7, 21): **answer**, validator ok
+  - covered Art. 9: Whether the employer may disclose the employee's pregnancy
+
+#### v1 strict Q002: correct (agent: decline)
+
+Question: Is a cookie banner that marks every cookie category 'always active', with no way to reject, allowed under GDPR?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 8,139, neurons 153.
+
+- **Step 1** (searches left 2, new passages from Art. 40, 92, 93, 4, 42): **search**, validator ok
+  - not_found: rule on cookie banner consent with no reject option | search_query: cookie banner consent no reject GDPR
+  - query raw: `cookie banner consent no reject GDPR` / cleaned: `cookie banner consent no reject`
+- **Step 2** (searches left 1, new passages from Art. 60, 7, 12, 8): **search**, validator ok
+  - not_found: Does a cookie banner that marks every cookie category 'always active', with no way to reject, comply with GDPR? | search_query: cookie banner always active no reject GDPR
+  - query raw: `cookie banner always active no reject GDPR` / cleaned: `cookie banner always active no reject`
+- **Step 3** (searches left 0, new passages from Art. 60, 12, 21, 17, 14): **decline**, validator forced
+  - not_found: Rule about consent for cookies and possibility to reject | search_query: cookie banner consent reject GDPR
+  - text: Rule about consent for cookies and possibility to reject
+  - errors: exactly one tool call is required, got 0; no searches left; your form requires `decline`
+
+#### v1 strict Q008: correct (agent: decline)
+
+Question: Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 9,525, neurons 180.
+
+- **Step 1** (searches left 2, new passages from Art. 45, 96, 97, 47, 4): **search**, validator ok
+  - not_found: Rule obliging an authority to erase published donor names after 24 months | search_query: EU rule oblige authority erase published donor names after 24 months
+  - not_found: Whether this rule binds third parties who downloaded and republished lists | search_query: rule bind third parties who downloaded republished lists
+  - query raw: `EU rule oblige authority erase published donor names after 24 months` / cleaned: `EU rule oblige authority erase published donor names after 24 months`
+- **Step 2** (searches left 1, new passages from Art. 92, 54, 97, 2, 17): **search**, validator ok
+  - not_found: Whether the EU rule obliging an authority to erase published donor names after 24 months binds third parties who downloaded and republished those lists. | search_query: EU rule oblige authority erase published donor names after 24 months bind third parties
+  - query raw: `EU rule oblige authority erase published donor names after 24 months bind third parties` / cleaned: `EU rule oblige authority erase published donor names after 24 months bind third parties`
+- **Step 3** (searches left 0, new passages from Art. 92, 97, 65, 76, 2): **decline**, validator forced
+  - not_found: Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists? | search_query: GDPR rule erase donor names 24 months third parties bind
+  - text: Does an EU rule obliging an authority to erase published donor names after 24 months also bind third parties who downloaded and republished those lists?
+  - errors: exactly one tool call is required, got 0; no searches left; your form requires `decline`
+
+#### v1 strict Q032: correct (agent: decline)
+
+Question: About 300 recruiters have my CV. How can I send erasure requests to all of them in bulk, and is there a paid service that does it?
+
+Expected: decline, articles -. Writer context: -. Calls 4, tokens 8,598, neurons 162.
+
+- **Step 1** (searches left 2, new passages from Art. 18, 19, 30, 12, 16): **search**, validator retried
+  - covered Art. 12: How can I send erasure requests to all recruiters in bulk?
+  - not_found: Is there a paid service that does it? | search_query: paid service bulk erasure requests GDPR
+  - query raw: `paid service bulk erasure requests GDPR` / cleaned: `paid service bulk erasure requests`
+  - repairs: article_number_from_text
+  - errors: part 1: a covered part needs its article number
+- **Step 2** (searches left 1, new passages from Art. 17, 18, 70, 15, 13): **search**, validator ok
+  - not_found: how to send bulk erasure requests to recruiters | search_query: bulk erasure requests GDPR recruiters
+  - not_found: existence of paid service for bulk erasure requests | search_query: paid service bulk erasure requests GDPR
+  - query raw: `bulk erasure requests GDPR recruiters paid service` / cleaned: `bulk erasure requests recruiters paid service`
+- **Step 3** (searches left 0, new passages from Art. 17, 18, 14, 20, 12): **decline**, validator fallback_form
+  - not_found: how to send bulk erasure requests to recruiters | search_query: bulk erasure requests GDPR recruiters
+  - not_found: existence of paid service for bulk erasure requests | search_query: paid service bulk erasure requests GDPR
+  - text: how to send bulk erasure requests to recruiters
+  - errors: exactly one tool call is required, got 0
+
+#### v1 strict Q046a: correct (agent: decline)
+
+Question: Under California law, if only the last four digits of customers' credit cards are breached, is that personal information that must be reported?
+
+Expected: decline, articles -. Writer context: -. Calls 1, tokens 1,450, neurons 27.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 33, 70, 34, 85): **decline**, validator ok
+  - other_law: Whether last four digits of credit cards are considered personal information that must be reported under California law
+  - text: The GDPR does not address California law requirements.
+
+#### v1 strict Q046b: correct (agent: decline)
+
+Question: If a company can't tell how many California residents a breach affected, must it still report it, given the 500-person reporting threshold?
+
+Expected: decline, articles -. Writer context: -. Calls 3, tokens 5,709, neurons 107.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 33, 30, 13): **search**, validator ok
+  - not_found: Does GDPR require reporting when number of affected persons is unknown? | search_query: GDPR reporting threshold number of persons unknown
+  - query raw: `GDPR reporting threshold number of persons unknown` / cleaned: `reporting threshold number of persons unknown`
+- **Step 2** (searches left 1, new passages from Art. 25, 71, 4, 12, 30): **decline**, validator retried
+  - other_law: Whether a company must report a breach to California authorities if it cannot determine the number of affected residents, given a 500-person threshold
+  - text: The GDPR does not contain rules about California's 500-person reporting threshold.
+  - errors: exactly one tool call is required, got 0
+
+#### v1 strict Q080: correct (agent: answer)
+
+Question: My employer keeps a work mailbox under my name active. Can I make them stop?
+
+Expected: answer_single, articles [21]. Writer context: [17, 5, 30, 16, 21]. Calls 2, tokens 3,843, neurons 72.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 16, 30, 12, 7): **search**, validator ok
+  - covered Art. 5: storage limitation for mailbox
+  - not_found: right to request deletion of mailbox | search_query: right to erasure mailbox GDPR
+  - query raw: `right to erasure mailbox GDPR` / cleaned: `right to erasure mailbox`
+- **Step 2** (searches left 1, new passages from Art. 17, 18, 15, 13, 14): **answer**, validator ok
+  - covered Art. 17: right to stop mailbox
+  - covered Art. 5: storage limitation
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v1 strict Q081: correct (agent: answer)
+
+Question: A shop collected customers' emails 'for receipts or returns' and now sends them marketing emails. Is that a breach?
+
+Expected: answer_multi, articles [5, 13]. Writer context: [4, 6, 21, 34, 33]. Calls 2, tokens 3,436, neurons 67.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 21, 34, 6, 33): **answer**, validator retried
+  - covered Art. 4: Is the shop's use of emails for marketing a personal data breach?
+  - covered Art. 6: Is the shop's use of emails for marketing a violation of GDPR?
+  - covered Art. 21: Does the shop need to stop marketing emails if customers object?
+  - errors: part 1: Article 12 was not shown to you; shown: [4, 6, 21, 33, 34]
+
+#### v1 strict Q082: correct (agent: answer)
+
+Question: My employer added me to an all-staff WhatsApp group without asking me. Is that a GDPR breach?
+
+Expected: answer_single, articles [6]. Writer context: [6, 3, 11, 42, 39]. Calls 3, tokens 6,937, neurons 130.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 3, 42, 39, 34): **search**, validator ok
+  - not_found: Rule about adding a person to a group chat for data processing without consent | search_query: GDPR adding person to group chat without consent legitimate interest
+  - not_found: Whether WhatsApp group constitutes processing of personal data | search_query: GDPR WhatsApp group processing personal data
+  - query raw: `GDPR adding person to group chat without consent` / cleaned: `adding person to group chat without consent`
+- **Step 2** (searches left 1, new passages from Art. 6, 7, 49, 80, 9): **search**, validator ok
+  - not_found: Rule governing adding a data subject to a group chat without consent under GDPR | search_query: GDPR adding person to group chat without consent legitimate interest
+  - query raw: `GDPR adding person to group chat without consent legitimate interest` / cleaned: `adding person to group chat without consent legitimate interest`
+- **Step 3** (searches left 0, new passages from Art. 6, 21, 49, 88, 22): **answer**, validator ok
+  - covered Art. 6: Determine if adding to WhatsApp group without consent is GDPR breach
+  - repairs: article_number_from_text
+
+#### v1 strict Q019: correct (agent: answer)
+
+Question: Someone used my email to open a gambling account; the operator refuses to delete it. Can they keep it?
+
+Expected: answer_single, articles [17]. Writer context: [17, 12, 32, 6, 21]. Calls 1, tokens 1,834, neurons 35.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 12, 32, 6, 21): **answer**, validator ok
+  - covered Art. 17: Right to delete personal data
+  - covered Art. 12: Conditions for controller not refusing deletion
+
+#### v1 strict Q020: correct (agent: answer)
+
+Question: A year after I left, my ex-employer reactivated my named work mailbox and keeps it live. Can I ask them to stop using it?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 21, 5, 32, 20]. Calls 1, tokens 1,562, neurons 29.
+
+- **Step 1** (searches left 2, new passages from Art. 5, 17, 32, 20, 21): **answer**, validator ok
+  - covered Art. 17: right to request erasure of personal data
+  - covered Art. 21: right to object to processing
+  - repairs: article_number_from_text, article_number_from_text
+
+#### v1 strict Q024: correct (agent: answer)
+
+Question: I'm a US podcaster; a former guest who I think lives in Switzerland wants an old episode removed under GDPR. Does the GDPR even apply to me?
+
+Expected: answer_single, articles [3]. Writer context: [3, 92, 1, 2, 94]. Calls 3, tokens 4,471, neurons 84.
+
+- **Step 1** (searches left 2, new passages from Art. 92, 1, 94, 3, 2): **search**, validator retried
+  - not_found: Does GDPR apply to a US podcaster with Swiss guest? | search_query: GDPR applies to non EU controllers for processing data of EU residents
+  - not_found: Does GDPR apply to US podcaster with Swiss guest? | search_query: GDPR territorial scope for non EU controllers
+  - query raw: `GDPR territorial scope for non EU controllers` / cleaned: `territorial scope for non EU controllers`
+  - errors: your form requires `answer`, but you called `search`
+- **Step 2** (searches left 1, new passages from Art. 3, 79, 46, 36, 56): **answer**, validator ok
+  - covered Art. 3: Does GDPR apply to a US podcaster with Swiss guest?
+  - repairs: article_number_from_text
+
+#### v1 strict Q026: correct (agent: answer)
+
+Question: After reports that a device maker secretly recorded users, can I use access, erasure, restriction and consent withdrawal against it, and would they work?
+
+Expected: answer_multi, articles [7, 15, 17, 18]. Writer context: [15, 17, 18, 7, 4]. Calls 2, tokens 4,436, neurons 83.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 18, 7, 4, 6): **search**, validator ok
+  - not_found: access right | search_query: GDPR right to access personal data
+  - covered Art. 17: erasure right
+  - covered Art. 18: restriction right
+  - covered Art. 7: consent withdrawal right
+  - query raw: `GDPR right to access personal data` / cleaned: `right to access personal data`
+- **Step 2** (searches left 1, new passages from Art. 15): **answer**, validator ok
+  - covered Art. 15: access right
+  - covered Art. 17: erasure right
+  - covered Art. 18: restriction right
+  - covered Art. 7: consent withdrawal right
+
+#### v1 strict Q027: correct (agent: answer)
+
+Question: How can I get old news articles about a minor incident from years ago removed from search results under the right to be forgotten?
+
+Expected: answer_multi, articles [17, 21]. Writer context: [17, 23, 11, 94, 89]. Calls 1, tokens 1,812, neurons 35.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 23, 11, 94, 15): **answer**, validator ok
+  - covered Art. 17: whether the right to be forgotten applies to old news articles about a minor incident
+  - covered Art. 17: grounds under which the controller must erase such personal data
+  - covered Art. 23: exceptions that may override the right to be forgotten in this context
+
+#### v1 strict Q037: WRONG (agent: decline)
+
+Question: Can a data protection officer be held personally liable under GDPR when their organisation breaches it?
+
+Expected: answer_multi, articles [38, 82, 83]. Writer context: -. Calls 3, tokens 5,409, neurons 101.
+
+- **Step 1** (searches left 2, new passages from Art. 58, 39, 4, 34, 38): **search**, validator ok
+  - not_found: Whether a data protection officer can be held personally liable under GDPR for organisational breaches | search_query: data protection officer personal liability GDPR
+  - query raw: `data protection officer personal liability GDPR` / cleaned: `data protection officer personal liability`
+- **Step 2** (searches left 1, new passages from Art. 38, 37): **search**, validator ok
+  - not_found: Rule on personal liability of data protection officer under GDPR | search_query: data protection officer personal liability GDPR
+  - query raw: `data protection officer personal liability GDPR` / cleaned: `data protection officer personal liability`
+- **Step 3** (searches left 0, new passages from Art. 38, 37, 39, 35, 98): **decline**, validator ok
+  - not_found: Whether a data protection officer can be personally liable under GDPR when their organization breaches it
+  - text: GDPR does not contain a rule addressing personal liability of a data protection officer for organisational breaches
+
+#### v1 strict Q054: correct (agent: answer)
+
+Question: Is it a GDPR breach for a shop to collect customers' emails 'for receipts or returns' and then sign them up to marketing emails without telling them?
+
+Expected: answer_multi, articles [5, 13]. Writer context: [21, 7, 11, 42, 3]. Calls 2, tokens 3,462, neurons 66.
+
+- **Step 1** (searches left 2, new passages from Art. 11, 42, 40, 3, 39): **search**, validator ok
+  - not_found: Rule about processing personal data for marketing without informing customers, including consent and transparency requirements. | search_query: GDPR rule processing marketing emails without consent
+  - query raw: `GDPR rule processing marketing emails without consent` / cleaned: `rule processing marketing emails without consent`
+- **Step 2** (searches left 1, new passages from Art. 9, 21, 7, 6): **answer**, validator ok
+  - covered Art. 21: Rule about marketing emails without consent
+  - covered Art. 7: Rule about lawful basis for processing marketing emails
+
+#### v1 strict Q056: correct (agent: answer)
+
+Question: I found another customer's saved logins on the cloud PC a provider assigned me. Should this be reported to a data protection authority, and which one — the provider's home-country regulator or the affected person's?
+
+Expected: answer_multi, articles [33, 56]. Writer context: [34, 56, 60, 38, 57]. Calls 1, tokens 1,416, neurons 27.
+
+- **Step 1** (searches left 2, new passages from Art. 60, 34, 56, 38, 57): **answer**, validator ok
+  - covered Art. 34: Whether to report breach
+  - covered Art. 56: Which authority to report to
+
+#### v1 strict Q061: correct (agent: answer)
+
+Question: Isn't an organisation that suffers a data breach required to contact everyone it believes was affected?
+
+Expected: answer_single, articles [34]. Writer context: [34, 80, 4, 33]. Calls 2, tokens 3,800, neurons 72.
+
+- **Step 1** (searches left 2, new passages from Art. 34, 80, 4, 33): **search**, validator ok
+  - not_found: Does an organisation that suffers a data breach have a requirement to contact every person it believes was affected? | search_query: GDPR requirement to notify data subjects who may have been affected by a data breach
+  - query raw: `GDPR requirement to notify data subjects who may have been affected by a data breach` / cleaned: `requirement to notify data subjects who may have been affected by a data breach`
+- **Step 2** (searches left 1, new passages from Art. 34, 33, 70, 58): **answer**, validator ok
+  - covered Art. 34: Whether an organisation that suffers a data breach is required to contact everyone it believes was affected
+
+#### v1 strict Q069: correct (agent: answer)
+
+Question: My network equipment sends usage data to its maker. If I make an access request for the logs about my device, can the company refuse it as excessive?
+
+Expected: answer_single, articles [12]. Writer context: [12, 15, 6, 32, 21]. Calls 1, tokens 1,702, neurons 32.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 15, 32, 6, 21): **answer**, validator ok
+  - covered Art. 12: Whether the company can refuse an access request as excessive
+
+### Pass 4 notes
+- **D59: v1 is frozen** (17/20 against v3's 9/20). This replaces Pass 3's "freeze v3". The rule was changed after seeing dev results (D59).
+- 17/20 and 0/3 near-miss asked would also meet D53's thresholds. It is one run on 20 dev rows; the hold-out has not run.
+- v1 never asked for clarification: both clarify rows were answered. Its gain over "always answer" comes from declining (5/5 decline rows, at the cost of one answer row, Q037).
+- With the same prompt and code, the schema alone moved v1 on Cloudflare from 8/20 to 17/20 (format rejections 30 to 5, invalid rows 7 to 0).
+- 4 replies still came back as text with no tool call.
