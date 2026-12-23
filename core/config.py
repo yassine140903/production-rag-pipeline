@@ -19,10 +19,13 @@ load_dotenv()
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+CLOUDFLARE_BASE_URL = "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+CLOUDFLARE_ACCOUNT_ENV = "CLOUDFLARE_ACCOUNT_ID"  # part of the base URL, so masked like a key
+CLOUDFLARE_TOKEN_ENV = "CLOUDFLARE_API_TOKEN"
 LOCAL_BASE_URL_ENV = "LOCAL_LLM_BASE_URL"
 LOCAL_DUMMY_KEY = "local"  # the SDK insists on a non-empty key; local servers ignore it
 
-PROVIDERS = ("groq", "gemini", "local")
+PROVIDERS = ("groq", "gemini", "cloudflare", "local")
 # Local models accept only these efforts (D28a); Ollama maps none/high to think off/on.
 LOCAL_EFFORTS = ("none", "high")
 
@@ -74,6 +77,9 @@ class RoleConfig:
             return GROQ_BASE_URL
         if self.provider == "gemini":
             return GEMINI_BASE_URL
+        if self.provider == "cloudflare":
+            account = _require_env(CLOUDFLARE_ACCOUNT_ENV, f"account of role '{self.name}'")
+            return CLOUDFLARE_BASE_URL.format(account_id=account)
         return _require_env(LOCAL_BASE_URL_ENV, f"base URL of the local server for role '{self.name}'")
 
     def resolved_api_key(self) -> str:
@@ -106,9 +112,14 @@ class RoleConfig:
 ROLES: dict[str, RoleConfig] = {
     "writer": RoleConfig("writer", "groq", model="openai/gpt-oss-120b",
                          api_key_env="GROQ_API_KEY", params={"reasoning_effort": "low"}),
-    "decider_hosted": RoleConfig("decider_hosted", "groq", model="openai/gpt-oss-20b",
-                                 api_key_env="GROQ_API_KEY",
-                                 params={"reasoning_effort": "low"}),  # D28
+    # D58: the hosted decider runs on Cloudflare Workers AI. Cloudflare's default max_tokens is 256, which cuts
+    # replies off; Groq's is large.
+    "decider_hosted": RoleConfig("decider_hosted", "cloudflare", model="@cf/openai/gpt-oss-20b",
+                                 api_key_env=CLOUDFLARE_TOKEN_ENV,
+                                 params={"reasoning_effort": "low", "max_tokens": 4096}),  # D28, D58
+    # The decider of passes 1 and 2 and of the first router runs, kept so their records can be read back.
+    "decider_groq": RoleConfig("decider_groq", "groq", model="openai/gpt-oss-20b",
+                               api_key_env="GROQ_API_KEY", params={"reasoning_effort": "low"}),
     "decider_local": RoleConfig("decider_local", "local", model_env="DECIDER_LOCAL_MODEL",
                                 num_ctx_env="DECIDER_LOCAL_NUM_CTX",
                                 params={"reasoning_effort": "none"}),  # frozen by "D28a update"
@@ -148,6 +159,12 @@ def decider_local_models() -> list[str]:
     if not models:
         raise ConfigError("Environment variable DECIDER_LOCAL_MODELS is set but empty.")
     return models
+
+
+# --- Agent, frozen by D59 (23 Dec 2026) ------------------------------------------------------------------------------
+# Prompt v1 with pass 1's tool schema: 17/20 on the dev tuning rows on Cloudflare (v3: 9/20). No further prompt, schema
+# or code tuning. The loop's default, so eval runs and POST /agent/query use it; numbers in eval_runs/m6/TUNING_AGENT.md.
+AGENT_FORM_VERSION = "v1"
 
 
 # --- Retrieval v2, frozen after D43 steps 5-8 on dev (21 Dec 2026; numbers in eval_runs/m4/TUNING.md) ---------------

@@ -13,6 +13,8 @@
 * Retries: 429/5xx/connection errors/timeouts, exponential backoff, max 3 tries,
   honours retry-after, then TransportError (a server problem, not a model failure).
   A daily-limit 429 is not retried: DailyLimitReached is raised.
+* Cloudflare (M6e): neurons are counted locally per UTC day (table `neuron_usage` in the cache DB) and calls stop
+  with DailyLimitReached at NEURON_STOP. The account ID and token are masked in every log line and error message.
 * A provider 400 "parsing failed" on a tool call is a MODEL failure: returned as an
   LLMResult with `model_error` set (no tool calls), never cached.
 
@@ -28,6 +30,7 @@ import re
 import sqlite3
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +38,8 @@ import openai
 from openai import OpenAI
 
 from core import serving
-from core.config import ConfigError, RoleConfig, get_role, validate_effort
+from core.config import (CLOUDFLARE_ACCOUNT_ENV, CLOUDFLARE_TOKEN_ENV, ConfigError, RoleConfig, get_role,
+                         validate_effort)
 
 logger = logging.getLogger(__name__)
 
@@ -48,9 +52,63 @@ NEAR_CTX_FRACTION = 0.95  # prompt_tokens >= this share of the configured contex
 BACKOFF_BASE_S = 2.0
 BACKOFF_CAP_S = 60.0
 DEFAULT_TIMEOUT_S = 120.0
+NEURONS_PER_M_INPUT = 18_182    # @cf/openai/gpt-oss-20b, Cloudflare pricing page (23 Dec 2026)
+NEURONS_PER_M_OUTPUT = 27_273
+NEURON_STOP = 9_000             # of the free 10,000 per UTC day
 
 _sleep = time.sleep  # patched in tests
 request_count = 0  # real HTTP attempts made by this process (retries included)
+
+
+# --------------------------------------------------------------------------- masking
+
+def mask_secrets(value: Any) -> Any:
+    """Replace the Cloudflare account ID and token in a string (or a JSON-like value)."""
+    if isinstance(value, dict):
+        return {k: mask_secrets(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [mask_secrets(v) for v in value]
+    if not isinstance(value, str):
+        return value
+    value = re.sub(r"(/accounts/)[^/\s\"']+", r"\1<account>", value)
+    for env, label in ((CLOUDFLARE_ACCOUNT_ENV, "<account>"), (CLOUDFLARE_TOKEN_ENV, "<token>")):
+        secret = os.environ.get(env, "").strip()
+        if secret:
+            value = value.replace(secret, label)
+    return value
+
+
+def _install_log_mask() -> None:
+    """HTTP libraries log every request URL, and Cloudflare's holds the account ID. Records are masked when they are
+    created, so no logger name has to be listed (the SDK here logs as `httpx2`)."""
+    previous = logging.getLogRecordFactory()
+    if getattr(previous, "_masks_secrets", False):
+        return
+
+    def factory(*args: Any, **kwargs: Any) -> logging.LogRecord:
+        record = previous(*args, **kwargs)
+        try:
+            text = record.getMessage()
+        except Exception:  # a badly formatted record is left for logging itself to report
+            return record
+        masked = mask_secrets(text)
+        if masked != text:
+            record.msg, record.args = masked, None
+        return record
+
+    factory._masks_secrets = True
+    logging.setLogRecordFactory(factory)
+
+
+_install_log_mask()
+
+
+def _mask_error(exc: openai.APIStatusError) -> openai.APIStatusError:
+    """Same exception type (callers catch BadRequestError), with a masked message and body."""
+    exc.message = mask_secrets(exc.message)
+    exc.body = mask_secrets(exc.body)
+    exc.args = (exc.message,)
+    return exc
 
 
 class DailyLimitReached(RuntimeError):
@@ -278,6 +336,38 @@ def _cache_put(key: str, r: LLMResult) -> None:
     conn.close()
 
 
+# --------------------------------------------------------------------------- neurons (Cloudflare)
+
+def neurons(prompt_tokens: int | None, completion_tokens: int | None) -> float:
+    return ((prompt_tokens or 0) * NEURONS_PER_M_INPUT + (completion_tokens or 0) * NEURONS_PER_M_OUTPUT) / 1_000_000
+
+
+def _utc_day() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def _neuron_table() -> sqlite3.Connection:
+    conn = _connect()
+    conn.execute("CREATE TABLE IF NOT EXISTS neuron_usage (day TEXT PRIMARY KEY, neurons REAL NOT NULL)")
+    return conn
+
+
+def neurons_used(day: str | None = None) -> float:
+    conn = _neuron_table()
+    with conn:
+        row = conn.execute("SELECT neurons FROM neuron_usage WHERE day=?", (day or _utc_day(),)).fetchone()
+    conn.close()
+    return row[0] if row else 0.0
+
+
+def _add_neurons(amount: float) -> None:
+    conn = _neuron_table()
+    with conn:
+        conn.execute("INSERT INTO neuron_usage VALUES (?, ?) "
+                     "ON CONFLICT(day) DO UPDATE SET neurons = neurons + excluded.neurons", (_utc_day(), amount))
+    conn.close()
+
+
 # --------------------------------------------------------------------------- client
 
 _clients: dict[tuple[str, str], OpenAI] = {}
@@ -297,7 +387,7 @@ def _get_client(base_url: str, api_key: str, timeout: float) -> OpenAI:
 
 # TODO(M3): Gemini's daily-limit 429 wording is unchecked (this regex is written from Groq's wording).
 # Fix before the M3 judge run.
-_DAILY_RE = re.compile(r"per day|perday|\(rpd\)|\(tpd\)|requests per day|tokens per day", re.I)
+_DAILY_RE = re.compile(r"per day|perday|\(rpd\)|\(tpd\)|requests per day|tokens per day|daily free allocation", re.I)
 _TRY_AGAIN_RE = re.compile(r"try again in ([0-9hms.]*[0-9hms])", re.I)
 
 
@@ -343,6 +433,7 @@ def _request(client: OpenAI, kwargs: dict[str, Any], role_name: str,
             return raw.parse(), parse_rate_limit_headers(raw.headers)
         except openai.APIStatusError as exc:
             status = exc.status_code
+            exc = _mask_error(exc)
             if status == 429 and is_daily_limit(exc):
                 reset = _headers_of(exc).get("retry-after")
                 m = _TRY_AGAIN_RE.search(_error_message(exc))
@@ -352,21 +443,21 @@ def _request(client: OpenAI, kwargs: dict[str, Any], role_name: str,
                     f"reset in {reset or 'unknown'}.", reset=reset) from exc
             # TODO(M3): Gemini tool-parse 400s are not recognised here (Groq wording only). Fix before the M3 judge run.
             if status == 400 and kwargs.get("tools") and _TOOL_PARSE_RE.search(_error_message(exc)):
-                raise _ToolParseFailure(_error_message(exc), getattr(exc, "body", None)) from exc
+                raise _ToolParseFailure(_error_message(exc), getattr(exc, "body", None)) from None
             if status == 429 or status >= 500:
                 if last:
                     raise TransportError(f"HTTP {status} from {model} (role {role_name}) after "
-                                         f"{max_tries} tries: {_error_message(exc)[:200]}", status) from exc
+                                         f"{max_tries} tries: {_error_message(exc)[:200]}", status) from None
                 delay = _retry_delay(exc, attempt)
                 logger.warning("LLM call %s (role %s) got HTTP %s; retry %d/%d in %.1fs",
                                model, role_name, status, attempt + 1, max_tries - 1, delay)
                 _sleep(delay)
                 continue
-            raise
+            raise exc from None
         except openai.APIConnectionError as exc:  # includes APITimeoutError
             if last:
                 raise TransportError(f"{type(exc).__name__} calling {model} (role {role_name}) after "
-                                     f"{max_tries} tries: {exc}") from exc
+                                     f"{max_tries} tries: {mask_secrets(str(exc))}") from None
             delay = min(BACKOFF_BASE_S * (2 ** attempt), BACKOFF_CAP_S)
             logger.warning("LLM call %s (role %s) %s; retry %d/%d in %.1fs",
                            model, role_name, type(exc).__name__, attempt + 1, max_tries - 1, delay)
@@ -434,6 +525,10 @@ def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | N
         if hit is not None:
             return _apply_ctx_guard(hit, cfg)
 
+    metered = cfg.provider == "cloudflare"
+    if metered and neurons_used() >= NEURON_STOP:
+        raise DailyLimitReached(f"Local neuron count reached {NEURON_STOP} for {_utc_day()} UTC "
+                                f"(role {cfg.name}); no call made.", reset="00:00 UTC")
     client = _get_client(base_url, cfg.resolved_api_key(), timeout)
     kwargs: dict[str, Any] = {"model": model, "messages": messages, **params}
     if tools:
@@ -448,6 +543,9 @@ def call_llm(role: str | RoleConfig, messages: list[dict], tools: list[dict] | N
                          latency_s=time.perf_counter() - t0, cache_hit=False, provider=cfg.provider,
                          model=model, rate_limits={}, model_error=f"provider rejected tool call: {e}"[:300])
     latency = time.perf_counter() - t0
+    if metered:
+        u = parse_usage(completion.usage)
+        _add_neurons(neurons(u.prompt_tokens, u.completion_tokens))
 
     if not completion.choices:  # e.g. a content filter: a failed answer, not an exception
         return LLMResult(text=None, tool_calls=[], raw=completion.model_dump(), usage=parse_usage(completion.usage),

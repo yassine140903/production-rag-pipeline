@@ -6,11 +6,18 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from api.agent import MAX_CHARS, agent_router
+from core import config
 from core.llm import DailyLimitReached, TransportError
 from pipelines.agent import serve
 from tests.test_agent import POOL, Decider, Search, covered, missing, no_call, other, reply, writer
 
 ANSWER_TEXT = "Yes [Source: Article 1(2)] and also [Source: Article 6(1)(a), Article 1]. See Article 99."
+
+
+@pytest.fixture(autouse=True)
+def form_v3(monkeypatch):
+    """These tests describe form v3; the frozen default is v1 (D59, tests/test_agent_m6f.py)."""
+    monkeypatch.setattr(config, "AGENT_FORM_VERSION", "v3")
 
 
 def fallback_answer(question):

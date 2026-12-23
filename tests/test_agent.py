@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from core import config
 from core.llm import LLMResult, ToolCall, Usage
 from pipelines.agent import loop, tools, validator
 from pipelines.retrieval_v2.passages import map_to_paragraphs
@@ -95,6 +96,12 @@ def other(need="the national rule"):
 
 
 POOL = [chunk(i) for i in range(1, 8)]
+
+
+@pytest.fixture(autouse=True)
+def form_v3(monkeypatch):
+    """These tests describe form v3; the frozen default is v1 (D59, tests/test_agent_m6f.py)."""
+    monkeypatch.setattr(config, "AGENT_FORM_VERSION", "v3")
 
 
 def run(decider, search=None, w=None, **kw):

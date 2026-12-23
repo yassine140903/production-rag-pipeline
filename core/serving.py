@@ -18,6 +18,7 @@ lost to it.
 from __future__ import annotations
 
 import json
+import re
 import socket
 import urllib.request
 from typing import Any
@@ -47,7 +48,8 @@ def is_local_host(host: str | None) -> bool:
 def serving_host(base_url: str) -> dict[str, str]:
     host = urlparse(base_url).hostname or ""
     machine = socket.gethostname() if is_local_host(host) else host
-    return {"url_host": host, "machine": machine, "base_url": base_url}
+    shown = re.sub(r"(/accounts/)[^/]+", r"\1<account>", base_url)  # Cloudflare's URL holds the account ID
+    return {"url_host": host, "machine": machine, "base_url": shown}
 
 
 def ollama_root(base_url: str) -> str | None:

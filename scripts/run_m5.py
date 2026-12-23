@@ -4,7 +4,7 @@
   python scripts/run_m5.py b        # writer, 62 rows -> eval_runs/m5/v1_r2_test.jsonl
   python scripts/run_m5.py c        # decider, 62 rows -> eval_runs/m5/router_r2_decisions.jsonl (+ router_r2_test.jsonl)
   python scripts/run_m5.py c2-inputs  # no API call: passages the rerun would send (D50 mapping)
-  python scripts/run_m5.py c2       # router rerun with D50 passages -> router_r2_mapped_*.jsonl (old C files are kept)
+  python scripts/run_m5.py c2       # router rerun with D50 passages -> router_r2_mapped_cf_*.jsonl (older C files are kept)
   python scripts/run_m5.py judge    # frozen judge on answered answerable rows of A, B, C -> eval_runs/m5/judge.jsonl
 
 Every LLM call goes through core.llm (cache on). Each step is resumable; a daily limit or transport failure stops it
@@ -44,8 +44,9 @@ B_PATH = OUT / "v1_r2_test.jsonl"
 C_DECISIONS = OUT / "router_r2_decisions.jsonl"
 C_PATH = OUT / "router_r2_test.jsonl"
 JUDGE_PATH = OUT / "judge.jsonl"
-C2_DECISIONS = OUT / "router_r2_mapped_decisions.jsonl"  # D50 rerun of System C
-C2_PATH = OUT / "router_r2_mapped_test.jsonl"
+C2_DECISIONS = OUT / "router_r2_mapped_cf_decisions.jsonl"  # D50 rerun of System C, on Cloudflare (D58)
+C2_PATH = OUT / "router_r2_mapped_cf_test.jsonl"
+C2_GROQ_DECISIONS = OUT / "router_r2_mapped_decisions.jsonl"  # the 46 Groq decisions: agreement only (D58)
 DATASET = ROOT / "data" / "real_questions.json"
 ROUTER_PROMPT_SHA_PREFIX_FILE = ROOT / "eval_runs" / "m3" / "router_decisions.jsonl"
 
@@ -272,7 +273,8 @@ def run_c(items, select=first_five, decisions_path: Path = C_DECISIONS, c_path: 
             block = passages(chunks)
             missing = q.missing_info if turn == 2 else None
             est = len(router.build_messages(turn, q.question, block, missing)[1]["content"]) // 3 + 1100
-            pacer.wait(est)
+            if get_role(role).provider == "groq":
+                pacer.wait(est)
             decision, err = None, None
             for wait in (0,) + INFRA_BACKOFF_ROUNDS_S:
                 if wait:

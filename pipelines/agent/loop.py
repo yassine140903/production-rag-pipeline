@@ -20,6 +20,7 @@ from typing import Any, Callable
 
 import openai
 
+from core import config
 from core.llm import LLMResult, Usage
 from pipelines.agent.tools import ANSWER, ASK, DECLINE, SEARCH, tool_schemas
 from pipelines.agent.validator import Check, action_text, implied_action, validate
@@ -28,6 +29,7 @@ from pipelines.retrieval_v2.passages import map_to_paragraphs
 from pipelines.router.router import format_passages
 
 PROMPTS = {1: Path("prompts/agent_decider_v3.md"), 2: Path("prompts/agent_decider_v3_turn2.md")}
+PROMPTS_V1 = {1: Path("prompts/agent_decider_v1.md"), 2: Path("prompts/agent_decider_v1_turn2.md")}  # D58 rerun
 MAX_DECISIONS = 3
 CHUNKS_PER_SEARCH = 5
 MAX_PARENTS = 5
@@ -46,18 +48,22 @@ def clean_query(query: str) -> str:
     return out if re.search(r"\w", out) else query
 
 
-def load_system_prompt(turn: int) -> str:
-    return PROMPTS[turn].read_text(encoding="utf-8").strip()
+def _prompt_path(turn: int, version: str) -> Path:
+    return {"v3": PROMPTS, "v1": PROMPTS_V1}[version][turn]
 
 
-def prompt_sha256(turn: int) -> str:
+def load_system_prompt(turn: int, version: str = "v3") -> str:
+    return _prompt_path(turn, version).read_text(encoding="utf-8").strip()
+
+
+def prompt_sha256(turn: int, version: str = "v3") -> str:
     """Of the text with LF line endings, so a Windows checkout does not change it."""
-    return hashlib.sha256(PROMPTS[turn].read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return hashlib.sha256(_prompt_path(turn, version).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def build_messages(turn: int, question: str, missing_info: str | None, shown: list, searches_left: int,
                    no_new: bool = False, searches: list[tuple[str, bool]] | None = None,
-                   asked: str | None = None) -> list[dict]:
+                   asked: str | None = None, version: str = "v3") -> list[dict]:
     """`searches` = every earlier query of this question, the code's first one included, with whether it found new
     passages (D50). `asked` = on turn 2, the question the agent asked (the endpoint has it; eval rows do not)."""
     user = f"Question:\n{question}\n\n"
@@ -74,7 +80,7 @@ def build_messages(turn: int, question: str, missing_info: str | None, shown: li
         lines = "\n".join(f"- {query} ({'found new passages' if found else 'no new passages'})" for query, found in searches)
         user += f"Earlier searches:\n{lines}\n\n"
     user += f"Searches left: {searches_left}"
-    return [{"role": "system", "content": load_system_prompt(turn)}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": load_system_prompt(turn, version)}, {"role": "user", "content": user}]
 
 
 def _articles(chunks: list) -> list[int]:
@@ -143,7 +149,9 @@ class AgentResult:
 
 
 def run_agent(question: str, search: Any, decide_llm: Callable, write_llm: Callable, turn: int = 1,
-              missing_info: str | None = None, asked: str | None = None) -> AgentResult:
+              missing_info: str | None = None, asked: str | None = None, version: str | None = None) -> AgentResult:
+    """`version` = prompt and form; None = the frozen one (D59)."""
+    version = version or config.AGENT_FORM_VERSION
     if turn == 2 and not missing_info:
         raise ValueError("turn 2 needs missing_info")
     full_question = question
@@ -156,11 +164,11 @@ def run_agent(question: str, search: Any, decide_llm: Callable, write_llm: Calla
     last_valid: Check | None = None
     for n in range(1, MAX_DECISIONS + 1):
         left = MAX_DECISIONS - n
-        messages = build_messages(turn, question, missing_info, shown, left, no_new, searches, asked)
-        tools = tool_schemas(turn)
+        messages = build_messages(turn, question, missing_info, shown, left, no_new, searches, asked, version)
+        tools = tool_schemas(turn, version)
         res = _call(decide_llm, messages, tools)
         calls = [_call_record(res)]
-        check = validate(res, turn, left, shown, lenient=out.retries > 0)
+        check = validate(res, turn, left, shown, lenient=out.retries > 0, version=version)
         replies = [_reply(res, check)]
         status = "ok"
         if check.form_ok:
@@ -169,7 +177,7 @@ def run_agent(question: str, search: Any, decide_llm: Callable, write_llm: Calla
             out.retries = 1
             res = _call(decide_llm, _retry_messages(messages, check.reason), tools)
             calls.append(_call_record(res))
-            check = validate(res, turn, left, shown, lenient=True)
+            check = validate(res, turn, left, shown, lenient=True, version=version)
             replies.append(_reply(res, check))
             status = "retried"
             if check.form_ok:

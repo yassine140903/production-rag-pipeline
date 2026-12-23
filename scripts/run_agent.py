@@ -3,7 +3,8 @@
   python scripts/run_agent.py debug    # local Nemotron, stub writer, 3 rows -> eval_runs/m6/debug_local_v3.jsonl
   python scripts/run_agent.py check    # hosted decider, 3 rows: format check before pass 3 -> format_check_v3.jsonl
   python scripts/run_agent.py tune     # hosted decider, 20 tuning rows, decisions only -> eval_runs/m6/agent_dev_v3.jsonl
-  python scripts/run_agent.py report   # eval_runs/m6/TUNING_AGENT_PASS3.md (no LLM calls)
+  python scripts/run_agent.py tune-v1  # prompt v1 and its form on the same rows (D59, pass 1's schema) -> agent_dev_v1_cf_strict.jsonl
+  python scripts/run_agent.py report   # "Pass 4" section of eval_runs/m6/TUNING_AGENT.md (no LLM calls)
 The files of passes 1 and 2 are never written again.
 
 `check` stops (exit 1) when 2 or more of its rows have a reply rejected for its format; then fix the tool schema only,
@@ -34,13 +35,14 @@ from core.llm import DailyLimitReached, LLMResult, TransportError, Usage, call_l
 from pipelines.agent import loop
 from pipelines.agent.search import V2Search
 from pipelines.agent.tools import tool_schemas
-from pipelines.evaluation.v1_runner import Pacer
-from scripts.run_m5 import DATASET, append, build_v2, cached, read_jsonl
+from scripts.run_m5 import DATASET, append, build_v2, read_jsonl
 
 OUT = ROOT / "eval_runs" / "m6"
 TUNE_PATH = OUT / "agent_dev_v1.jsonl"
 TUNE_V2_PATH = OUT / "agent_dev_v2.jsonl"
 TUNE_V3_PATH = OUT / "agent_dev_v3.jsonl"
+V1_CF_PATH = OUT / "agent_dev_v1_cf.jsonl"  # M6f, lenient schema: not written again
+V1_STRICT_PATH = OUT / "agent_dev_v1_cf_strict.jsonl"  # pass 4 (D59)
 FORMAT_PATH = OUT / "format_check_v3.jsonl"
 DEBUG_PATH = OUT / "debug_local_v3.jsonl"
 FORMAT_ROWS = ("Q026", "Q046b", "Q056")
@@ -66,8 +68,8 @@ def stub_writer(messages) -> LLMResult:
                      cache_hit=True, provider="stub", model="stub")
 
 
-def schema_sha256() -> str:
-    return hashlib.sha256(json.dumps(tool_schemas(1), sort_keys=True).encode()).hexdigest()
+def schema_sha256(form: str = "v3") -> str:
+    return hashlib.sha256(json.dumps(tool_schemas(1, form), sort_keys=True).encode()).hexdigest()
 
 
 def version() -> tuple[str, str]:
@@ -78,27 +80,28 @@ def of_this_version(rec: dict) -> bool:
     return (rec.get("prompt_sha256"), rec.get("schema_sha256")) == version()
 
 
-def record(q, result: loop.AgentResult) -> dict:
+def record(q, result: loop.AgentResult, form: str = "v3") -> dict:
     rec = result.to_dict()
     if rec["writer"]:
         rec["writer"].pop("context")
     return {"id": q.id, "question": q.question, "expected_action": q.expected_action,
             "relevant": sorted({article_number(a) for a in q.relevant_articles}), **rec,
-            "prompt_sha256": loop.prompt_sha256(1), "schema_sha256": schema_sha256(), "ts": time.time()}
+            "prompt_sha256": loop.prompt_sha256(1, form), "schema_sha256": schema_sha256(form), "form_version": form,
+            "ts": time.time()}
 
 
-def run(path: Path, rows: list, decide_llm, search) -> None:
+def run(path: Path, rows: list, decide_llm, search, form: str = "v3") -> None:
     done = {r["id"] for r in read_jsonl(path)}
     finished = len([q for q in rows if q.id in done])
     for q in rows:
         if q.id in done:
             continue
         try:
-            result = loop.run_agent(q.question, search, decide_llm, stub_writer)
+            result = loop.run_agent(q.question, search, decide_llm, stub_writer, version=form)
         except (DailyLimitReached, TransportError) as e:
             print(f"STOP on {q.id}: {e}. {finished}/{len(rows)} rows done; rerun resumes from the cache.")
             return
-        append(path, record(q, result))
+        append(path, record(q, result, form))
         finished += 1
         print(f"  {q.id}: expected {action_class(q.expected_action):8s} -> {result.action} "
               f"({len(result.decisions)} decisions, {result.api_calls} calls, retries {result.retries}, "
@@ -155,27 +158,17 @@ def local_decider(messages, tools) -> LLMResult:
     return call_llm("decider_local", messages, tools=tools, timeout=300.0)
 
 
-def hosted_decider():
-    pacer = Pacer()
-
-    def decide(messages, tools) -> LLMResult:
-        if cached("decider_hosted", messages, tools):
-            return call_llm("decider_hosted", messages, tools=tools)
-        est = len(json.dumps(messages)) // 4 + len(json.dumps(tools)) // 4 + 500
-        pacer.wait(est)
-        res = call_llm("decider_hosted", messages, tools=tools)
-        pacer.record(res.usage.total_tokens or est)
-        return res
-
-    return decide
+def hosted_decider(messages, tools) -> LLMResult:
+    """No pacing: Cloudflare has no per-minute token cap in reach, and core.llm stops at the daily neuron limit."""
+    return call_llm("decider_hosted", messages, tools=tools)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["debug", "check", "tune", "report"])
+    ap.add_argument("step", choices=["debug", "check", "tune", "tune-v1", "report"])
     step = ap.parse_args().step
     if step == "report":
-        from scripts.report_agent_v3 import write_report
+        from scripts.report_agent_v4 import write_report
         write_report()
         return
     if step == "tune":
@@ -187,11 +180,14 @@ def main() -> None:
         run(DEBUG_PATH, tuning_rows(DEBUG), local_decider, search)
     elif step == "check":
         print(f"format check: {get_role('decider_hosted').resolved_model()}, prompt {loop.prompt_sha256(1)[:12]}")
-        raise SystemExit(format_check(FORMAT_PATH, hosted_decider(), search))
+        raise SystemExit(format_check(FORMAT_PATH, hosted_decider, search))
+    elif step == "tune-v1":
+        print(f"tune v1: {get_role('decider_hosted').resolved_model()}, prompt {loop.prompt_sha256(1, 'v1')[:12]}")
+        run(V1_STRICT_PATH, tuning_rows(TUNING), hosted_decider, search, form="v1")
     else:
         print(f"tune: {get_role('decider_hosted').resolved_model()}, prompt {loop.prompt_sha256(1)[:12]}")
         adopt_check_rows(FORMAT_PATH, TUNE_V3_PATH)
-        run(TUNE_V3_PATH, tuning_rows(TUNING), hosted_decider(), search)
+        run(TUNE_V3_PATH, tuning_rows(TUNING), hosted_decider, search)
 
 
 if __name__ == "__main__":

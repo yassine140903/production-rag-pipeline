@@ -175,8 +175,11 @@ def write_report() -> None:
 
     path = OUT / "TUNING_AGENT.md"
     previous = path.read_text(encoding="utf-8")
+    previous, later_mark, later = previous.partition("\n## Pass 3")  # a later pass's section is kept
     head, _, tail = previous.partition(MARK)
     _, mark, notes = tail.partition(NOTES)
     text = head.rstrip("\n") + "\n\n" + "\n".join(md).rstrip("\n") + "\n" + mark + notes
+    if later_mark:
+        text = text.rstrip("\n") + "\n" + later_mark + later
     path.write_text(text, encoding="utf-8")
     print(f"wrote {path}: {correct}/{n} correct, near-miss asked {near_asked}/3, D53 {verdict}")

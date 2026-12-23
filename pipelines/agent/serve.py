@@ -102,7 +102,8 @@ class AgentService:
         turn = 2 if reply is not None else 1
         trace: dict = {"trace_id": uuid.uuid4().hex, "ts": time.time(), "turn": turn,
                        "request": {"question": question, "asked": asked, "reply": reply},
-                       "prompt_sha256": loop.prompt_sha256(turn)}
+                       "form_version": C.AGENT_FORM_VERSION,
+                       "prompt_sha256": loop.prompt_sha256(turn, C.AGENT_FORM_VERSION)}
         start = time.perf_counter()
         try:
             response = self._serve(question, turn, asked, reply, trace)

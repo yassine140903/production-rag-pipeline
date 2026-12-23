@@ -57,6 +57,8 @@ class FakeClient:
 def env(tmp_path, monkeypatch):
     monkeypatch.setenv("LLM_CACHE_PATH", str(tmp_path / "cache.sqlite"))
     monkeypatch.setenv("GROQ_API_KEY", "test-key")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test-token")
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test-account")
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("LOCAL_LLM_BASE_URL", "http://localhost:11434/v1")
     monkeypatch.setenv("DECIDER_LOCAL_MODEL", "local-decider")
@@ -92,7 +94,7 @@ MSGS = [{"role": "user", "content": "hi"}]
 def test_role_defaults():
     w = config.get_role("writer")
     assert (w.provider, w.resolved_model(), w.params) == ("groq", "openai/gpt-oss-120b", {"reasoning_effort": "low"})
-    assert config.get_role("decider_hosted").resolved_model() == "openai/gpt-oss-20b"
+    assert config.get_role("decider_hosted").resolved_model() == "@cf/openai/gpt-oss-20b"
     assert config.get_role("judge_groq").resolved_model() == "qwen/qwen3.8-27b"
     assert config.get_role("judge_gemini").resolved_base_url().startswith("https://generativelanguage")
 
@@ -297,7 +299,7 @@ def test_role_params_and_model_override_sent(monkeypatch):
 # ------------------------------------------------------------------ reasoning effort (D28 / D28a)
 
 def test_effort_defaults_per_role():
-    assert config.get_role("decider_hosted").params == {"reasoning_effort": "low"}
+    assert config.get_role("decider_hosted").params == {"reasoning_effort": "low", "max_tokens": 4096}
     assert config.get_role("writer").params == {"reasoning_effort": "low"}
     assert config.get_role("decider_local").params == {"reasoning_effort": "none"}  # frozen, "D28a update"
     assert "reasoning_effort" not in config.get_role("judge_local").params  # local judge effort not decided
