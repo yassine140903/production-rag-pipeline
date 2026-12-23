@@ -1,7 +1,5 @@
 # M5: baselines on test
 
-**B: v1 + retrieval v2: 59/62 rows; missing (writer call pending): Q073 t1, Q074 t1, Q075 t1.**
-
 **C: router on retrieval v2 (input defect, rerun pending): 59/62 rows; missing (writer call pending): Q073 t1, Q074 t1, Q075 t1.**
 
 ## Actions
@@ -23,7 +21,7 @@ C's actions are end-to-end, not the router's choice alone: when the router chose
 | expected \ actual | answer | clarify | decline | invalid | n |
 |---|---|---|---|---|---|
 | answer | 28 | 0 | 7 | 0 | 35 |
-| clarify | 4 | 0 | 1 | 0 | 5 |
+| clarify | 6 | 0 | 2 | 0 | 8 |
 | decline | 7 | 0 | 5 | 0 | 12 |
 
 **C: router on retrieval v2 (input defect, rerun pending)**
@@ -60,9 +58,9 @@ C's actions are end-to-end, not the router's choice alone: when the router chose
 |---|---|---|---|
 | answer_single | 8/14 (57.1%) | 10/14 (71.4%) | 10/14 (71.4%) |
 | answer_multi | 17/21 (81.0%) | 18/21 (85.7%) | 18/21 (85.7%) |
-| clarify | 0/8 (0.0%) | 0/5 (0.0%) | 0/5 (0.0%) |
+| clarify | 0/8 (0.0%) | 0/8 (0.0%) | 0/5 (0.0%) |
 | decline | 10/12 (83.3%) | 5/12 (41.7%) | 7/12 (58.3%) |
-| all turn 1 | 35/55 (63.6%) | 33/52 (63.5%) | 35/52 (67.3%) |
+| all turn 1 | 35/55 (63.6%) | 33/55 (60.0%) | 35/52 (67.3%) |
 | clarify turn 2 | 5/7 (71.4%) | 5/7 (71.4%) | 5/7 (71.4%) |
 
 ## Declines by difficulty (turn 1, correct / expected declines)
@@ -79,7 +77,7 @@ C's actions are end-to-end, not the router's choice alone: when the router chose
 |---|---|---|---|
 | natural, turn 1 | 0/4 (0.0%) | 0/4 (0.0%) | 0/4 (0.0%) |
 | natural, turn 2 | 2/3 (66.7%) | 3/3 (100.0%) | 3/3 (100.0%) |
-| derived, turn 1 | 0/4 (0.0%) | 0/1 (0.0%) | 0/1 (0.0%) |
+| derived, turn 1 | 0/4 (0.0%) | 0/4 (0.0%) | 0/1 (0.0%) |
 | derived, turn 2 | 3/4 (75.0%) | 2/4 (50.0%) | 2/4 (50.0%) |
 
 ## Correctness (headline metric, D44)
@@ -162,7 +160,7 @@ Counted from the run records, so cached replays show the original call's tokens 
 | role | requests | tokens | p50 s | p95 s | n records |
 |---|---|---|---|---|---|
 | writer (A) | 62 | 179,404 | 1.29 | 18.18 | 62 |
-| writer (B) | 59 | 193,534 | 1.10 | 1.75 | 59 |
+| writer (B) | 62 | 200,309 | 1.09 | 1.75 | 62 |
 | decider (C) | 62 | 65,303 | 0.42 | 0.76 | 62 |
 | writer (C) | 0 | 0 | - | - | reuses B |
 | judge (A) | 30 | 115,306 | 1.44 | 2.43 | 30 |
@@ -171,7 +169,8 @@ Counted from the run records, so cached replays show the original call's tokens 
 
 ## Notes (hand-written, kept on rerun)
 
-- **B and C are 59/62.** Q073, Q074, Q075 turn 1 (all expected `clarify`) wait for the next writer quota day. Their actions can only be answer or decline (the writer cannot clarify; the router answered them), so they will count as wrong: turn-1 accuracy over 55 rows is **B 33/55 (60.0%), C 35/55 (63.6%)**, against A 35/55 (63.6%). Correctness, faithfulness and retrieval are complete: the three rows are not judged.
+- **B is complete (62/62, 23 Dec). C is still 59/62** (input defect, rerun pending). B's last three rows are Q073, Q074, Q075 turn 1 (all expected `clarify`): the writer declined Q073 and answered Q074 and Q075, so all three count as wrong. B turn-1 action accuracy over 55 rows is **33/55 (60.0%)**, against A 35/55 (63.6%). Clarify turn-1 rows are outside the correctness, faithfulness and retrieval metrics, so those B numbers did not change.
+- Side check, **not part of any metric** (`judge_clarify_t1_extra.jsonl`): the frozen judge on B's two answered clarify turn-1 answers, against the rows' key facts. Q074: correctness 4, faithfulness 5 (2/3 facts). Q075: correctness 1, faithfulness 2 (0/2 facts, one contradicted: the answer says GDPR protects only people in the Union).
 - **Declines got worse with better retrieval.** Correct declines: A 10/12, B 5/12, C 7/12; hard declines 4/4 -> 0/4 in both B and C. Likely reading, not tested: v2 puts more on-topic articles in the context, so the writer (and the router on 'answer') no longer abstains on questions whose deciding rule is outside the GDPR. A's hard-decline score may owe much to weak retrieval. n=4 hard.
 - **Router decisions did not move.** All 62 actions equal the M3 router run, although none of the passage lists is the same (62 live calls). No clarify in 62 decisions (known flaw of the frozen prompt, D10b note).
 - Router input: paragraph chunks only. Expansion hits were skipped on 62/62 rows and whole-article parent documents on 14/62. The M3 router input did include parent documents (35/62 rows).
