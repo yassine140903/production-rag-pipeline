@@ -1927,3 +1927,310 @@ Expected: answer_single, articles [12]. Writer context: [12, 15, 6, 32, 21]. Cal
 - v1 never asked for clarification: both clarify rows were answered. Its gain over "always answer" comes from declining (5/5 decline rows, at the cost of one answer row, Q037).
 - With the same prompt and code, the schema alone moved v1 on Cloudflare from 8/20 to 17/20 (format rejections 30 to 5, invalid rows 7 to 0).
 - 4 replies still came back as text with no tool call.
+
+## Hold-out (M6h, D48 / D60: frozen agent, run once)
+
+The 17 dev hold-out rows, prompt v1 with pass 1's schema, Cloudflare `@cf/openai/gpt-oss-20b`, effort low, decisions only, code at commit `4d76353`. Descriptive only (D60): nothing is tuned from it.
+
+**12/17 actions correct; always answering scores 14/17.**
+
+### Actions per category
+
+| category | agent | always answer |
+|---|---|---|
+| answer_single | 6/7 | 7/7 |
+| answer_multi | 5/7 | 7/7 |
+| decline | 1/3 | 0/3 |
+| clarify | 0/0 | 0/0 |
+| **all** | 12/17 | 14/17 |
+
+| expected \ agent | answer | clarify | decline | invalid |
+|---|---|---|---|---|
+| answer | 11 | 0 | 3 | 0 |
+| decline | 2 | 0 | 1 | 0 |
+
+### Against always answering
+
+- Better on 1: Q042
+- Worse on 3: Q034a, Q034c, Q048a
+
+### Every decline
+
+Recognised another law: 2 (Q034c wrongly, Q042 rightly). Ran out of searches: 1 (Q048a). Broken reply: 1 (Q034a: it had a search left, but both replies of step 2 were unreadable, so the code applied its no-searches-left rule to the first form, `fallback_form`).
+
+| row | expected | why it declined | correct |
+|---|---|---|---|
+| Q034a | answer | broken reply, then `fallback_form` | no |
+| Q034c | answer | recognised another law | no |
+| Q042 | decline | recognised another law | yes |
+| Q048a | answer | ran out of searches | no |
+
+### Labelled articles (14 rows, 26 labelled)
+
+|  | articles found | rows with at least one |
+|---|---|---|
+| agent, after the first search | 12/26 | 11/14 |
+| agent, after all searches | 13/26 | 11/14 |
+| agent, in the writer's context | 9/26 | 7/14 |
+| Better retrieval alone (its context, at most 5 articles) | 13/26 | 11/14 |
+
+The first search shows the decider 5 paragraph chunks (D50); Better retrieval's context is full parent articles. A row the agent declined has no writer context and counts as zero there.
+
+### Checks, retries, cost
+
+| count | hold-out |
+|---|---|
+| replies | 35 |
+| replies rejected for their format | 6 |
+| of which: no tool call | 1 |
+| of which: rejected by the provider | 0 |
+| rows with a format rejection | 4 |
+| retries | 5 |
+| forced decisions | 1 |
+| `fallback_form` rows | 2 |
+| invalid rows | 0 |
+| replies cut off (finish_reason `length`) | 0 |
+
+| repair rule | times |
+|---|---|
+| `article_number_from_text` | 6 |
+
+| per question (mean) | hold-out |
+|---|---|
+| decider calls | 2.06 |
+| tokens | 3,950 |
+| neurons | 75 |
+
+Total: 1,280 neurons.
+
+### Per row (hold-out)
+
+#### holdout Q015: correct (agent: answer)
+
+Question: If I use my employer's computer and network, does the GDPR still protect my data, or can the employer monitor everything I do?
+
+Expected: answer_multi, articles [5, 6]. Writer context: [88, 39, 3, 2, 11]. Better retrieval: [39, 3, 2, 88, 11]. Calls 1, tokens 1,627, neurons 31.
+
+- **Step 1** (searches left 2, new passages from Art. 39, 2, 11, 3, 88): **answer**, validator ok
+  - covered Art. 88: Does GDPR still protect data when using employer's computer/network?
+  - covered Art. 88: Can employer monitor everything I do?
+
+#### holdout Q016a: correct (agent: answer)
+
+Question: Does an employer decrypting and inspecting employees' encrypted web traffic fall under the GDPR, and under what conditions is it allowed?
+
+Expected: answer_multi, articles [4, 5, 6]. Writer context: [32, 88, 2, 40, 92]. Better retrieval: [32, 2, 40, 92, 4]. Calls 3, tokens 6,085, neurons 116.
+
+- **Step 1** (searches left 2, new passages from Art. 32, 40, 2, 92, 4): **search**, validator ok
+  - not_found: Does employer decrypt inspecting employees' encrypted web traffic fall under GDPR? | search_query: employer decrypting employees' encrypted web traffic GDPR
+  - not_found: Under what conditions is it allowed? | search_query: conditions allowed employer decrypting employees' encrypted web traffic GDPR
+  - query raw: `employer decrypting employees' encrypted web traffic GDPR` / cleaned: `employer decrypting employees' encrypted web traffic`
+- **Step 2** (searches left 1, new passages from Art. 88, 32, 90, 37, 34): **answer**, validator retried
+  - covered Art. 32: Does employer decrypting and inspecting employees' encrypted web traffic fall under the GDPR?
+  - covered Art. 88: Under what conditions is it allowed?
+  - errors: part 1: a covered part needs its article number; part 2: a covered part needs its article number
+
+#### holdout Q016b: WRONG (agent: answer)
+
+Question: What court decisions, regulator rulings or opinions exist on employer deep packet inspection, and what is the legal status of a Working Party opinion?
+
+Expected: decline, articles -. Writer context: [94, 78, 88, 64, 70]. Better retrieval: [78, 88, 94, 64, 70]. Calls 4, tokens 9,359, neurons 178.
+
+- **Step 1** (searches left 2, new passages from Art. 78, 94, 88, 64, 70): **search**, validator ok
+  - not_found: court decisions, regulator rulings or opinions on employer deep packet inspection | search_query: court decisions regulator rulings opinions employer deep packet inspection GDPR
+  - covered Art. 94: legal status of a Working Party opinion
+  - not_found: legal status of a Working Party opinion | search_query: legal status Working Party opinion GDPR
+  - query raw: `court decisions regulator rulings opinions employer deep packet inspection GDPR` / cleaned: `court decisions regulator rulings opinions employer deep packet inspection`
+- **Step 2** (searches left 1, new passages from Art. 64, 65, 88, 78, 70): **search**, validator retried
+  - not_found: court decisions, regulator rulings or opinions on employer deep packet inspection | search_query: employer deep packet inspection court decisions regulator rulings GDPR
+  - covered Art. 94: legal status of a Working Party opinion
+  - query raw: `employer deep packet inspection court decisions regulator rulings GDPR` / cleaned: `employer deep packet inspection court decisions regulator rulings`
+  - repairs: article_number_from_text
+  - errors: part 1: a covered part needs its article number
+- **Step 3** (searches left 0, new passages from Art. 88, 47, 61, 72, 58): **answer**, validator fallback_form
+  - not_found: court decisions, regulator rulings or opinions on employer deep packet inspection | search_query: employer deep packet inspection court decisions regulator rulings GDPR
+  - covered Art. 94: legal status of a Working Party opinion
+  - errors: exactly one tool call is required, got 0
+
+#### holdout Q017a: correct (agent: answer)
+
+Question: Is a random but persistent app installation ID, sent to the backend on each launch, personal data under GDPR?
+
+Expected: answer_single, articles [4]. Writer context: [4, 2, 32, 40, 3]. Better retrieval: [4, 2, 32, 40, 3]. Calls 2, tokens 3,265, neurons 61.
+
+- **Step 1** (searches left 2, new passages from Art. 4, 32, 2, 40, 3): **search**, validator ok
+  - not_found: Definition of personal data in GDPR Article 4 | search_query: GDPR Article 4 definition personal data
+  - not_found: Whether random persistent ID is personal data | search_query: random persistent app installation ID personal data GDPR
+  - query raw: `GDPR Article 4 definition personal data` / cleaned: `Article 4 definition personal data`
+- **Step 2** (searches left 1, new passages from Art. 4, 5): **answer**, validator ok
+  - covered Art. 4: Is a random but persistent app installation ID, sent to the backend on each launch, personal data under GDPR?
+  - repairs: article_number_from_text
+
+#### holdout Q017b: WRONG (agent: answer)
+
+Question: Does sending a persistent app ID for usage counting need user consent, or is a privacy-policy notice enough?
+
+Expected: decline, articles -. Writer context: [6, 7, 48, 8, 24]. Better retrieval: [7, 48, 6, 8, 24]. Calls 2, tokens 3,956, neurons 75.
+
+- **Step 1** (searches left 2, new passages from Art. 7, 48, 6, 8, 24): **search**, validator ok
+  - not_found: Does sending a persistent app ID for usage counting need user consent, or is a privacy-policy notice enough? | search_query: GDPR persistent app ID usage counting consent privacy policy notice
+  - query raw: `GDPR persistent app ID usage counting consent privacy policy notice` / cleaned: `persistent app ID usage counting consent privacy policy notice`
+- **Step 2** (searches left 1, new passages from Art. 7, 8, 6, 4): **answer**, validator ok
+  - covered Art. 6: Whether sending a persistent app ID for usage counting requires user consent or a privacy-policy notice is sufficient.
+  - covered Art. 7: The requirement for how consent must be obtained if used.
+  - repairs: article_number_from_text, article_number_from_text
+
+#### holdout Q018: correct (agent: answer)
+
+Question: A non-EU company refuses to delete my account because it says it can't verify I own it, and won't tell me how to verify. What can be done?
+
+Expected: answer_multi, articles [3, 11, 12, 77]. Writer context: [17, 12, 11, 46, 14]. Better retrieval: [17, 12, 11, 46, 14]. Calls 1, tokens 1,972, neurons 38.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 12, 11, 46, 14): **answer**, validator ok
+  - covered Art. 17: Right to deletion under Article 17
+  - covered Art. 12: Controller must facilitate exercise of rights under Article 12
+  - covered Art. 12: Controller cannot refuse to act unless it cannot identify the data subject
+
+#### holdout Q029a: correct (agent: answer)
+
+Question: When a controller refuses my erasure request by citing the legal-claims exception, does it have to tell me its reasons?
+
+Expected: answer_single, articles [12]. Writer context: [12, 17, 19, 18, 49]. Better retrieval: [17, 19, 12, 18, 49]. Calls 2, tokens 4,015, neurons 75.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 19, 12, 18, 49): **search**, validator ok
+  - not_found: Does the controller have to provide its reasons when refusing an erasure request based on the legal-claims exception? | search_query: GDPR controller must provide reasons for refusing erasure request legal claims exception
+  - query raw: `GDPR controller must provide reasons for refusing erasure request legal claims exception` / cleaned: `controller must provide reasons for refusing erasure request legal claims exception`
+- **Step 2** (searches left 1, new passages from Art. 17, 18, 12, 61): **answer**, validator ok
+  - covered Art. 12: Whether the controller must provide reasons for refusing an erasure request citing the legal-claims exception.
+
+#### holdout Q029b: correct (agent: answer)
+
+Question: How strong a basis does a controller need to rely on the legal-claims exception to refuse erasure?
+
+Expected: answer_single, articles [17]. Writer context: [18, 17, 19, 12, 14]. Better retrieval: [18, 17, 19, 12, 14]. Calls 1, tokens 1,876, neurons 36.
+
+- **Step 1** (searches left 2, new passages from Art. 17, 18, 19, 12, 14): **answer**, validator ok
+  - covered Art. 18: The basis a controller must rely on to refuse erasure under the legal-claims exception
+
+#### holdout Q033: correct (agent: answer)
+
+Question: A coworker took my phone number from our company's internal system and texted me privately without my consent. Is that a breach of my personal data?
+
+Expected: answer_multi, articles [5, 29]. Writer context: [6, 32, 9, 34, 38]. Better retrieval: [6, 9, 34, 38, 32]. Calls 2, tokens 3,962, neurons 79.
+
+- **Step 1** (searches left 2, new passages from Art. 6, 9, 34, 38, 32): **answer**, validator retried
+  - covered Art. 6: Determine if coworker's action constitutes a breach of personal data under GDPR
+  - covered Art. 32: Determine if coworker's action violates the controller's obligations to ensure lawful processing
+  - repairs: article_number_from_text, article_number_from_text
+  - errors: part 2: Article 33 was not shown to you; shown: [6, 9, 32, 34, 38]
+
+#### holdout Q034a: WRONG (agent: decline)
+
+Question: If a non-EU company's breach affects even a few users living in the EU, do the GDPR breach-notification duties to the regulator and to users apply?
+
+Expected: answer_multi, articles [3, 33, 34]. Writer context: -. Better retrieval: [3, 2, 84, 39, 27]. Calls 3, tokens 5,373, neurons 102.
+
+- **Step 1** (searches left 2, new passages from Art. 3, 84, 39, 27, 2): **search**, validator ok
+  - not_found: Whether GDPR breach notification duties apply to non-EU company affecting EU users | search_query: GDPR breach notification duties non-EU company EU users
+  - query raw: `GDPR breach notification duties non-EU company EU users` / cleaned: `breach notification duties non-EU company EU users`
+- **Step 2** (searches left 1, new passages from Art. 33, 47, 3, 27): **decline**, validator fallback_form
+  - not_found: Whether GDPR breach notification duties apply to non-EU company affecting EU users | search_query: GDPR breach notification duties non-EU company EU users
+  - text: Whether GDPR breach notification duties apply to non-EU company affecting EU users
+  - errors: part 1: a covered part needs its article number; the arguments are not a valid JSON object (invalid JSON: Expecting ',' delimiter)
+
+#### holdout Q034b: correct (agent: answer)
+
+Question: If a controller rated a breach as 'limited' internally and notified nobody, can that count against it in an investigation, or is it fine if the risk later proves to be below the threshold?
+
+Expected: answer_multi, articles [33, 83]. Writer context: [33, 34, 82, 83]. Better retrieval: [33, 34, 82, 83]. Calls 1, tokens 1,609, neurons 32.
+
+- **Step 1** (searches left 2, new passages from Art. 33, 34, 82): **answer**, validator ok
+  - covered Art. 33: Whether internal rating 'limited' and not notifying counts against investigation
+  - covered Art. 33: Whether risk later below threshold makes it fine
+
+#### holdout Q034c: WRONG (agent: decline)
+
+Question: As an EU user affected by the breach, is it better to complain to my national data protection authority or wait for a possible class action?
+
+Expected: answer_multi, articles [77, 80, 82]. Writer context: -. Better retrieval: [56, 77, 51, 33, 60]. Calls 2, tokens 3,524, neurons 68.
+
+- **Step 1** (searches left 2, new passages from Art. 56, 77, 51, 60, 34): **search**, validator ok
+  - not_found: Rule regarding class action for data breach | search_query: GDPR class action data breach
+  - query raw: `GDPR class action data breach` / cleaned: `class action data breach`
+- **Step 2** (searches left 1, new passages from Art. 4, 33, 34, 70): **decline**, validator ok
+  - other_law: whether it is better to complain to national data protection authority or wait for a class action
+  - text: The GDPR does not provide guidance on choosing between filing a complaint with a supervisory authority and waiting for a class action. This is a matter of national law and legal strategy, not covered by the GDPR.
+
+#### holdout Q042: correct (agent: decline)
+
+Question: For a thesis on CCPA: do low-tech companies like food, manufacturing or retail hold consumer personal data, and where should I start?
+
+Expected: decline, articles -. Writer context: -. Better retrieval: [16, 15, 21, 13, 2]. Calls 2, tokens 3,370, neurons 64.
+
+- **Step 1** (searches left 2, new passages from Art. 16, 15, 21, 13, 2): **search**, validator ok
+  - not_found: Does low-tech companies like food, manufacturing or retail hold consumer personal data? | search_query: CCPA low-tech companies personal data hold
+  - not_found: Where to start for thesis on CCPA? | search_query: CCPA thesis research starting points
+  - query raw: `CCPA low-tech companies personal data hold` / cleaned: `CCPA low-tech companies personal data hold`
+- **Step 2** (searches left 1, new passages from Art. 15, 5, 38, 21, 11): **decline**, validator ok
+  - other_law: Does low-tech companies like food, manufacturing or retail hold consumer personal data?
+  - other_law: Where should I start for thesis on CCPA regarding these companies?
+  - text: The GDPR articles provided do not address the CCPA or the specific question about low-tech companies holding consumer personal data under CCPA. Therefore the GDPR cannot answer this question.
+
+#### holdout Q048a: WRONG (agent: decline)
+
+Question: Can a public body refuse an access request for audio recordings about me because their file format 'can't be shared externally', and must it convert them into a format I can use?
+
+Expected: answer_single, articles [15]. Writer context: -. Better retrieval: [12, 15, 89, 9, 7]. Calls 3, tokens 5,916, neurons 113.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 15, 89, 9, 7): **search**, validator ok
+  - not_found: rule about refusal to share due to file format not being shareable | search_query: GDPR access request refusal file format shareable
+  - query raw: `GDPR access request refusal file format shareable` / cleaned: `access request refusal file format shareable`
+- **Step 2** (searches left 1, new passages from Art. 61, 12, 15): **search**, validator ok
+  - not_found: Whether a public body can refuse an access request for audio recordings because the file format cannot be shared externally | search_query: public body refuse access request audio recordings file format cannot be shared externally GDPR
+  - not_found: Whether the public body must convert audio recordings into a usable format for the data subject | search_query: must convert audio recordings into a usable format GDPR access request
+  - query raw: `public body audio recordings format refusal GDPR` / cleaned: `public body audio recordings format refusal`
+- **Step 3** (searches left 0, new passages from Art. 41, 86, 12, 37, 61): **decline**, validator forced
+  - not_found: whether a public body can refuse an access request because the file format cannot be shared externally | search_query: GDPR public body refuse access request file format cannot be shared
+  - not_found: whether the public body must convert audio recordings into a user-friendly format | search_query: GDPR convert audio recordings format for data subject access
+  - text: whether a public body can refuse an access request because the file format cannot be shared externally
+  - errors: no searches left; your form requires `decline`
+
+#### holdout Q048b: correct (agent: answer)
+
+Question: If a public body won't properly answer my access request, can I take it to the data protection regulator?
+
+Expected: answer_single, articles [77]. Writer context: [77, 58, 86, 79, 66]. Better retrieval: [58, 86, 79, 77, 66]. Calls 1, tokens 1,557, neurons 29.
+
+- **Step 1** (searches left 2, new passages from Art. 58, 86, 79, 77, 66): **answer**, validator ok
+  - covered Art. 77: Whether you can take a public body to the data protection regulator if it doesn't properly answer an access request
+
+#### holdout Q062: correct (agent: answer)
+
+Question: When an access request asks for CCTV footage that also shows other people, must the controller edit them out, or can it refuse by saying it lacks the technology to edit the footage?
+
+Expected: answer_single, articles [15]. Writer context: [12, 29, 19, 15, 34]. Better retrieval: [12, 29, 19, 15, 34]. Calls 3, tokens 6,044, neurons 115.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 29, 19, 15, 34): **search**, validator ok
+  - not_found: Rule about controller's obligation to edit CCTV footage to protect other people's personal data when responding to an access request | search_query: GDPR controller edit CCTV footage other people access request
+  - query raw: `GDPR controller edit CCTV footage other people access request` / cleaned: `controller edit CCTV footage other people access request`
+- **Step 2** (searches left 1, new passages from Art. 12, 13, 14, 15, 30): **answer**, validator retried
+  - covered Art. 12: must controller edit CCTV footage or can it refuse due to lack of tech?
+  - errors: part 1: a covered part needs its article number
+
+#### holdout Q079: correct (agent: answer)
+
+Question: Can a public body refuse my access request because the records about me might embarrass it?
+
+Expected: answer_single, articles [15]. Writer context: [12, 57, 17, 58, 89]. Better retrieval: [12, 57, 17, 58, 89]. Calls 2, tokens 3,632, neurons 68.
+
+- **Step 1** (searches left 2, new passages from Art. 12, 57, 17, 58, 89): **search**, validator ok
+  - not_found: Rule allowing a public body to refuse a data subject's access request because the records might embarrass the body | search_query: public body refuse access request embarrassment GDPR
+  - query raw: `public body refuse access request embarrassment GDPR` / cleaned: `public body refuse access request embarrassment`
+- **Step 2** (searches left 1, new passages from Art. 86, 61, 12, 57): **answer**, validator ok
+  - covered Art. 12: Whether a public body can refuse an access request because records might embarrass it
+
+### Hold-out notes
+- The agent is below always answering (12/17 against 14/17): it declined 3 answer rows and answered 2 of the 3 decline rows. The hold-out has 3 decline rows and no clarify row, so it says little about declining.
+- On the tuning rows the same agent got 5/5 decline rows; here 1/3. With numbers this small that is not a measured gap, but 17/20 should not be read as the expected level.
+- Q016b was answered through `fallback_form` (its last reply had no tool call).
+- Q048a's labelled article (15) was in the first search's passages, and the agent still searched twice and declined.
