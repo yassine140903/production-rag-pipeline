@@ -12,9 +12,9 @@ Ask a question about the GDPR in everyday language and get an answer that cites 
 
 This page is the short version. [How it works](docs/HOW_IT_WORKS.md) explains every part: design choices, tuning, full results and failure analysis.
 
-![Screen recording of the test page with the Agent selected. "Can they keep it?" is typed and sent. The answer says data may be kept only as long as necessary, cites Article 5, and lists one search: the question itself. No clarification is asked.](docs/images/clarification.gif)
+![Screen recording of the test page with the Agent selected. "Are they allowed to do that?" is sent, and the agent asks which action is meant. The reply "My old gym still has a copy of my ID two years after I left." is sent. The answer says the gym is generally not allowed to keep the copy, and cites Article 5.](docs/images/clarification.gif)
 
-*The agent answers a vague question from Article 5. Waiting time is shortened.*
+*The agent asks for a missing fact, then answers. Waiting time is shortened.*
 
 ## Try it
 
