@@ -363,7 +363,7 @@ The Baseline declined all 4 hard questions correctly, and Better retrieval none.
 
 ### Clarification
 
-No system asked on any of the 8 questions that needed it. The agent asked twice on other questions, and both times it asked for a legal view or an opinion, not for a fact. In manual use, it did ask when a question was very vague ("Can they keep it?").
+No system asked on any of the 8 questions that needed it. The agent asked twice on other questions, and both times it asked for a legal view or an opinion, not for a fact. In manual use it was not consistent on very vague questions: it asked on "Can they really do this with my information?" but answered "Can they keep it?" at once, from Article 5.
 
 ## 13. Serving and monitoring
 
