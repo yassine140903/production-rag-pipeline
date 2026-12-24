@@ -3,10 +3,9 @@
 import time
 from typing import Callable, List, Optional
 from dataclasses import dataclass, field
-from openai import OpenAI
 from models.eval_sample import EvalDataset, EvalSample
 from pipelines.evaluation.retrieval_metrics import compute_retrieval_metrics
-from pipelines.evaluation.generation_metrics import compute_generation_metrics
+from pipelines.evaluation.generation_metrics import Judge, compute_generation_metrics
 
 
 @dataclass
@@ -48,7 +47,7 @@ class EvalHarness:
     Args:
         pipeline_fn: Callable that takes a query string and returns PipelineOutput.
         k: Cutoff for retrieval metrics.
-        judge_client: Optional OpenAI client for LLM-as-judge. If None, generation
+        judge_client: Optional judge (generation_metrics.Judge). If None, generation
                       metrics are skipped.
     """
 
@@ -56,7 +55,7 @@ class EvalHarness:
         self,
         pipeline_fn: Callable[[str], PipelineOutput],
         k: int = 5,
-        judge_client: OpenAI = None,
+        judge_client: Judge = None,
     ):
         self.pipeline_fn = pipeline_fn
         self.k = k

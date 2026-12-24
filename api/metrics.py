@@ -64,6 +64,11 @@ JUDGE_FAITHFULNESS = Histogram(
     buckets=[1, 2, 3, 4, 5],
 )
 
+JUDGE_FAILURES = Counter(
+    "gdpr_judge_failure_total",
+    "Background judge calls that failed",
+)
+
 JUDGE_DIAGNOSIS = Counter(
     "gdpr_judge_diagnosis_total",
     "Failure diagnosis from feedback loop",

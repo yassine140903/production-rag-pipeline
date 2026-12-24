@@ -2,7 +2,7 @@
 
 Uses the existing QueryPipeline, pipeline adapter, EvalHarness and retrieval
 metrics unchanged. The real GDPRGenerator runs (same context assembly and
-prompt template as v1), but its call_with_retry is replaced by a recorder that
+prompt template as v1), but its call_llm is replaced by a recorder that
 captures the exact messages and makes no API call. Generation runs after
 reranking and does not affect retrieved sources. The harness gets no judge
 client, so generation metrics are skipped.
@@ -19,6 +19,7 @@ import sys
 import json
 from dataclasses import asdict
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -47,10 +48,10 @@ prompts = {}
 _current = {"question": None}
 
 
-def _record_call(client, **kwargs):
-    """Stands in for call_with_retry: records the messages, no API call."""
-    prompts[_current["question"]] = kwargs["messages"]
-    return ""
+def _record_call(role, messages, **kwargs):
+    """Stands in for call_llm: records the messages, no API call."""
+    prompts[_current["question"]] = messages
+    return SimpleNamespace(text="-", model_error=None, finish_reason="stop")
 
 
 def _p95(values):
@@ -68,7 +69,7 @@ def main():
         es_client=Elasticsearch("http://localhost:9201"),
         embedder=Embedder(),
     )
-    generator_module.call_with_retry = _record_call
+    generator_module.call_llm = _record_call
     real_generate = pipeline.generator.generate
 
     def recording_generate(question, context):

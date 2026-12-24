@@ -1,7 +1,7 @@
 import threading
 import logging
 from pipelines.evaluation.generation_metrics import score_faithfulness
-from api.metrics import JUDGE_TRIGGER_COUNT, JUDGE_FAITHFULNESS, JUDGE_DIAGNOSIS
+from api.metrics import JUDGE_TRIGGER_COUNT, JUDGE_FAITHFULNESS, JUDGE_DIAGNOSIS, JUDGE_FAILURES
 
 logger = logging.getLogger(__name__)
 
@@ -30,14 +30,19 @@ def _run_judge(context: str, answer: str):
         )
 
     except Exception as e:
-        logger.error(f"Feedback loop failed: {e}")
+        JUDGE_FAILURES.inc()
+        logger.error(f"Feedback loop failed: {type(e).__name__}: {e}")
 
 
 def maybe_trigger_judge(reranker_score: float, context: str, answer: str):
     if reranker_score is not None and reranker_score < RERANKER_THRESHOLD:
-        thread = threading.Thread(
-            target=_run_judge,
-            args=(context, answer),
-            daemon=True,
-        )
-        thread.start()
+        try:
+            thread = threading.Thread(
+                target=_run_judge,
+                args=(context, answer),
+                daemon=True,
+            )
+            thread.start()
+        except Exception as e:  # e.g. no thread can be started: the answer still goes out
+            JUDGE_FAILURES.inc()
+            logger.error(f"Feedback loop could not start: {type(e).__name__}: {e}")

@@ -1,15 +1,14 @@
 """Run end-to-end evaluation against live infrastructure."""
 
 import json
-import os
 from dataclasses import asdict
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from elasticsearch import Elasticsearch
-from openai import OpenAI
 
 from core.embedder import Embedder
 from pipelines.query.pipeline import QueryPipeline
+from pipelines.evaluation.generation_metrics import hosted_judge
 from pipelines.evaluation.pipeline_adapter import make_pipeline_fn
 from pipelines.evaluation.eval_harness import EvalHarness
 from pipelines.evaluation.dataset_loader import load_eval_dataset
@@ -31,14 +30,8 @@ def main():
     pipeline = QueryPipeline(qdrant_client=qdrant, es_client=es, embedder=embedder)
     pipeline_fn = make_pipeline_fn(pipeline)
 
-    # 4. Judge client (Mistral)
-    judge_client = OpenAI(
-        base_url="https://api.mistral.ai/v1",
-        api_key=os.environ["MISTRAL_API_KEY"],
-    )
-
     # 5. Run evaluation
-    harness = EvalHarness(pipeline_fn=pipeline_fn, k=5, judge_client=judge_client)
+    harness = EvalHarness(pipeline_fn=pipeline_fn, k=5, judge_client=hosted_judge)
     result = harness.run(dataset, tier="gold")
 
     # 6. Print results

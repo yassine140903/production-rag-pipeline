@@ -2,6 +2,7 @@
 
 import json
 import pytest
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 from pipelines.evaluation.generation_metrics import (
     score_faithfulness,
@@ -13,14 +14,8 @@ from pipelines.evaluation.generation_metrics import (
 
 
 def _mock_client(response_content):
-    """Create a mock OpenAI client that returns a fixed response."""
-    client = MagicMock()
-    mock_choice = MagicMock()
-    mock_choice.message.content = response_content
-    mock_response = MagicMock()
-    mock_response.choices = [mock_choice]
-    client.chat.completions.create.return_value = mock_response
-    return client
+    """A judge (messages -> reply) that returns a fixed text."""
+    return MagicMock(return_value=SimpleNamespace(text=response_content))
 
 
 class TestCallJudge:
@@ -46,6 +41,17 @@ class TestCallJudge:
             _call_judge("test prompt", client)
 
 
+    def test_reads_the_json_after_reasoning(self):
+        client = _mock_client('<think>{"score": 1}</think> Here: {"score": 4, "reason": "ok"}')
+        assert _call_judge("test prompt", client)["score"] == 4
+
+    def test_the_default_judge_is_the_evaluations(self):
+        with patch("pipelines.evaluation.generation_metrics.call_llm",
+                   return_value=SimpleNamespace(text='{"score": 3}')) as llm:
+            _call_judge("test prompt")
+        llm.assert_called_once_with("judge_groq", [{"role": "user", "content": "test prompt"}], temperature=0)
+
+
 class TestScoreFaithfulness:
     def test_returns_score_and_reason(self):
         client = _mock_client('{"score": 5, "reason": "All claims supported."}')
@@ -64,8 +70,8 @@ class TestScoreFaithfulness:
             answer="MY_ANSWER",
             client=client,
         )
-        call_args = client.chat.completions.create.call_args
-        prompt = call_args[1]["messages"][0]["content"]
+        call_args = client.call_args
+        prompt = call_args[0][0][0]["content"]
         assert "MY_CONTEXT" in prompt
         assert "MY_ANSWER" in prompt
 
@@ -87,8 +93,8 @@ class TestScoreCorrectness:
             answer="MY_ANSWER",
             client=client,
         )
-        call_args = client.chat.completions.create.call_args
-        prompt = call_args[1]["messages"][0]["content"]
+        call_args = client.call_args
+        prompt = call_args[0][0][0]["content"]
         assert "MY_REFERENCE" in prompt
         assert "MY_ANSWER" in prompt
 

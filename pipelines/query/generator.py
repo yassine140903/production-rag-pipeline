@@ -1,15 +1,4 @@
-import os
-from dotenv import load_dotenv
-from openai import OpenAI
-from core.llm_client import call_with_retry
-
-load_dotenv()
-
-client = OpenAI(
-    api_key=os.getenv("MISTRAL_API_KEY"),
-    base_url="https://api.mistral.ai/v1",
-)
-
+from core.llm import call_llm
 
 
 SYSTEM_PROMPT = """You are a GDPR knowledge assistant. Answer questions using ONLY the provided context.
@@ -33,19 +22,15 @@ Provide a grounded answer following your rules."""
 
 
 class GDPRGenerator:
-    def __init__(self, model_name: str ="mistral-small-latest"):
-        self.model_name = model_name
+    """The baseline's writer (D63): v1's prompt, sent to the evaluation's writer role."""
 
     def generate(self, question: str, context: str) -> str:
         if not context.strip():
             return "I cannot answer this based on the available context."
 
         prompt = USER_TEMPLATE.format(context=context, question=question)
-        return call_with_retry(
-            client,
-            model=self.model_name,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": prompt},
-            ],
-        )
+        res = call_llm("writer", [{"role": "system", "content": SYSTEM_PROMPT},
+                                  {"role": "user", "content": prompt}])
+        if res.text is None or not res.text.strip():
+            raise RuntimeError(f"The writer returned no text ({res.model_error or res.finish_reason}).")
+        return res.text

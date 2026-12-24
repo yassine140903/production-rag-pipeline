@@ -1,9 +1,14 @@
 """Generation quality metrics using LLM-as-judge."""
 
-from openai import OpenAI
-import os
 import json
 import re
+from typing import Callable
+
+from core.config import FROZEN_JUDGE_ROLE
+from core.llm import LLMResult, call_llm
+from pipelines.evaluation.judge_v2 import _json_objects
+
+Judge = Callable[[list], LLMResult]  # messages -> reply
 
 FAITHFULNESS_PROMPT = """You are an impartial judge evaluating whether an AI-generated answer is faithful to the provided context.
 
@@ -45,31 +50,20 @@ Rate the correctness of the answer on a scale of 1 to 5:
 Respond with ONLY a JSON object: {{"score": <int>, "reason": "<brief explanation>"}}"""
 
 
-def _get_judge_client() -> OpenAI:
-    return OpenAI(
-        base_url="https://api.mistral.ai/v1",
-        api_key=os.getenv("MISTRAL_API_KEY"),
-    )
+def hosted_judge(messages: list[dict]) -> LLMResult:
+    """The evaluation's judge role (Groq qwen, temperature 0)."""
+    return call_llm(FROZEN_JUDGE_ROLE, messages, temperature=0)
 
 
-def _call_judge(prompt: str, client: OpenAI = None) -> dict:
-    if client is None:
-        client = _get_judge_client()
+def _call_judge(prompt: str, client: Judge = None) -> dict:
+    res = (client or hosted_judge)([{"role": "user", "content": prompt}])
 
-    from core.llm_client import call_with_retry
+    raw = re.sub(r"<think>.*?</think>", "", res.text or "", flags=re.DOTALL)
+    objects = list(_json_objects(raw))
+    if not objects:
+        raise json.JSONDecodeError("no JSON object in the judge reply", raw, 0)
 
-    raw = call_with_retry(
-        client,
-        model=os.getenv("JUDGE_MODEL", "mistral-small-latest"),
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.0,
-    )
-
-    raw = raw.strip()
-    raw = re.sub(r"^```json\s*", "", raw)
-    raw = re.sub(r"\s*```$", "", raw)
-
-    parsed = json.loads(raw)
+    parsed = json.loads(objects[-1])
     score = int(parsed["score"])
     if score < 1 or score > 5:
         raise ValueError(f"Score out of range: {score}")
@@ -77,13 +71,13 @@ def _call_judge(prompt: str, client: OpenAI = None) -> dict:
     return {"score": score, "reason": parsed.get("reason", "")}
 
 
-def score_faithfulness(context: str, answer: str, client: OpenAI = None) -> dict:
+def score_faithfulness(context: str, answer: str, client: Judge = None) -> dict:
     """Score how faithful the answer is to the retrieved context.
 
     Args:
         context: The retrieved documents concatenated.
         answer: The LLM-generated answer.
-        client: Optional OpenAI client (for testing).
+        client: Optional judge (for testing).
 
     Returns:
         Dict with 'score' (1-5) and 'reason'.
@@ -92,13 +86,13 @@ def score_faithfulness(context: str, answer: str, client: OpenAI = None) -> dict
     return _call_judge(prompt, client)
 
 
-def score_correctness(reference: str, answer: str, client: OpenAI = None) -> dict:
+def score_correctness(reference: str, answer: str, client: Judge = None) -> dict:
     """Score how correct the answer is compared to the reference.
 
     Args:
         reference: The ground-truth reference answer.
         answer: The LLM-generated answer.
-        client: Optional OpenAI client (for testing).
+        client: Optional judge (for testing).
 
     Returns:
         Dict with 'score' (1-5) and 'reason'.
@@ -108,7 +102,7 @@ def score_correctness(reference: str, answer: str, client: OpenAI = None) -> dic
 
 
 def compute_generation_metrics(
-    context: str, answer: str, reference: str, client: OpenAI = None
+    context: str, answer: str, reference: str, client: Judge = None
 ) -> dict:
     """Compute all generation metrics for a single query.
 

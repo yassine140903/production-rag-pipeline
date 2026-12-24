@@ -6,6 +6,7 @@ from pipelines.evaluation.eval_harness import (
     PipelineOutput,
     EvalHarness,
 )
+from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 
@@ -206,12 +207,7 @@ class TestEvalHarness:
             )
 
         # Mock the judge client
-        mock_client = MagicMock()
-        mock_choice = MagicMock()
-        mock_choice.message.content = '{"score": 4, "reason": "Good."}'
-        mock_response = MagicMock()
-        mock_response.choices = [mock_choice]
-        mock_client.chat.completions.create.return_value = mock_response
+        mock_client = MagicMock(return_value=SimpleNamespace(text='{"score": 4, "reason": "Good."}'))
 
         harness = EvalHarness(pipeline_fn=mock_pipeline, k=5, judge_client=mock_client)
         result = harness.run(dataset)
@@ -242,15 +238,7 @@ class TestEvalHarness:
                 retrieved_ids=["Article 1"], generated_answer="A", context="C"
             )
 
-        mock_client = MagicMock()
-        def side_effect(**kwargs):
-            mock_choice = MagicMock()
-            mock_choice.message.content = next(scores)
-            mock_resp = MagicMock()
-            mock_resp.choices = [mock_choice]
-            return mock_resp
-
-        mock_client.chat.completions.create.side_effect = side_effect
+        mock_client = MagicMock(side_effect=lambda messages: SimpleNamespace(text=next(scores)))
 
         harness = EvalHarness(pipeline_fn=mock_pipeline, k=5, judge_client=mock_client)
         result = harness.run(dataset)

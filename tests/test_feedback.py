@@ -49,3 +49,16 @@ def test_judge_error_does_not_crash(mock_count, mock_score):
     _run_judge(context="ctx", answer="ans")
 
     # Should not raise, just log the error
+
+
+def test_a_failed_judge_call_is_counted():
+    from api.metrics import JUDGE_FAILURES
+    before = JUDGE_FAILURES._value.get()
+    with patch("api.feedback.score_faithfulness", side_effect=RuntimeError("daily limit")):
+        _run_judge(context="ctx", answer="ans")
+    assert JUDGE_FAILURES._value.get() == before + 1
+
+
+def test_a_judge_that_cannot_start_does_not_raise():
+    with patch("api.feedback.threading.Thread", side_effect=RuntimeError("no thread")):
+        maybe_trigger_judge(reranker_score=-1.0, context="ctx", answer="ans")

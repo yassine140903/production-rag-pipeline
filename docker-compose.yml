@@ -29,6 +29,18 @@ services:
     environment:
       - QDRANT_HOST=qdrant
       - ES_URL=http://elasticsearch:9200
+      # from .env (or the shell); see .env.example
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-}
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-}
+      - QUERY_SYSTEM=${QUERY_SYSTEM:-}
+    healthcheck:
+      # the first start downloads three models and builds both indexes before the API listens
+      test: ["CMD", "python", "-c", "import json, sys, urllib.request as u; sys.exit(json.load(u.urlopen('http://localhost:8000/health', timeout=5))['status'] != 'healthy')"]
+      start_period: 600s
+      interval: 15s
+      timeout: 10s
+      retries: 5
     depends_on:
       - qdrant
       - elasticsearch
