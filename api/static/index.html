@@ -19,7 +19,9 @@
   .examples { list-style: none; padding: 0; }
   .examples button { width: 100%; text-align: left; margin-bottom: .4rem; }
   #result, #error { border-top: 1px solid #ccc; margin-top: 1rem; padding-top: .5rem; overflow-wrap: anywhere; }
-  #text { white-space: pre-wrap; }
+  #text, #reason { white-space: pre-wrap; }
+  #refusal-block { font-size: .9rem; }
+  #refusal-block h2 { font-size: inherit; }
   #error { color: #a50e0e; }
   .muted, footer { color: #555; font-size: .9rem; }
   footer { margin-top: 2rem; }
@@ -55,6 +57,7 @@
     <h2 id="kind" tabindex="-1"></h2>
     <p id="meta" class="muted"></p>
     <p id="text"></p>
+    <div id="refusal-block" hidden><h2>What it was looking for</h2><p id="reason"></p></div>
     <div id="articles-block"><h2>GDPR articles cited</h2><p id="articles"></p></div>
     <div id="missing-block"><h2>Parts not found</h2><ul id="missing"></ul></div>
     <div id="searches-block"><h2>Searches made, in order</h2><ol id="searches"></ol></div>
@@ -72,6 +75,7 @@
 const $ = (id) => document.getElementById(id);
 const KINDS = { answer: "Answered", decline: "Refused", clarification: "Asked for clarification" };
 const NAMES = { better_retrieval: "Better retrieval", baseline: "Baseline" };
+const REFUSAL = "I couldn't find a GDPR rule that answers this. Another law may apply, or the question may need more detail.";
 let pending = null;   // the agent's open question: {question, asked} (D55)
 let busy = false;
 
@@ -95,6 +99,9 @@ function render(box, text) {
   }));
 }
 
+// Two texts are the same if they differ only in case, spacing or a closing full stop.
+const plain = (text) => text.toLowerCase().replace(/\s+/g, " ").replace(/[ .?!]+$/, "").trim();
+
 function setBusy(on) {
   busy = on;
   document.querySelectorAll("button").forEach((b) => { b.disabled = on; });
@@ -111,13 +118,18 @@ function show(body, seconds, system) {
   const name = agent ? "Agent" : NAMES[body.system] || body.system;
   $("kind").textContent = KINDS[body.type] || body.type;
   $("meta").textContent = `${name}, ${seconds.toFixed(1)} s` + (body.fallback ? ", answered by the fallback" : "");
-  render($("text"), agent ? body.text : body.answer);
+  // The agent's refusal text is a short search-like note, so a fixed sentence goes above it.
+  const refused = agent && body.type === "decline";
+  const reason = (refused && body.text) || "";
+  render($("text"), refused ? REFUSAL : agent ? body.text : body.answer);
+  render($("reason"), reason);
+  $("refusal-block").hidden = !reason;
 
   const articles = body.cited_articles || [];
   $("articles-block").hidden = body.type !== "answer";
   $("articles").textContent = articles.length ? articles.map((n) => `Article ${n}`).join(", ") : "None named in the text.";
 
-  const missing = body.parts_not_found || [];
+  const missing = (body.parts_not_found || []).filter((part) => !reason || plain(part) !== plain(reason));
   $("missing-block").hidden = !missing.length;
   fill($("missing"), missing);
 

@@ -388,3 +388,54 @@ def test_the_page_renders_model_text_as_text(app_module, text, nodes):
     out = subprocess.run(["node", "-e", RENDER_JS % function, json.dumps(text)], capture_output=True, text=True,
                          encoding="utf-8", check=True).stdout
     assert json.loads(out) == nodes
+
+
+SHOW_JS = """
+const elements = {};
+const element = (tag) => ({ tag, hidden: false, children: [], addEventListener() {}, focus() {},
+  set textContent(t) { this.text = t; this.children = []; }, get textContent() { return this.text; },
+  replaceChildren(...nodes) { this.children = nodes; this.text = undefined; } });
+const document = {
+  getElementById: (id) => (elements[id] ||= element(id)),
+  createElement: element,
+  createTextNode: (text) => ({ tag: "#text", text }),
+  querySelectorAll: () => [],
+};
+const fetch = () => new Promise(() => {});
+%s
+show(JSON.parse(process.argv[1]), 1, process.argv[2]);
+const read = (e) => e.children?.length ? e.children.map(read).join("") : e.text || "";
+console.log(JSON.stringify({ text: read(elements.text), reason: read(elements.reason),
+  reasonShown: !elements["refusal-block"].hidden,
+  missing: elements["missing-block"].hidden ? [] : elements.missing.children.map(read) }));
+"""
+REFUSAL = ("I couldn't find a GDPR rule that answers this. Another law may apply, or the question may need more "
+           "detail.")
+
+
+def shown(app_module, body, system):
+    page = app_module.PAGE_PATH.read_text(encoding="utf-8")
+    script = re.search(r"<script>(.*)</script>", page, re.S)[1]
+    out = subprocess.run(["node", "-e", SHOW_JS % script, json.dumps(body), system], capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout
+    return json.loads(out)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node to run the page's script")
+@pytest.mark.parametrize("parts,listed", [
+    (["rules on parking fines"], []),
+    (["Rules on parking fines.", "how to appeal"], ["how to appeal"]),
+    (["how to appeal"], ["how to appeal"])])
+def test_the_page_shows_an_agent_refusal(app_module, parts, listed):
+    body = {"type": "decline", "text": "rules on parking fines", "parts_not_found": parts, "cited_articles": []}
+    assert shown(app_module, body, "agent") == {
+        "text": REFUSAL, "reason": "rules on parking fines", "reasonShown": True, "missing": listed}
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node to run the page's script")
+@pytest.mark.parametrize("body,system", [
+    ({"type": "answer", "text": "Yes.", "parts_not_found": ["yes"]}, "agent"),
+    ({"type": "decline", "answer": "Yes.", "parts_not_found": ["yes"], "system": "better_retrieval"}, "query")])
+def test_the_page_leaves_other_replies_as_they_are(app_module, body, system):
+    out = shown(app_module, body, system)
+    assert out == {"text": "Yes.", "reason": "", "reasonShown": False, "missing": ["yes"]}
