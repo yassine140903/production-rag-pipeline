@@ -1,14 +1,12 @@
 """Offline eval runner — updates Prometheus Gauges for Pillar 3 drift tracking."""
 
-import os
 from qdrant_client import QdrantClient
 from elasticsearch import Elasticsearch
-from openai import OpenAI
 from core.embedder import Embedder
-from pipelines.query.pipeline import QueryPipeline
 from pipelines.evaluation.eval_harness import EvalHarness, PipelineOutput
 from pipelines.evaluation.pipeline_adapter import make_pipeline_fn
-from models.eval_sample import EvalDataset
+from pipelines.evaluation.generation_metrics import hosted_judge
+from pipelines.evaluation.dataset_loader import load_eval_dataset
 from api.metrics import (
     EVAL_RECALL,
     EVAL_MRR,
@@ -21,18 +19,13 @@ from api.metrics import (
 GOLD_DATASET_PATH = "data/gold_dataset.json"
 
 
-def run_eval_and_update_metrics(pipeline: QueryPipeline):
+def run_eval_and_update_metrics(pipeline):
     """Run eval on gold set and push results to Prometheus Gauges."""
 
     pipeline_fn = make_pipeline_fn(pipeline)
 
-    judge_client = OpenAI(
-        api_key=os.getenv("MISTRAL_API_KEY"),
-        base_url="https://api.mistral.ai/v1",
-    )
-
-    dataset = EvalDataset.load(GOLD_DATASET_PATH)
-    harness = EvalHarness(pipeline_fn=pipeline_fn, k=5, judge_client=judge_client)
+    dataset = load_eval_dataset(GOLD_DATASET_PATH)
+    harness = EvalHarness(pipeline_fn=pipeline_fn, k=5, judge_client=hosted_judge)
     result = harness.run(dataset, tier="gold")
 
     # Update Pillar 3 Gauges

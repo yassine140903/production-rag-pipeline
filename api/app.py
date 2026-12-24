@@ -1,3 +1,4 @@
+import logging
 import os
 import time
 from dotenv import load_dotenv
@@ -5,6 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from api.agent import agent_router
 from api.feedback import maybe_trigger_judge
 from fastapi import FastAPI
@@ -14,8 +16,14 @@ from prometheus_client import make_asgi_app
 from core.embedder import Embedder
 from core.qdrant_store import QdrantStore
 from core.es_store import ESStore
+from core.llm import DailyLimitReached
 from pipelines.query.pipeline import QueryPipeline
+from pipelines.query.better_retrieval import BetterRetrievalPipeline
+from pipelines.query.errors import SEARCH_ERRORS, retry_after_s
+from pipelines.query.serving import BETTER_RETRIEVAL, QUERY_SYSTEM_ENV, served_system
+from pipelines.retrieval_v2.setup import ensure_v2_index, wait_for_stores
 from pipelines.ingestion.pipeline import run_ingestion
+from pipelines.agent.search import V2Search
 from pipelines.agent.serve import AgentService
 from api.eval_runner import run_eval_and_update_metrics
 from api.metrics import (
@@ -29,6 +37,7 @@ from api.metrics import (
 )
 
 GDPR_HTML_PATH = "data/Official_Journal_L_119_2016.html"
+logger = logging.getLogger(__name__)
 
 
 # ── Request / Response schemas ───────────────────────────────
@@ -40,24 +49,32 @@ class QueryRequest(BaseModel):
 class QueryResponse(BaseModel):
     answer: str
     sources: list[dict]
+    system: str                     # better_retrieval | baseline
 
 
 # ── Shared dependencies ─────────────────────────────────────
 
+SYSTEM = served_system(os.getenv(QUERY_SYSTEM_ENV))  # an unknown value stops startup here (D62)
+
 qdrant_store = QdrantStore()
 es_store = ESStore()
-embedder = Embedder()
-pipeline = QueryPipeline(
-    qdrant_client=qdrant_store.client,
-    es_client=es_store.client,
-    embedder=embedder,
-)
+better_retrieval = BetterRetrievalPipeline()
+
+
+@lru_cache(maxsize=1)
+def baseline_pipeline() -> QueryPipeline:
+    return QueryPipeline(qdrant_client=qdrant_store.client, es_client=es_store.client, embedder=Embedder())
+
+
+def served_pipeline():
+    return better_retrieval if SYSTEM == BETTER_RETRIEVAL else baseline_pipeline()
 
 
 # ── Lifespan (startup / shutdown) ────────────────────────────
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    wait_for_stores(qdrant_store.client, es_store.client)
     try:
         count = qdrant_store.count()
     except Exception:
@@ -69,6 +86,13 @@ async def lifespan(app: FastAPI):
         print("Ingestion complete.")
     else:
         print(f"Index already populated ({count} vectors). Skipping ingestion.")
+
+    v2 = ensure_v2_index()  # a complete index is left alone
+    print(f"v2 index: {v2['es_docs']} documents, {v2['qdrant_points']} vectors; "
+          f"built: {', '.join(v2['built']) or 'nothing'} ({v2['seconds']} s).")
+    served_pipeline()
+    better_retrieval.load()  # also the agent's search and fallback
+    print(f"POST /query serves: {SYSTEM}")
     yield
 
 
@@ -78,8 +102,9 @@ app = FastAPI(title="GDPR RAG API", lifespan=lifespan)
 metrics_app = make_asgi_app()
 app.mount("/metrics", metrics_app)
 
-# POST /agent/query (v2). Its fallback is v1's answer (D38); /query below is unchanged.
-agent_service = AgentService(fallback=lambda question: pipeline.run(question)["answer"])
+# POST /agent/query (v2). Its fallback is Better retrieval's answer (D62), whatever /query serves.
+agent_service = AgentService(fallback=lambda question: better_retrieval.run(question)["answer"],
+                             search_factory=lambda: V2Search(better_retrieval.retrieval()))
 app.include_router(agent_router(agent_service))
 
 
@@ -111,12 +136,21 @@ def health():
 
 # ── Query endpoint ───────────────────────────────────────────
 
+def query_unavailable(start: float, cause: Exception, message: str, retry_after: int | None = None) -> JSONResponse:
+    logger.error("/query is unavailable: %s: %s", type(cause).__name__, cause)
+    message += f" Try again in {retry_after} seconds." if retry_after is not None else " Try again later."
+    REQUEST_LATENCY.labels(endpoint="/query").observe(time.perf_counter() - start)
+    REQUEST_COUNT.labels(method="POST", endpoint="/query", status_code=503).inc()
+    headers = {"Retry-After": str(retry_after)} if retry_after is not None else None
+    return JSONResponse(status_code=503, headers=headers,
+                        content={"error": message, "retry_after_seconds": retry_after})
+
 @app.post("/query", response_model=QueryResponse)
 def query(req: QueryRequest):
     start = time.perf_counter()
 
     try:
-        result = pipeline.run(req.question)
+        result = served_pipeline().run(req.question)
 
         for stage, duration in result["timings"].items():
             STAGE_LATENCY.labels(stage=stage).observe(duration)
@@ -139,8 +173,12 @@ def query(req: QueryRequest):
         REQUEST_LATENCY.labels(endpoint="/query").observe(total_latency)
         REQUEST_COUNT.labels(method="POST", endpoint="/query", status_code=200).inc()
 
-        return QueryResponse(answer=result["answer"], sources=result["sources"])
+        return QueryResponse(answer=result["answer"], sources=result["sources"], system=SYSTEM)
 
+    except SEARCH_ERRORS as e:
+        return query_unavailable(start, e, "The search index is not available.")
+    except DailyLimitReached as e:
+        return query_unavailable(start, e, "The model provider's daily limit is reached.", retry_after_s(e))
     except Exception as e:
         total_latency = time.perf_counter() - start
         REQUEST_LATENCY.labels(endpoint="/query").observe(total_latency)
@@ -153,9 +191,10 @@ def query(req: QueryRequest):
 
 @app.post("/eval/run")
 def trigger_eval():
-    result = run_eval_and_update_metrics(pipeline)
+    result = run_eval_and_update_metrics(served_pipeline())
     return {
         "status": "complete",
+        "system": SYSTEM,
         "num_samples": result.num_samples,
         "retrieval": result.aggregate_retrieval,
         "generation": result.aggregate_generation,

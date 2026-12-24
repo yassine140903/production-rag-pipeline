@@ -105,7 +105,7 @@ def test_decline_and_writer_abstention(tmp_path):
 def test_an_invalid_result_is_answered_by_v1(tmp_path, decider, w):
     body = post(client(tmp_path, decider, w), {"question": "May I?"}).json()
     assert (body["type"], body["fallback"], body["cited_articles"]) == ("answer", True, [5])
-    assert body["models"]["fallback"] == serve.V1_MODEL and fallback_answer.asked == ["May I?"]
+    assert body["models"]["fallback"] == serve.FALLBACK_MODEL and fallback_answer.asked == ["May I?"]
 
 
 def test_the_fallback_gets_the_whole_second_turn(tmp_path):

@@ -32,8 +32,8 @@ from core.config import FROZEN_JUDGE_ROLE, get_role
 from core.dataset_schema import load_questions
 from core.llm import DailyLimitReached, TransportError, call_llm, make_cache_key, _cache_get
 from pipelines.evaluation import judge_v2, m5
-from pipelines.evaluation.v1_runner import (ABSTENTION, TOP_K, Pacer, _HEADER_RE, prompt_hash, v1_action,
-                                            writer_messages)
+from pipelines.evaluation.v1_runner import ABSTENTION, TOP_K, Pacer, prompt_hash, v1_action, writer_messages
+from pipelines.retrieval_v2.assembly import build_v2, retrieve_b
 from pipelines.router import router
 from scripts.run_router_eval import INFRA_BACKOFF_ROUNDS_S, _tokens, expected_action
 from scripts.run_v1_eval import OUT_ANSWER_MEAN, TOKEN_STOP, _count_tokens, tokens_today, work_items
@@ -61,35 +61,6 @@ def append(path: Path, rec: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-
-
-def build_v2():
-    """The frozen retrieval v2 (core.config RETRIEVAL_V2_*), as in scripts/final_retrieval_v2_run.py."""
-    from elasticsearch import Elasticsearch
-    from qdrant_client import QdrantClient
-
-    from pipelines.query.reranker import CrossEncoderReranker
-    from pipelines.retrieval_v2 import embedding
-    from pipelines.retrieval_v2.retriever import RetrievalConfig, RetrievalV2
-    from pipelines.retrieval_v2.retrievers import BM25RetrieverV2, DenseRetrieverV2
-
-    qdrant, es = QdrantClient(host="localhost", port=6333), Elasticsearch("http://localhost:9201")
-    bge = embedding.bge_small_embedder()
-    assert (C.RETRIEVAL_V2_EMBEDDER, C.RETRIEVAL_V2_EMBEDDER_REVISION) == (bge.name, bge.revision)
-    cfg = RetrievalConfig(rerank_pool=C.RETRIEVAL_V2_RERANK_POOL, rerank=C.RETRIEVAL_V2_RERANK,
-                          bm25_weight=C.RETRIEVAL_V2_BM25_WEIGHT, rrf_k=C.RETRIEVAL_V2_RRF_K,
-                          synonyms=C.RETRIEVAL_V2_SYNONYMS, expansions=C.RETRIEVAL_V2_EXPANSIONS)
-    reranker = CrossEncoderReranker()
-    assert C.RETRIEVAL_V2_RERANKER.endswith("ms-marco-MiniLM-L-6-v2")
-    v2 = RetrievalV2(DenseRetrieverV2(qdrant, bge, C.RETRIEVAL_V2_COLLECTION),
-                     BM25RetrieverV2(es, C.RETRIEVAL_V2_INDEX), reranker, cfg, es_client=es, index=C.RETRIEVAL_V2_INDEX)
-    return v2
-
-
-def retrieve_b(v2, text: str) -> dict:
-    out = v2.retrieve(text)
-    context = v2.context(out)
-    return {"out": out, "context": context, "parent_citations": _HEADER_RE.findall(context)}
 
 
 def check_against_m4(rows: dict) -> list[str]:
