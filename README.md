@@ -132,7 +132,7 @@ The agent's development score was misleading too. It got 17 of 20 on the questio
 
 ## Where it fails
 
-- **Everyday words and legal words don't match.** A search for "employer spouse CCTV footage staff" never found Article 5. "CCTV data processing purpose limitation" ranked it first. This is an example, not a measurement.
+- **Everyday words and legal words don't match.** Asked in everyday words about a CCTV photo sent to an employer, Article 5 was not among the 20 search candidates. Searching "CCTV data processing purpose limitation" ranked it first. This is an example, not a measurement.
 - **The agent stops at a related article.** In a manual check outside the test, I asked about a clinic that sent results to the wrong patient. It used Article 14 and never looked for Article 34, on data breaches. The answer was wrong but had citations.
 - **It declines for the wrong reason.** 14 of its 18 declines came from running out of searches. Only 1 came from recognising another law.
 - **Better search made some refusals worse.** On the 4 hardest questions to decline, the Baseline refused all 4 and Better retrieval none. Finding a related article makes the system answer, even when another law decides.

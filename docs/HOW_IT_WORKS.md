@@ -119,7 +119,7 @@ Changes were tested one at a time on 25 development questions, which need 45 art
 | No reranker | 17 → 14 | No |
 | More weight on BM25 | 17 → 12 | No |
 | Other RRF values (10, 30, 100) | 17 → 17 | No |
-| BM25 synonyms | 17 → 16 | No |
+| BM25 synonyms | 18 → 16 | No |
 | Everyday descriptions | 18 → 20 | Yes |
 | New embedding model | 20 → 24 | Yes |
 | Larger reranker (`bge-reranker-base`) | 24 → 21 | No |

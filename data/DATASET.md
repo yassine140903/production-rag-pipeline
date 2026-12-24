@@ -1,6 +1,6 @@
-# DATASET.md — real-question evaluation set (DRAFT)
+# DATASET.md — real-question evaluation set
 
-**DRAFT (20 Dec 2026).** Written at M2 close from the labelling sheet export. Numbers are checked by `tests/test_real_questions.py`. Dev labels are not finished (see "Splits"). To review by the author before publishing.
+Written at M2 close from the labelling sheet export. Numbers are checked by `tests/test_real_questions.py`. Dev rows are only lightly labelled (see "Splits").
 
 ## What this is
 
@@ -58,8 +58,8 @@ Two real questions describing the same situation where one factor flips the acti
 
 - Pools: `test` (55, sealed until M7, full labels), `dev` (38, used to tune prompts in M6), plus the separate silver set (D26).
 - Seed **20261216**. Linked groups stay together (D18 halves, D25 pairs, derived rows with their source). All clarify groups were put in test except Q076 and Q077 (fresh posts), so dev has some clarify rows to tune on.
-- Dev: answer_single 14, answer_multi 11, decline 11, clarify 2 (n = 2). It includes three near-miss rows (Q080–Q082) that look like clarify candidates but are not: hard negatives against over-clarifying.
-- **Dev rows have first-guess actions only; their `relevant_articles`, `key_facts` and decline fields are not labelled yet** (light labels are done before M6). `false_premise` is `null` for all rows (not labelled in this export). `uk_flag` marks the 30 posts flagged "UK?" during collection (UK-related; D17 decides whether each is answerable).
+- Dev: answer_single 13, answer_multi 14, decline 9, clarify 2. It includes three near-miss rows (Q080–Q082) that look like clarify candidates but are not: hard negatives against over-clarifying.
+- **Dev rows are lightly labelled:** the expected action, `relevant_articles` for the 27 answer rows, and `missing_info` for the 2 clarify rows. They have no `key_facts` or decline fields. `false_premise` is `null` for all rows (not labelled in this export). `uk_flag` marks the 30 posts flagged "UK?" during collection (UK-related; D17 decides whether each is answerable).
 
 ## Findings from labelling
 
