@@ -14,7 +14,7 @@ This page is the short version. [How it works](docs/HOW_IT_WORKS.md) explains ev
 
 ![Screen recording of the test page with the Agent selected. "Are they allowed to do that?" is sent, and the agent asks which action is meant. The reply "My old gym still has a copy of my ID two years after I left." is sent. The answer says the gym is generally not allowed to keep the copy, and cites Article 5.](docs/images/clarification.gif)
 
-*The agent asks for a missing fact, then answers. Waiting time is shortened.*
+*The agent asks for a missing fact, then answers. Waiting time is shortened. It does not always ask: in the final test, it missed all 8 questions that needed it.*
 
 ## Try it
 

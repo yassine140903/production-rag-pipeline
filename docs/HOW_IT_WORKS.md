@@ -355,7 +355,7 @@ The models and the index were the same, and only the words changed. In the third
 
 ![Test page, Agent selected, asked in everyday words whether a clinic that sent test results to another patient must say so and pay compensation. The decider's reply was invalid, so the fallback answered. It cites Articles 14, 82 and 80, not Article 34. One search is listed: the question itself.](images/clinic-everyday.png)
 
-![Test page, Agent selected, asked the same in legal words, naming a personal data breach and its communication. The agent asks whether the breach is likely to result in a high risk, and gives no answer and no cited articles. Two searches are listed: the question, then "compensation breach personal data".](images/clinic-legal.png)
+*In everyday words, the answer cites Article 14 instead of Article 34. Here the agent's reply was unusable, so Better retrieval answered.*
 
 ### Hard declines
 
