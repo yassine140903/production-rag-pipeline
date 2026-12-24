@@ -1,5 +1,11 @@
-__pycache__
-my_env
+# secrets and private notes
 .env
+**/.env
+.local/
 .git
-*.pyc
+# local environment and caches
+my_env/
+data/cache/
+**/__pycache__
+**/*.pyc
+**/.pytest_cache

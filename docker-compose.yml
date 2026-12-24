@@ -34,6 +34,8 @@ services:
       - CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-}
       - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-}
       - QUERY_SYSTEM=${QUERY_SYSTEM:-}
+    volumes:
+      - hf_cache:/root/.cache/huggingface   # downloaded models, kept when the container is recreated
     healthcheck:
       # the first start downloads three models and builds both indexes before the API listens
       test: ["CMD", "python", "-c", "import json, sys, urllib.request as u; sys.exit(json.load(u.urlopen('http://localhost:8000/health', timeout=5))['status'] != 'healthy')"]
@@ -73,3 +75,4 @@ volumes:
   es_data:
   prometheus_data:
   grafana_data:
+  hf_cache:
