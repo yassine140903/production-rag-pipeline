@@ -75,12 +75,23 @@ const NAMES = { better_retrieval: "Better retrieval", baseline: "Baseline" };
 let pending = null;   // the agent's open question: {question, asked} (D55)
 let busy = false;
 
-// Model and user text only ever goes in through textContent.
+// Model and user text only ever goes in as text (textContent or a text node).
 function fill(list, items) {
   list.replaceChildren(...items.map((item) => {
     const li = document.createElement("li");
     li.textContent = item;
     return li;
+  }));
+}
+
+// **text** becomes bold and 【…】 plain brackets. Only text nodes and <strong> elements are built.
+function render(box, text) {
+  const parts = text.replace(/【/g, "[").replace(/】/g, "]").split(/\*\*(?=\S)([^\n]*?\S)\*\*/);
+  box.replaceChildren(...parts.map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part);
+    const strong = document.createElement("strong");
+    strong.textContent = part;
+    return strong;
   }));
 }
 
@@ -100,7 +111,7 @@ function show(body, seconds, system) {
   const name = agent ? "Agent" : NAMES[body.system] || body.system;
   $("kind").textContent = KINDS[body.type] || body.type;
   $("meta").textContent = `${name}, ${seconds.toFixed(1)} s` + (body.fallback ? ", answered by the fallback" : "");
-  $("text").textContent = agent ? body.text : body.answer;
+  render($("text"), agent ? body.text : body.answer);
 
   const articles = body.cited_articles || [];
   $("articles-block").hidden = body.type !== "answer";

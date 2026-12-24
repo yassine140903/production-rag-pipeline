@@ -4,7 +4,10 @@ import importlib
 from types import SimpleNamespace
 
 import elasticsearch
+import json
 import re
+import shutil
+import subprocess
 
 import pytest
 from elastic_transport import ApiResponseMeta, HttpHeaders
@@ -14,7 +17,6 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from api.agent import agent_router
 from core.llm import DailyLimitReached
-from pipelines.evaluation.v1_runner import ABSTENTION
 from models.retrieval import RetrievalResult
 from pipelines.agent import serve
 from pipelines.evaluation.v1_runner import ABSTENTION, writer_messages
@@ -361,3 +363,28 @@ def test_an_error_response_never_holds_a_key(app_module, monkeypatch):
     monkeypatch.setattr(app_module, "better_retrieval", failing(ValueError("bad gsk_made_up_for_this_test")))
     r = TestClient(app_module.app).post("/query", json={"question": "q"})
     assert r.status_code == 500 and r.json() == {"error": "bad <hidden>"}
+
+
+RENDER_JS = """
+const document = {
+  createTextNode: (text) => ({ tag: "#text", text }),
+  createElement: (tag) => ({ tag, set textContent(t) { this.text = t; } }),
+};
+let out; const box = { replaceChildren: (...nodes) => { out = nodes.map((n) => [n.tag, n.text]); } };
+%s
+render(box, JSON.parse(process.argv[1]));
+console.log(JSON.stringify(out));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node to run the page's script")
+@pytest.mark.parametrize("text,nodes", [
+    ("<img src=x onerror=alert(1)> <b>x</b>", [["#text", "<img src=x onerror=alert(1)> <b>x</b>"]]),
+    ("A **bold <i>part</i>** and 【Source: Article 5】.",
+     [["#text", "A "], ["strong", "bold <i>part</i>"], ["#text", " and [Source: Article 5]."]]),
+    ("2 ** 3 and a lone **", [["#text", "2 ** 3 and a lone **"]])])
+def test_the_page_renders_model_text_as_text(app_module, text, nodes):
+    function = re.search(r"^function render\(.*?^}$", app_module.PAGE_PATH.read_text(encoding="utf-8"), re.M | re.S)[0]
+    out = subprocess.run(["node", "-e", RENDER_JS % function, json.dumps(text)], capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout
+    assert json.loads(out) == nodes
