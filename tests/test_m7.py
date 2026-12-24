@@ -164,3 +164,18 @@ def test_the_freeze_check_stops_on_any_change(diff, untracked):
 
 def test_the_freeze_check_passes_on_a_clean_tree():
     run_m7.freeze_check(git=lambda *args: "")
+
+
+def test_report_decline_reasons_and_sign_test():
+    from scripts.report_m7 import better_worse, decline_reason
+
+    def rec(action="decline", fallback=False, label="not_found", left=0):
+        return {"action": action, "fallback_form": fallback, "parts": [{"label": label}],
+                "decisions": [{"searches_left": left}]}
+
+    assert decline_reason(rec(action="answer")) == "writer abstention"
+    assert decline_reason(rec(fallback=True, label="other_law")) == "fallback_form"
+    assert decline_reason(rec(label="other_law", left=2)) == "another law"
+    assert decline_reason(rec()) == "out of searches"
+    assert decline_reason(rec(label="covered", left=1)) == "other"
+    assert better_worse([2, 2, 2, 1], [1, 1, 1, 1]) == (3, 0, 0.25)
