@@ -332,12 +332,16 @@ def eligible(rec: dict, q) -> bool:
     return q.expected_action.startswith("answer")
 
 
-def run_judge(questions) -> None:
+def run_judge(questions, systems=None, out_path: Path | None = None, prior: Path | None = None) -> None:
+    """Defaults = the M5 run. M7 names its own systems and output file; `prior` = a finished judge file whose
+    identical inputs are reused."""
+    systems = systems or (("A", A_PATH), ("B", B_PATH), ("C", C_PATH), ("C2", C2_PATH))
+    out_path = out_path or JUDGE_PATH
     by_id = {q.id: q for q in questions}
-    done = {(r["system"], r["id"], r["turn"]): r for r in read_jsonl(JUDGE_PATH)}
-    by_hash = {r["judge_prompt_hash"]: r for r in done.values()}
+    done = {(r["system"], r["id"], r["turn"]): r for r in read_jsonl(out_path)}
+    by_hash = {r["judge_prompt_hash"]: r for r in (read_jsonl(prior) if prior else []) + list(done.values())}
     todo = []
-    for system, path in (("A", A_PATH), ("B", B_PATH), ("C", C_PATH), ("C2", C2_PATH)):
+    for system, path in systems:
         for r in read_jsonl(path):
             if eligible(r, by_id[r["id"]]) and r["v1_action"] == "answer" and (system, r["id"], r["turn"]) not in done:
                 todo.append((system, r))
@@ -368,7 +372,7 @@ def run_judge(questions) -> None:
                    "ts": time.time()}
             if res.status != "ok":
                 rec.update(raw_text=res.raw_text, raw_text_repair=res.raw_text_repair)
-        append(JUDGE_PATH, rec)
+        append(out_path, rec)
         by_hash[h] = rec
         print(f"  {system} {r['id']} t{r['turn']}: {rec['status']}{' (reused)' if rec['reused_from'] else ''}", flush=True)
     print("done")
