@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>GDPR assistant: test page</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; max-width: 42rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.3rem; }
+  h2 { font-size: 1rem; margin: 1rem 0 .25rem; }
+  textarea { box-sizing: border-box; width: 100%; font: inherit; padding: .5rem; border: 1px solid #767676; border-radius: 4px; }
+  button { font: inherit; padding: .5rem 1rem; border: 1px solid #767676; border-radius: 4px; background: #f2f2f2; cursor: pointer; }
+  button[type=submit] { background: #0b57d0; border-color: #0b57d0; color: #fff; }
+  button:disabled { opacity: .5; cursor: wait; }
+  :focus-visible { outline: 3px solid #e8710a; outline-offset: 2px; }
+  fieldset { border: 0; padding: 0; margin: .5rem 0; }
+  fieldset label { margin-right: 1rem; white-space: nowrap; }
+  .examples { list-style: none; padding: 0; }
+  .examples button { width: 100%; text-align: left; margin-bottom: .4rem; }
+  #result, #error { border-top: 1px solid #ccc; margin-top: 1rem; padding-top: .5rem; overflow-wrap: anywhere; }
+  #text { white-space: pre-wrap; }
+  #error { color: #a50e0e; }
+  .muted, footer { color: #555; font-size: .9rem; }
+  footer { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GDPR assistant: test page</h1>
+
+  <form id="ask">
+    <label for="question">Your question</label>
+    <textarea id="question" rows="3" maxlength="2000" required></textarea>
+    <fieldset>
+      <legend>System</legend>
+      <label><input type="radio" name="system" value="query" checked> <span id="query-system">Better retrieval</span></label>
+      <label><input type="radio" name="system" value="agent"> Agent</label>
+    </fieldset>
+    <button type="submit">Ask</button>
+  </form>
+
+  <h2>Examples</h2>
+  <ul class="examples">
+    <li><button type="button">Who do I complain to if a website ignores my privacy request?</button></li>
+    <li><button type="button">My gym was hacked and my health details leaked. What must the gym do, and can I get compensation?</button></li>
+    <li><button type="button">Can they really do this with my information?</button></li>
+    <li><button type="button">How do I appeal against a parking fine?</button></li>
+  </ul>
+
+  <p id="status" class="muted" role="status"></p>
+  <div id="error" role="alert" hidden></div>
+
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="kind" tabindex="-1"></h2>
+    <p id="meta" class="muted"></p>
+    <p id="text"></p>
+    <div id="articles-block"><h2>GDPR articles cited</h2><p id="articles"></p></div>
+    <div id="missing-block"><h2>Parts not found</h2><ul id="missing"></ul></div>
+    <div id="searches-block"><h2>Searches made, in order</h2><ol id="searches"></ol></div>
+    <form id="clarify">
+      <label for="reply">Your reply</label>
+      <textarea id="reply" rows="2" maxlength="2000" required></textarea>
+      <button type="submit">Send reply</button>
+    </form>
+  </section>
+</main>
+<footer>Student project, not legal advice.</footer>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const KINDS = { answer: "Answered", decline: "Refused", clarification: "Asked for clarification" };
+const NAMES = { better_retrieval: "Better retrieval", baseline: "Baseline" };
+let pending = null;   // the agent's open question: {question, asked} (D55)
+let busy = false;
+
+// Model and user text only ever goes in through textContent.
+function fill(list, items) {
+  list.replaceChildren(...items.map((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    return li;
+  }));
+}
+
+function setBusy(on) {
+  busy = on;
+  document.querySelectorAll("button").forEach((b) => { b.disabled = on; });
+  $("status").textContent = on ? "Waiting for the answer…" : "";
+}
+
+function showError(message) {
+  $("error").textContent = message;
+  $("error").hidden = false;
+}
+
+function show(body, seconds, system) {
+  const agent = system === "agent";
+  const name = agent ? "Agent" : NAMES[body.system] || body.system;
+  $("kind").textContent = KINDS[body.type] || body.type;
+  $("meta").textContent = `${name}, ${seconds.toFixed(1)} s` + (body.fallback ? ", answered by the fallback" : "");
+  $("text").textContent = agent ? body.text : body.answer;
+
+  const articles = body.cited_articles || [];
+  $("articles-block").hidden = body.type !== "answer";
+  $("articles").textContent = articles.length ? articles.map((n) => `Article ${n}`).join(", ") : "None named in the text.";
+
+  const missing = body.parts_not_found || [];
+  $("missing-block").hidden = !missing.length;
+  fill($("missing"), missing);
+
+  const searches = body.search_queries || [];
+  $("searches-block").hidden = !searches.length;
+  fill($("searches"), searches);
+
+  $("clarify").hidden = body.type !== "clarification";
+  $("result").hidden = false;
+}
+
+async function send(url, payload, system) {
+  if (busy) return false;
+  setBusy(true);
+  $("error").hidden = true;
+  const start = performance.now();
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      showError(response.status === 503 && body.error ? body.error : `The request failed (HTTP ${response.status}).`);
+      return false;
+    }
+    show(body, (performance.now() - start) / 1000, system);
+    pending = body.type === "clarification" ? { question: payload.question, asked: body.text } : null;
+    return true;
+  } catch (e) {
+    showError("The server could not be reached.");
+    return false;
+  } finally {
+    setBusy(false);
+  }
+}
+
+$("ask").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  if (!question || busy) return;
+  const system = document.querySelector("input[name=system]:checked").value;
+  $("result").hidden = true;
+  $("reply").value = "";
+  pending = null;
+  const ok = await send(system === "agent" ? "/agent/query" : "/query", { question }, system);
+  if (ok) (pending ? $("reply") : $("kind")).focus();
+});
+
+$("clarify").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const reply = $("reply").value.trim();
+  if (!reply || !pending || busy) return;
+  const payload = { question: pending.question, clarification: { question: pending.asked, reply } };
+  if (await send("/agent/query", payload, "agent")) $("kind").focus();
+});
+
+// Enter sends, Shift+Enter makes a new line.
+for (const box of [$("question"), $("reply")]) {
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      box.form.requestSubmit();
+    }
+  });
+}
+
+document.querySelectorAll(".examples button").forEach((button) => {
+  button.addEventListener("click", () => {
+    $("question").value = button.textContent;
+    $("question").focus();
+  });
+});
+
+fetch("/health").then((r) => r.json()).then((h) => {
+  $("query-system").textContent = NAMES[h.query_system] || "Better retrieval";
+}).catch(() => {});
+</script>
+</body>
+</html>

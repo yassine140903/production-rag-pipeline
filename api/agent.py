@@ -40,6 +40,7 @@ class AgentResponse(BaseModel):
     searches: int
     fallback: bool
     trace_id: str
+    search_queries: list[str] = []  # in order, the first is the question itself
 
 
 def agent_router(service: AgentService) -> APIRouter:

@@ -7,10 +7,11 @@ load_dotenv()
 
 from contextlib import asynccontextmanager
 from functools import lru_cache
+from pathlib import Path
 from api.agent import agent_router
 from api.feedback import maybe_trigger_judge
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from prometheus_client import make_asgi_app
 from core.embedder import Embedder
@@ -18,13 +19,14 @@ from core.qdrant_store import QdrantStore
 from core.es_store import ESStore
 from core.llm import DailyLimitReached
 from pipelines.query.pipeline import QueryPipeline
+from pipelines.evaluation.v1_runner import v1_action
 from pipelines.query.better_retrieval import BetterRetrievalPipeline
 from pipelines.query.errors import SEARCH_ERRORS, retry_after_s
 from pipelines.query.serving import BETTER_RETRIEVAL, QUERY_SYSTEM_ENV, served_system
 from pipelines.retrieval_v2.setup import ensure_v2_index, wait_for_stores
 from pipelines.ingestion.pipeline import run_ingestion
 from pipelines.agent.search import V2Search
-from pipelines.agent.serve import AgentService
+from pipelines.agent.serve import AgentService, cited_articles
 from api.eval_runner import run_eval_and_update_metrics
 from api.metrics import (
     REQUEST_COUNT,
@@ -38,6 +40,19 @@ from api.metrics import (
 
 GDPR_HTML_PATH = "data/Official_Journal_L_119_2016.html"
 logger = logging.getLogger(__name__)
+PAGE_PATH = Path(__file__).parent / "static" / "index.html"
+# The test page loads nothing from outside this server.
+PAGE_CSP = ("default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; "
+            "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+SECRET_ENVS = ("GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "GEMINI_API_KEY", "MISTRAL_API_KEY")
+
+
+def without_secrets(text: str) -> str:
+    for name in SECRET_ENVS:
+        value = os.environ.get(name, "").strip()
+        if value:
+            text = text.replace(value, "<hidden>")
+    return text
 
 
 # ── Request / Response schemas ───────────────────────────────
@@ -50,6 +65,8 @@ class QueryResponse(BaseModel):
     answer: str
     sources: list[dict]
     system: str                     # better_retrieval | baseline
+    type: str | None = None         # answer | decline (the writer abstained)
+    cited_articles: list[int] = []  # articles the answer names, among the retrieved ones
 
 
 # ── Shared dependencies ─────────────────────────────────────
@@ -108,6 +125,13 @@ agent_service = AgentService(fallback=lambda question: better_retrieval.run(ques
 app.include_router(agent_router(agent_service))
 
 
+# ── Test page (D64) ──────────────────────────────────────────
+
+@app.get("/", include_in_schema=False)
+def page():
+    return FileResponse(PAGE_PATH, media_type="text/html", headers={"Content-Security-Policy": PAGE_CSP})
+
+
 # ── Health check ─────────────────────────────────────────────
 
 @app.get("/health")
@@ -131,7 +155,7 @@ def health():
         DEPENDENCY_UP.labels(service="elasticsearch").set(0)
 
     status = "healthy" if all(v == "up" for v in checks.values()) else "degraded"
-    return {"status": status, "dependencies": checks}
+    return {"status": status, "dependencies": checks, "query_system": SYSTEM}
 
 
 # ── Query endpoint ───────────────────────────────────────────
@@ -173,7 +197,10 @@ def query(req: QueryRequest):
         REQUEST_LATENCY.labels(endpoint="/query").observe(total_latency)
         REQUEST_COUNT.labels(method="POST", endpoint="/query", status_code=200).inc()
 
-        return QueryResponse(answer=result["answer"], sources=result["sources"], system=SYSTEM)
+        kind = v1_action(result["answer"])
+        given = [s["article"] for s in result["sources"]]
+        return QueryResponse(answer=result["answer"], sources=result["sources"], system=SYSTEM, type=kind,
+                             cited_articles=cited_articles(result["answer"], given) if kind == "answer" else [])
 
     except SEARCH_ERRORS as e:
         return query_unavailable(start, e, "The search index is not available.")
@@ -184,7 +211,7 @@ def query(req: QueryRequest):
         REQUEST_LATENCY.labels(endpoint="/query").observe(total_latency)
         REQUEST_COUNT.labels(method="POST", endpoint="/query", status_code=500).inc()
 
-        return JSONResponse(status_code=500, content={"error": str(e)})
+        return JSONResponse(status_code=500, content={"error": without_secrets(str(e))})
 
 
 # ── Eval trigger ─────────────────────────────────────────────

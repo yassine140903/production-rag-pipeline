@@ -4,6 +4,8 @@ import importlib
 from types import SimpleNamespace
 
 import elasticsearch
+import re
+
 import pytest
 from elastic_transport import ApiResponseMeta, HttpHeaders
 from fastapi import FastAPI
@@ -12,6 +14,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from api.agent import agent_router
 from core.llm import DailyLimitReached
+from pipelines.evaluation.v1_runner import ABSTENTION
 from models.retrieval import RetrievalResult
 from pipelines.agent import serve
 from pipelines.evaluation.v1_runner import ABSTENTION, writer_messages
@@ -119,14 +122,15 @@ def stub(answer, name):
 def test_query_serves_better_retrieval_by_default(app_module, monkeypatch):
     monkeypatch.setattr(app_module, "better_retrieval", stub("B", "b"))
     body = TestClient(app_module.app).post("/query", json={"question": "q"}).json()
-    assert body == {"answer": "B", "sources": [], "system": "better_retrieval"}
+    assert body == {"answer": "B", "sources": [], "system": "better_retrieval",
+                    "type": "answer", "cited_articles": []}
 
 
 def test_query_can_serve_the_baseline(app_module, monkeypatch):
     monkeypatch.setattr(app_module, "SYSTEM", "baseline")
     monkeypatch.setattr(app_module, "baseline_pipeline", lambda: stub("A", "a"))
     body = TestClient(app_module.app).post("/query", json={"question": "q"}).json()
-    assert body == {"answer": "A", "sources": [], "system": "baseline"}
+    assert body == {"answer": "A", "sources": [], "system": "baseline", "type": "answer", "cited_articles": []}
 
 
 def test_eval_run_evaluates_and_names_the_served_system(app_module, monkeypatch):
@@ -320,3 +324,40 @@ def test_query_at_the_daily_limit_is_503_with_the_wait(app_module, monkeypatch):
 def test_any_other_query_error_stays_500(app_module, monkeypatch):
     monkeypatch.setattr(app_module, "better_retrieval", failing(ValueError("boom")))
     assert TestClient(app_module.app).post("/query", json={"question": "q"}).status_code == 500
+
+
+# ---------------------------------------------------------------------------------------- the test page (D64)
+
+def answering(text, sources=()):
+    return SimpleNamespace(run=lambda question: {
+        "answer": text, "context": "c", "sources": list(sources), "timings": {}, "top_fusion_score": 0.0,
+        "top_reranker_score": 1.0})
+
+
+def test_the_page_is_served_at_the_root(app_module):
+    r = TestClient(app_module.app).get("/")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "default-src 'none'" in r.headers["content-security-policy"]
+    assert "Student project, not legal advice." in r.text
+    assert not re.search(r"https?://|innerHTML|insertAdjacentHTML|document\.write", r.text)
+
+
+@pytest.mark.parametrize("text,kind,cited", [
+    ("Yes [Source: Article 15(3)]. See Article 99.", "answer", [15]),
+    (ABSTENTION + " Article 15 is about access.", "decline", [])])
+def test_query_reports_answer_or_refusal_and_cited_articles(app_module, monkeypatch, text, kind, cited):
+    sources = [{"citation": "GDPR Article 15", "article": 15}]
+    monkeypatch.setattr(app_module, "better_retrieval", answering(text, sources))
+    body = TestClient(app_module.app).post("/query", json={"question": "q"}).json()
+    assert (body["type"], body["cited_articles"], body["answer"]) == (kind, cited, text)
+
+
+def test_health_names_the_query_system(app_module):
+    assert TestClient(app_module.app).get("/health").json()["query_system"] == app_module.SYSTEM
+
+
+def test_an_error_response_never_holds_a_key(app_module, monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_made_up_for_this_test")
+    monkeypatch.setattr(app_module, "better_retrieval", failing(ValueError("bad gsk_made_up_for_this_test")))
+    r = TestClient(app_module.app).post("/query", json={"question": "q"})
+    assert r.status_code == 500 and r.json() == {"error": "bad <hidden>"}

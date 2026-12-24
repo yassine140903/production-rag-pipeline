@@ -52,6 +52,11 @@ def cited_articles(text: str, given: list[int] | None = None) -> list[int]:
     return [n for n in dict.fromkeys(found) if given is None or n in given]
 
 
+def search_queries(first: str, result: loop.AgentResult) -> list[str]:
+    """The code's first search, then each one the decider asked for (as recorded in the trace)."""
+    return [first] + [d["query"] for d in result.decisions if d["query"] is not None]
+
+
 def build_search() -> V2Search:
     """The frozen retrieval v2 (pipelines.retrieval_v2.assembly)."""
     return V2Search(build_v2())
@@ -128,6 +133,7 @@ class AgentService:
         except Exception as e:
             logger.exception("retrieval v2 could not be built")
             raise Unavailable("The retrieval service is not available.") from e
+        full_question = turn2_question(question, f"{asked} {reply}") if turn == 2 else question
         result = None
         try:
             result = loop.run_agent(question, search, self.decide_llm, self.write_llm, turn=turn,
@@ -145,9 +151,8 @@ class AgentService:
             models["writer"] = result.writer["model"]
 
         if result is None or result.outcome == "invalid":
-            full = turn2_question(question, f"{asked} {reply}") if turn == 2 else question
             try:
-                text = self.fallback(full)
+                text = self.fallback(full_question)
             except Exception as e:
                 logger.exception("the fallback failed")
                 trace["fallback_error"] = f"{type(e).__name__}: {e}"
@@ -160,7 +165,8 @@ class AgentService:
         given = None if fallback else result.writer_articles  # the fallback's context articles are not reported back
         return {"type": kind, "text": text, "cited_articles": cited_articles(text, given) if kind == "answer" else [],
                 "parts_not_found": parts_not_found, "models": models,
-                "searches": result.searches if result else 0, "fallback": fallback, "trace_id": trace["trace_id"]}
+                "searches": result.searches if result else 0, "fallback": fallback, "trace_id": trace["trace_id"],
+                "search_queries": search_queries(full_question, result) if result else []}
 
     def _save(self, trace: dict) -> None:
         try:

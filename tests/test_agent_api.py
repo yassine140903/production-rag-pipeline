@@ -64,7 +64,8 @@ def test_answer(tmp_path):
     assert r.status_code == 200
     assert {k: body[k] for k in body if k != "trace_id"} == {
         "type": "answer", "text": ANSWER_TEXT, "cited_articles": [1, 6], "parts_not_found": [],
-        "models": {"decider": "m", "writer": "w", "fallback": None}, "searches": 1, "fallback": False}
+        "models": {"decider": "m", "writer": "w", "fallback": None}, "searches": 1, "fallback": False,
+        "search_queries": ["May I?"]}
     saved = trace(tmp_path, body["trace_id"])
     assert saved["request"]["question"] == "May I?" and saved["response"] == body
     assert saved["agent"]["decisions"][0]["replies"] and saved["agent"]["writer"]["context"]
@@ -75,6 +76,7 @@ def test_parts_not_found_are_reported_beside_the_answer(tmp_path):
     body = post(client(tmp_path, Decider(s, s, reply("answer", parts=[covered(), missing("the fee")]))),
                 {"question": "q"}).json()
     assert (body["parts_not_found"], body["searches"], body["text"]) == (["the fee"], 3, ANSWER_TEXT)
+    assert body["search_queries"] == ["q", "fee", "fee"]
 
 
 def test_clarification_then_the_second_turn(tmp_path):
